@@ -102,7 +102,7 @@ _Executor: GLM 5.4 (`account:zai-individual-coding-plan/GLM-5.4`), ZCode; handof
 | rus-05 | выходные | «П. А. Гринцер (пер.), ред. В. Закревская»; URL — libex.ru | **изд. подг. и пер. П. А. Гринцер; отв. ред. Т. Я. Елизаренкова**; М.: Ладомир; Наука (Литературные памятники), 2006, 890 с., 1000 экз., ISBN 5-86218-454-6; URL — [каталог серии](https://lpamyatniki.narod.ru/katalog.htm) | fetch 28-11: каталог серии ЛП; fetch 27-11: indostan.ru, litpamyatniki.ru/552 |
 | rus-08 | всё (open-candidate) | «Вступительные статьи к переводам Ригведы»; «серия ЛП/Ладомир, 2005+» | Елизаренкова Т. Я. «Ригведа» — великое начало индийской литературы и культуры // Ригведа. Мандалы I–IV. М.: Наука, 1989. С. 426–543; три тома серии «Литературные памятники» (изд. «Наука»): 1989 / 1995 / 1999, с ISBN; URL — [запись BnF](https://catalogue.bnf.fr/ark:/12148/cb41713752x) | fetch 28-11: каталог BnF (SRU), каталог серии ЛП, kronk.spb.ru |
 
-Итог по типам квитанций (47 позиций): было 36 search-retrieval · 5 fetch · 5 print-only · 1 open-candidate → стало 34 search-retrieval · 8 fetch · 5 print-only · 0 open-candidate. Позиций без URL: 6 → 5.
+Итог по типам квитанций (47 позиций): было 36 search-retrieval · 5 fetch · 5 print-only · 1 open-candidate → стало 34 search-retrieval · 8 fetch · 5 print-only · 0 open-candidate. Позиций без URL: 6 → 5. Класс позиции — метка в начале квитанции до пробела или косой черты: запись ved-08 с квитанцией `print-only/database` считается с print-only — так же, как в подсчёте 20-11 (у кого парсер берёт метку только до пробела, выйдет 4 + 1).
 
 ### D2. Что не сверено и осталось открытым
 
