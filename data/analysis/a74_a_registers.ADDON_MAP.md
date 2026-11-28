@@ -1,6 +1,6 @@
 # Заметка «актив → добор»: материал H8641 для §1 вступительной статьи M02
 
-_Created: 28-11-2026 · Last updated: 28-11-2026 · Executor: GLM 5.4 (`account:zai-individual-coding-plan/GLM-5.4`, ZCode) · Handoff: [H8641](https://github.com/gasyoun/Uprava/blob/6ad25c2e62e638ac3e49d75962ceab5e0c212b4b/handoffs/H8641-GLM_CommentaryStrategies_a74-angle-a-registers-m02-prep_27.11.26.md)_
+_Created: 28-11-2026 · Last updated: 28-11-2026 (H8698: pointers to the draft sections) · Executor: GLM 5.4 (`account:zai-individual-coding-plan/GLM-5.4`, ZCode) · Handoff: [H8641](https://github.com/gasyoun/Uprava/blob/6ad25c2e62e638ac3e49d75962ceab5e0c212b4b/handoffs/H8641-GLM_CommentaryStrategies_a74-angle-a-registers-m02-prep_27.11.26.md)_
 
 Что из единицы H8641 (A74, угол A — три регистра) куда встраивается в добор §1
 вступительной статьи тома ЛП «Сундараканда» (M02, `articles/intro_article_lp5_draft.md`).
@@ -35,7 +35,9 @@ _Created: 28-11-2026 · Last updated: 28-11-2026 · Executor: GLM 5.4 (`account:
 
 ## Дальше
 
-- Проза двух доборов — после вердиктов ревью; здесь её нет и здесь она не пишется.
+- Проза двух доборов написана 28-11-2026 (H8690) и по рулению М.Г. 28-11-2026 («Врезать
+  в драфт сейчас») внесена в драфт M02 (H8698): микроразделы к §1.4.2 и §1.4.4, таблицы 3–5
+  драфта. Числа разделов драфта сверяет `a74_a_registers.check_draft.py`.
 - Угол B (рецепция) — отдельный хендофф H8640; угол C (перепись) — H8579.
 - Остатки и ограничения активов — «Остатки» в [`a74_a_registers.README.md`](a74_a_registers.README.md).
 
