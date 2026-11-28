@@ -12,6 +12,32 @@ Work not yet on `main` stays under **[Unreleased]**.
 
 ## [Unreleased]
 <!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
+
+## [1.28.5] - 2026-11-28
+_Created: 28-11-2026 · Last updated: 28-11-2026_
+### Docs
+- **[reports/research/RAKSHASA_HYPERRESEARCH_M02_2026-11-20_receipts.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/reports/research/RAKSHASA_HYPERRESEARCH_M02_2026-11-20_receipts.md)**
+  уточнение после релиза 1.28.4 (H8640): в разделе D сказано правило подсчёта классов
+  квитанций — класс позиции читается по метке в начале квитанции до пробела или косой
+  черты, поэтому ved-08 (`print-only/database`) идёт в print-only, как и в подсчёте 20-11.
+  Текст строки итога не менялся.
+Executor: GLM 5.4 (account:zai-individual-coding-plan/GLM-5.4), ZCode. Handoff: H8640.
+_Created: 28-11-2026 · Last updated: 28-11-2026_
+### Docs
+- **[articles/intro_article_lp5_addon_guards_yuddha_staged.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/articles/intro_article_lp5_addon_guards_yuddha_staged.md)**
+  (новый, H8690): второй стейдж-файл доборов §1 статьи M02 — «юддха-срез» (микрораздел
+  к §1.4.2) и «каталог стражей Ашока-рощи» (микрораздел к §1.4.4): таблицы 5–7, блок
+  «Для автора» с готовой правкой §1.4.5, числовой журнал, открытые места. В драфт входит
+  только после вердиктов ревью; драфт не менялся.
+- **articles/intro_article_lp5_draft.meta.md**: строка регистрации стейдж-блока; в ревью-поверхности
+  стейдж-блока — два стейдж-файла, таблицы 3–7.
+- **articles/A74_rakshasa_article_skeleton.md**: слой H8641 внесён в инвентарь §4 (D13); пробел A1
+  разделён — каталог закрыт, Rāmopākhyāna ↔ rakṣovaṃśa вынесен в H8691.
+### Data
+- **[data/analysis/a74_a_registers.check_staged.py](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/analysis/a74_a_registers.check_staged.py)**
+  (новый): сверка числового журнала стейдж-файла с ключами JSON слоёв H8641 и H8579 —
+  43 сверки (числа текста и все клетки таблиц); ничего не пишет.
+Executor: GLM 5.4 (account:zai-individual-coding-plan/GLM-5.4), ZCode. Handoff: H8690.
 ## [1.28.4] - 2026-11-28
 
 - **H8579 (follow-up) — staged census add-on: table captions 3–4 and the review surface of the staged block**
