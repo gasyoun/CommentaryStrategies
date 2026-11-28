@@ -30,7 +30,7 @@ RAVANA_TITLES = {
     "rākṣasendra-": "राक्षसेन्द्र",
     "rākṣasādhipa-": "राक्षसाधिप",
     "rākṣaseśvara-": "राक्षसेश्वर",
-    "rākṣarājan-": "राक्षसराज",
+    "rākṣasa-rāja-": "राक्षसराज",
     "rākṣasādhama-": "राक्षसाधम",
 }
 # Имена стражиц: имя в JSON (латиница источника без диакритики) → IAST в таблице стейдж-файла.
@@ -193,8 +193,8 @@ def main():
     need("женский род блока", f"{sh['block_female_i_plus_ya']} из {sh['block_tokens']}",
          f"то есть {ru(sh['female_i_plus_ya_share_of_block_pct'], 1)} %")
     need("«48 м./н.»", "«48 м./н.» таблицы 2",
-         f"{gt['compound_first']} из них — титулы, {gt['fem_ya']} — косвенные формы женского рода, "
-         f"и только {other} — всё прочее")
+         f"{gt['compound_first']} из них — компаунды с rākṣasa- первым членом, по большей части титулы, "
+         f"{gt['fem_ya']} — косвенные формы женского рода, и только {other} — всё прочее")
     cf = g["forms"]["compound_first"]
     titles = {label: sum(n for form, n in cf.items() if form.startswith(dev))
               for label, dev in RAVANA_TITLES.items()}
