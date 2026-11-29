@@ -252,14 +252,14 @@ def main():
     fact("сумма долей = 100 %", str(sum(pct.values())), abs(sum(pct.values()) - 100.0) < 0.05)
 
     named = g["named_rakshasi"]
-    rows4 = table_before(s2, "Таблица 4.")
+    rows4 = table_before(s2, "Таблица 6.")
     bad = compare(rows4, [[(1, IAST_NAME[r["name"]]), (2, "; ".join(r["verse_ids"]))] for r in named])
-    fact("таблица 4 — имена (IAST) и стихи", f"{len(named)} строк" + (f"; {bad[:3]}" if bad else ""), not bad)
+    fact("таблица 6 — имена (IAST) и стихи", f"{len(named)} строк" + (f"; {bad[:3]}" if bad else ""), not bad)
 
     def other_forms(r):
         return str(r["stem_inflected"] + r["compound_other"] + r["irregular"])
 
-    rows5 = table_before(s2, "Таблица 5.")
+    rows5 = table_before(s2, "Таблица 7.")
     bad = compare(rows5, [
         [(0, str(r["sarga"])), (1, str(r["verses"])), (2, str(r["tokens"])), (3, str(r["fem_i"])),
          (4, str(r["fem_ya"])), (5, str(r["compound_first"])), (6, other_forms(r))]
@@ -267,7 +267,7 @@ def main():
             (0, "Блок"), (1, str(g["totals"]["verses"])), (2, str(g["totals"]["tokens"])),
             (3, str(g["totals"]["fem_i"])), (4, str(g["totals"]["fem_ya"])),
             (5, str(g["totals"]["compound_first"])), (6, other_forms(g["totals"])), (7, "")]])
-    fact("таблица 5 — все числовые клетки и итог", f"{len(g['by_sarga'])} строк + итог" + (f"; {bad[:3]}" if bad else ""), not bad)
+    fact("таблица 7 — все числовые клетки и итог", f"{len(g['by_sarga'])} строк + итог" + (f"; {bad[:3]}" if bad else ""), not bad)
 
     def fem(sarga):
         return gs[sarga]["fem_i"] + gs[sarga]["fem_ya"]
@@ -288,7 +288,7 @@ def main():
          f"— {sh['block_female_i_plus_ya']}, и по всей канде {sh['kanda_female_i_plus_ya']} вместо {sh['kanda_female_i']}",
          f"({ru(sh['block_female_i_pct_of_kanda_female_i'], 1)} → "
          f"{ru(sh['block_female_i_plus_ya_pct_of_kanda_female_i_plus_ya'], 1)} %)")
-    need("отсылка к таблице 4", "(таблица 4)")
+    need("отсылка к таблице 6", "(таблица 6)")
 
     # ---- лесный ростр
     need("лесный ростр", f"{e['source_entry_count']} запись", f"{e['entries_selected']} записях",

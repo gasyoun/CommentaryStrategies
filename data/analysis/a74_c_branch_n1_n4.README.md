@@ -1,6 +1,6 @@
 # a74_c_branch_n1_n4 — A74, ветка C: N1–N4 по леммам, плотности, парвы, канда (H8579)
 
-_Created: 27-11-2026 · Last updated: 27-11-2026 · Executor: GLM 5.4 (`account:zai-individual-coding-plan/GLM-5.4`, ZCode) · Handoff: [H8579](https://github.com/gasyoun/Uprava/blob/main/handoffs/H8579-GLM_CommentaryStrategies_a74-branch-c-advance-3-5_25.11.26.md) · Claim: `claims/H8579.20261127T0821Z`_
+_Created: 27-11-2026 · Last updated: 29-11-2026 · Executor: GLM 5.4 (`account:zai-individual-coding-plan/GLM-5.4`, ZCode) · Handoff: [H8579](https://github.com/gasyoun/Uprava/blob/main/handoffs/H8579-GLM_CommentaryStrategies_a74-branch-c-advance-3-5_25.11.26.md) · Claim: `claims/H8579.20261127T0821Z`_
 
 Числовой юнит ветки C (перепись rākṣasa- по корпусу DCS): пересчёт семейства по
 **леммам и частям речи** на пине FORM-свипа, плотности, «Махабхарата» по парвам,
@@ -15,7 +15,8 @@ _Created: 27-11-2026 · Last updated: 27-11-2026 · Executor: GLM 5.4 (`account:
   разобран по смыслу (аудит ниже).
 - **R6 — одна статья:** вступительная статья тома ЛП «Сундараканда» (M02).
   Куда попадает проза переписи (Q7), на момент сдачи юнита **не рулено** —
-  здесь только числа и данные.
+  здесь только числа и данные. **С 29-11-2026** проза переписи стоит в драфте
+  M02 подразделом 1.4.2a (H8716, руление М.Г. 29-11-2026; сверка — ниже).
 
 ## Что закрыто (пробелы §4 скелета A74)
 
@@ -186,6 +187,16 @@ python data/analysis/a74_c_branch_n1_n4.py --dump-tokens   # + tokens.tsv
 JSON** (порядок вставки детерминирован, таймстампов нет; проверено sha256
 до/после при сдаче — см. `## Verifier` хендоффа H8579). Клон не на пине —
 exit 3, числа не пишутся.
+
+Сверка подраздела 1.4.2a драфта M02 (с 29-11-2026, H8716):
+
+```
+python data/analysis/a74_c_branch_n1_n4.check_draft.py   # 33 сверки, exit 0
+```
+
+Подраздел и его таблицы 4–5 сверяются с ключами этого JSON (sha256 файла
+проверяется); испорченная копия драфта — отказ (exit 1), драфт без подраздела —
+exit 2. Ничего не считает и не пишет.
 
 ## Остатки
 

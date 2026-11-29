@@ -1,4 +1,4 @@
-_Created: 13-06-2026 · Last updated: 28-11-2026_
+_Created: 13-06-2026 · Last updated: 29-11-2026_
 
 # Changelog
 
@@ -60,7 +60,7 @@ Executor: GLM 5.4 (account:zai-individual-coding-plan/GLM-5.4), ZCode. Handoff: 
 
 - **H8579 (follow-up) — staged census add-on: table captions 3–4 and the review surface of the staged block**
   **Fixed**
-  - **[articles/intro_article_lp5_addon_census_staged.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/articles/intro_article_lp5_addon_census_staged.md)** —
+  - **[articles/intro_article_lp5_addon_census_staged.md](https://github.com/gasyoun/CommentaryStrategies/blob/5cfa89d23e9529df19dc399cba10255a1e50c3d0/articles/intro_article_lp5_addon_census_staged.md)** —
     таблицы стейдж-подраздела 1.4.2a перенумерованы: «Таблица 2/3» → «Таблица 3/4».
     В драфте §1.4.2 уже есть таблицы 1–2, а стейдж-блок встаёт сразу после него;
     подпись старого номера сталкивалась с таблицей 2 драфта. Исправлены обе подписи,
