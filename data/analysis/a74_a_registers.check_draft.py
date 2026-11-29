@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""a74_a_registers.check_draft — числовой журнал двух микроразделов драфта M02.
+"""a74_a_registers.check_draft — числовой журнал микроразделов и ж. рода драфта M02.
 
-Сверяет каждое печатное число и каждую клетку таблиц двух микроразделов статьи M02
+Сверяет каждое печатное число и каждую клетку таблиц микроразделов статьи M02
 (articles/intro_article_lp5_draft.md: «Юддха-срез» к §1.4.2 и «Каталог стражей
 Ашока-рощи» к §1.4.4 — внесены из стейдж-файла H8698; числа — слои H8641 и H8579),
-а также суженное первое предложение §1.4.5, с ключами JSON: a74_a_registers.json
-и a74_c_branch_n1_n4.json. Ничего не считает заново и ничего не пишет.
+суженное первое предложение §1.4.5 и его вывод (руление 29-11-2026), подпись
+таблицы 2 и ж. род §1.4.2 (таблицы 1–2, «Женская доля» — пересчёт 29-11-2026,
+fem_i + fem_ya по a74_feminine_recount_2026-11-29.json), с ключами JSON:
+a74_a_registers.json, a74_c_branch_n1_n4.json и a74_feminine_recount_2026-11-29.json.
+Ничего не считает заново и ничего не пишет.
 Выход 0 — все сверки сошлись; 1 — есть расхождения (список на экране);
 2 — слой H8641 не тот (sha256), пин разошёлся или разделы не найдены в драфте.
 
@@ -213,7 +216,6 @@ def main():
     # ---- каталог стражей
     gt = g["by_class"]
     pct = g["class_share_of_block_pct"]
-    other = gt["stem_inflected"] + gt["compound_other"] + gt["irregular"]     # всё не женское и не компаунд: 11
     rest = gt["compound_other"] + gt["irregular"]                             # «прочее» класса: 3
     need("блок: стихи · вхождения · имена",
          f"{g['totals']['verses']} стиха", f"{g['totals']['tokens']} вхождений", "одиннадцать ракшаси")
@@ -229,9 +231,10 @@ def main():
          f"{rest} — прочее", f"({ru(pct['compound_other'] + pct['irregular'], 1)} %)")
     need("женский род блока", f"{sh['block_female_i_plus_ya']} из {sh['block_tokens']}",
          f"то есть {ru(sh['female_i_plus_ya_share_of_block_pct'], 1)} %")
-    need("«48 м./н.»", "«48 м./н.» таблицы 2",
-         f"{gt['compound_first']} из них — компаунды с rākṣasa- первым членом, по большей части титулы, "
-         f"{gt['fem_ya']} — косвенные формы женского рода, и только {other} — всё прочее")
+    checks.append(("таблица 2: подпись пересчитана — «44 ж. + 35 м./н.» ×3, старой «31 ж. + 48 м./н.» нет",
+                   f"count={draft_flat.count('44 ж. + 35 м./н.')}",
+                   draft_flat.count("44 ж. + 35 м./н.") == 3
+                   and "31 ж. + 48 м./н." not in draft_flat, []))
     cf = g["forms"]["compound_first"]
     titles = {label: sum(n for form, n in cf.items() if form.startswith(dev))
               for label, dev in RAVANA_TITLES.items()}
@@ -296,11 +299,73 @@ def main():
     need("вне ростра — 6 записей", f"{e['by_class']['rakshasa_named']}", "Раване, Вибхишане, Субаху и ракшаси Симхике",
          "Тарака в источнике и «якшини», и «ракшаси»")
 
-    # ---- §1.4.5: первое предложение сужено, старой формулировки нет, второй шаг не вносился
+    # ---- §1.4.2: ж. род таблиц 1–2 и «Женской доли» (пересчёт 29-11-2026, fem_i + fem_ya)
+    rec = json.loads((HERE / "a74_feminine_recount_2026-11-29.json").read_text(encoding="utf-8"))
+    rk = {r["kanda"]: r for r in rec["by_kanda"]}
+
+    def share(kanda):
+        r = rk[kanda]
+        return ru(round(100 * r["fem_total"] / r["family"], 1), 1)
+
+    def row_micro(kanda):
+        r = rk[kanda]
+        return f"| {kanda} | {r['family']} | {r['fem_total']} | {r['masc_other']} | {share(kanda)} % |"
+
+    checks.append(("§1.4.2: «— и по его владыке» внесено",
+                   "война названа по своему противнику — и по его владыке",
+                   "война названа по своему противнику — и по его владыке" in draft_flat, []))
+    checks.append(("§1.4.2: ж. пассаж пересчитан (90 из 164, 44 из 90, 54,9 %)",
+                   f"{rec['sundara']['fem_total']} из {rec['totals']['fem_total']}",
+                   all(needle in draft_flat for needle in (
+                       f"{rec['sundara']['fem_total']} из {rec['totals']['fem_total']} вхождений",
+                       f"({ru(round(100 * rec['sundara']['fem_total'] / rec['totals']['fem_total'], 1), 1)} %)",
+                       "(44 из 90)")), []))
+    checks.append(("таблица 1: ж. колонка (Аранья/Сундара/Юддха/Всего)",
+                   f"{rk['Аранья']['fem_total']}/{rk['Сундара']['fem_total']}/"
+                   f"{rk['Юддха']['fem_total']}/{rec['totals']['fem_total']}",
+                   all(needle in draft_flat for needle in (
+                       f"| Аранья | 2 242 | 277 | {rk['Аранья']['fem_total']} | 21 | 12,4 |",
+                       f"| Сундара | 2 536 | 326 | {rk['Сундара']['fem_total']} | 62 | 12,9 |",
+                       f"| Юддха | 5 209 | 877 | {rk['Юддха']['fem_total']} | 98 | 16,8 |",
+                       f"| **Всего** | **18 320** | **1 566** | **{rec['totals']['fem_total']}** | "
+                       f"**193** | **8,5** |")), []))
+    checks.append(("«Женская доля»: шапка и строки таблицы",
+                   "ж. (rākṣasī + rākṣasy-)",
+                   all(needle in draft_flat for needle in (
+                       "| Книга | rākṣasa- всего | ж. (rākṣasī + rākṣasy-) | м./н. | ж. доля |",
+                       row_micro("Бала"), row_micro("Аётья"), row_micro("Аранья"),
+                       row_micro("Кишкиндха"), row_micro("Сундара"), row_micro("Юддха"),
+                       f"| Всего | 1 566 | {rec['totals']['fem_total']} | "
+                       f"{ru(rec['totals']['masc_other'])} | {ru(rec['totals']['fem_share_pct'], 1)} % |")), []))
+    pf = rec["sundara"]["per_sarga_fem"]
+    blk = sum(pf[str(s)] for s in range(22, 28))
+    weep = sum(pf.get(str(s), 0) for s in range(14, 22))
+    s2326 = sum(pf[str(s)] for s in range(23, 27))
+    rest_karta = rec["sundara"]["fem_total"] - blk - weep - pf["58"] - pf["65"]
+    checks.append(("«Женская доля»: карта 90 (блок/23–26/плач/58/65/россыпь)",
+                   f"{blk}/{s2326}/{weep}/{pf['58']}/{pf['65']}/{rest_karta}",
+                   all(needle in draft_flat for needle in (
+                       f"Карта 90 ж. вхождений Сундары: стражи Ашока-рощи {blk} "
+                       f"(сарги 23–26 несут {s2326})",
+                       f"блок плача Ситы (сарги 14–21) — {weep}, пересказ Ханумана (58) — {pf['58']}",
+                       f"возвращение (65) — {pf['65']}, остальное — {rest_karta} россыпью "
+                       f"по саргам 1–59")), []))
+    checks.append(("«Женская доля»: нормы и доли (8–10 %, Юддха, Сундара)",
+                   f"Юддха {share('Юддха')} %, Сундара {ru(rec['sundara']['fem_share_pct'], 1)} %",
+                   all(needle in draft_flat for needle in (
+                       "норма — 8–10 % женских токенов",
+                       f"({share('Юддха')} % — свыше 95 % токенов мужские)",
+                       "почти втрое",
+                       f"выше нормы ({ru(rec['sundara']['fem_share_pct'], 1)} %)")), []))
+
+    # ---- §1.4.5: первое предложение сужено; второй шаг (вывод) внесён 29-11-2026, старого вывода нет
     need("§1.4.5: первое предложение сужено до класса", SENT_145_NEW)
     checks.append(("§1.4.5: старая формулировка «всего два» ушла из драфта", SENT_145_OLD,
                    SENT_145_OLD not in draft_flat, []))
-    need("§1.4.5: второй шаг (вывод о «похвале») не вносился", "не служит похвалой:")
+    need("§1.4.5: второй шаг внесён — вывод сужен (руление 29-11-2026)",
+         "чужого в «Рамаяне» не уподобляют ракшасу")
+    checks.append(("§1.4.5: старый вывод «не служит похвалой» ушёл из драфта", "не служит похвалой",
+                   "не служит похвалой" not in draft_flat, []))
 
     failed = [c for c in checks if not c[2]]
     for label, detail, ok, missing in checks:
