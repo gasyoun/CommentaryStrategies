@@ -191,7 +191,7 @@ exit 3, числа не пишутся.
 Сверка подраздела 1.4.2a драфта M02 (с 29-11-2026, H8716):
 
 ```
-python data/analysis/a74_c_branch_n1_n4.check_draft.py   # 33 сверки, exit 0
+python data/analysis/a74_c_branch_n1_n4.check_draft.py   # 34 сверки, exit 0
 ```
 
 Подраздел и его таблицы 4–5 сверяются с ключами этого JSON (sha256 файла
