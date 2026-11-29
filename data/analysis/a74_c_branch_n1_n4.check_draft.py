@@ -207,8 +207,17 @@ def main():
     need("«Махабхарата» по парвам",
          f"{n3['totals']['simple']} вхождений распределены",
          f"(Vana) даёт {bp['3']['simple']},",
-         f"вместе {bp['7']['simple'] + bp['6']['simple']} ({bp['7']['simple']} и {bp['6']['simple']})",
+         f"вместе {bp['7']['simple'] + bp['6']['simple']} (",
          f"ещё {bp['1']['simple']} приходится на")
+    # Числа в скобках привязаны к названиям книг в том порядке, в котором они названы
+    # (дефект стейдж-файла H8579, найден верификатором H8716: «Bhīṣma и Droṇa … (163 и 119)»).
+    by_name = {row["parvan"]: row["simple"] for row in bp.values()}
+    pair = re.search(r"([\w]+) и ([\w]+) — вместе (\d+) \((\d+) и (\d+)\)", flat)
+    fact("боевые книги: каждое число — за своей книгой",
+         pair.group(0) if pair else "фраза «X и Y — вместе N (n и m)» не найдена",
+         bool(pair) and by_name.get(pair.group(1)) == int(pair.group(4))
+         and by_name.get(pair.group(2)) == int(pair.group(5))
+         and int(pair.group(4)) + int(pair.group(5)) == int(pair.group(3)))
     fact("Droṇa + Bhīṣma = 282; названия книг как в JSON",
          f"{bp['7']['parvan']} {bp['7']['simple']} + {bp['6']['parvan']} {bp['6']['simple']}; "
          f"{bp['3']['parvan']}; {bp['1']['parvan']}",
