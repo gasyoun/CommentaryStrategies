@@ -114,7 +114,48 @@ Both reviewers are therefore recorded as *open* on every pilot note, with the ap
 
 ## 7. Design note — why this packet has no self-referential revision
 
-The 68-sarga portal pays for recording its own `repo_revision` and `generated_at` inside the manifest ([the two-commit rule](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/REVIEW_PORTAL_PROVENANCE_CONTRACT.md)). This packet records **no wall-clock timestamp and no repository revision of itself**: its pins are input-file sha256 plus the last commit that touched each input, and its parity object is a digest of the record tuples. Consequences: `--check` is meaningful *at the head* of the commit that contains the artifacts, a regenerated packet is byte-stable apart from the docx zip container, and no follow-up data-only heal PR is owed. The docx is therefore verified by **content** (tables read back), not by bytes — a deliberate trade recorded here rather than left implicit.
+The 68-sarga portal pays for recording its own `repo_revision` and `generated_at` inside the manifest ([the two-commit rule](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/REVIEW_PORTAL_PROVENANCE_CONTRACT.md)). This packet records **no wall-clock timestamp and no repository revision of itself**: its pins are input-file sha256 plus the last commit that touched each input, and its parity object is a digest of the record tuples. Consequences: `--check` is meaningful *at the head* of the commit that contains the artifacts, and no follow-up data-only heal PR is owed.
+
+### 7.1 The docx is byte-reproducible (fix of 06-12-2026)
+
+The v2 branch recorded a deliberate trade: python-docx stamps every zip entry with the current
+wall clock, so two builds of identical content differed byte-for-byte; the docx was therefore
+verified by **content** (tables read back), never by bytes, and a routine rebuild dirtied the tree.
+
+That trade is now removed. `normalize_docx()` rewrites the zip with a constant DOS epoch
+(1980-01-01), the same entry order and the same compression before the manifest is written, so the
+Word packet is content-addressed like the other two views:
+
+```
+$ python3 scripts/build_sundara_pilot_packet.py >/dev/null
+$ shasum -a 256 data/packet/*.docx
+45f2d232800614c190b822ba3633c856a896b045cc74418bb4e30c6673508935  data/packet/sundara1_pilot_c3_20_packet.docx
+$ python3 scripts/build_sundara_pilot_packet.py >/dev/null
+$ shasum -a 256 data/packet/*.docx
+45f2d232800614c190b822ba3633c856a896b045cc74418bb4e30c6673508935  data/packet/sundara1_pilot_c3_20_packet.docx
+$ git status --short data/packet
+(empty)
+```
+
+The manifest gains an `artifacts` object — sha256 of all three committed views, the checksums a
+reviewer can re-derive — and `--check` now fails when any of them drifts:
+
+```
+$ python3 scripts/build_sundara_pilot_packet.py --check
+PASS: 20 records parity across word/portal/canonical; pins current
+$ printf '\n<!-- tamper -->\n' >> data/packet/sundara1_pilot_c3_20_portal.html
+$ python3 scripts/build_sundara_pilot_packet.py --check
+FAIL manifest: artifact sundara1_pilot_c3_20_portal.html sha256 stale (rebuild and recommit)   (exit 1)
+```
+
+`--selftest` carries the matching control: two independent builds must produce identical docx
+bytes, so the determinism claim is a test, not a comment.
+
+| Artifact | sha256 (pinned in the manifest) |
+|---|---|
+| `sundara1_pilot_c3_20_packet.docx` | `45f2d232…3508935` |
+| `sundara1_pilot_c3_20_portal.html` | `088abd4e…2f06861` |
+| `sundara1_pilot_c3_20_packet.md` | `e38335f8…9739b85` |
 
 ## 8. Risks and open dependencies
 

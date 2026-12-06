@@ -317,6 +317,38 @@ def records_digest(records) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def normalize_docx(path) -> None:
+    """Rewrite the docx zip with a constant entry timestamp so its bytes are reproducible.
+
+    python-docx stamps every zip entry with the current wall clock, so two builds of
+    identical content differ byte-for-byte and no artifact checksum can be pinned:
+    a routine rebuild dirties the tree and a reviewer comparing sha256 sees drift that
+    carries no editorial meaning. Re-writing each entry with the fixed DOS epoch
+    (1980-01-01), the same order and the same compression makes the file
+    content-addressed, so the manifest can pin it (H8808).
+    """
+    import io
+    import zipfile
+
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(raw)) as src, zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info in src.infolist():
+            zi = zipfile.ZipInfo(info.filename, date_time=(1980, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o600 << 16
+            dst.writestr(zi, src.read(info.filename))
+    with open(path, "wb") as fh:
+        fh.write(buf.getvalue())
+
+
+def artifact_hashes() -> dict:
+    """sha256 of the three committed views — the checksums a reviewer can re-derive."""
+    return {name: sha256_path(os.path.join("data", "packet", name))
+            for name in (WORD, WORD_MD, PORTAL)}
+
+
 # --------------------------------------------------------------------------- Word
 
 
@@ -644,6 +676,7 @@ def cmd_build():
     os.makedirs(OUT_DIR, exist_ok=True)
     docx_path = os.path.join(OUT_DIR, WORD)
     build_docx(records, stats, pins, docx_path)
+    normalize_docx(docx_path)
     build_md(records, stats, pins, os.path.join(OUT_DIR, WORD_MD))
     build_portal(records, stats, pins, os.path.join(OUT_DIR, PORTAL))
 
@@ -669,6 +702,7 @@ def cmd_build():
             "word_source": f"data/packet/{WORD_MD}",
             "portal": f"data/packet/{PORTAL}",
         },
+        "artifacts": artifact_hashes(),
         "records_digest": records_digest(records),
         "view_records_digest": {
             "word": records_digest(word_recs) if len(word_recs) == len(records) else None,
@@ -717,6 +751,9 @@ def cmd_check():
     for rel, pin in (man.get("pins") or {}).items():
         if pin.get("sha256") != sha256_path(rel):
             problems.append(f"manifest: pin {rel} sha256 stale")
+    for name, sha in (man.get("artifacts") or {}).items():
+        if sha256_path(os.path.join("data", "packet", name)) != sha:
+            problems.append(f"manifest: artifact {name} sha256 stale (rebuild and recommit)")
     if man.get("counts") != stats:
         problems.append("manifest: counts stale")
     if (man.get("checks") or {}).get("tier2_rederivation") != content_checks["tier2_rederivation"]:
@@ -739,9 +776,21 @@ def cmd_selftest():
     os.makedirs(OUT_DIR, exist_ok=True)
     tmp_docx = os.path.join(OUT_DIR, "_selftest.docx")
     build_docx(records, stats, staleness_pins(), tmp_docx)
+    normalize_docx(tmp_docx)
     built = extract_docx(tmp_docx)
     problems_pos = compare(records, built, "word")
+
+    # control 0: the Word build must be byte-reproducible, else no checksum can pin it
+    tmp_docx2 = os.path.join(OUT_DIR, "_selftest2.docx")
+    build_docx(records, stats, staleness_pins(), tmp_docx2)
+    normalize_docx(tmp_docx2)
+    with open(tmp_docx, "rb") as fh:
+        bytes1 = fh.read()
+    with open(tmp_docx2, "rb") as fh:
+        bytes2 = fh.read()
+    determinism = hashlib.sha256(bytes1).hexdigest() == hashlib.sha256(bytes2).hexdigest()
     os.remove(tmp_docx)
+    os.remove(tmp_docx2)
 
     # negative control 1: mutated note text must be caught
     mutated = json.loads(json.dumps(records))
@@ -762,8 +811,10 @@ def cmd_selftest():
     mutated3[2]["id"] = "sundara1/leonov/comment_9_9"
     neg_id = compare(records, mutated3, "word")
 
-    ok = (not problems_pos) and neg_text and neg_status and neg_drop and neg_id and neg_summary
+    ok = ((not problems_pos) and neg_text and neg_status and neg_drop and neg_id
+          and neg_summary and determinism)
     print(f"positive control (unmutated build): {'PASS' if not problems_pos else 'FAIL'}")
+    print(f"control determinism (docx bytes): {'PASS' if determinism else 'FAIL'}")
     print(f"negative control text:   {'PASS' if neg_text else 'FAIL'} — {neg_text[:1]}")
     print(f"negative control status: {'PASS' if neg_status else 'FAIL'} — {neg_status[:1]}")
     print(f"negative control drop:   {'PASS' if neg_drop else 'FAIL'} — {neg_drop[:1]}")
