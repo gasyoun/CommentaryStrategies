@@ -209,7 +209,8 @@ def build_records():
         if tier2_raw:
             n2 = tier2_by_verse.get(vid)
             idx = f"verse {vid}" if n2 else "verse ?"
-            src.append(f"{TIER2_SRC} ({idx}, editor={n2.get('editor') if n2 else '?'})")
+            src_ed = (n2.get("editor") or "не указан") if n2 else "?"
+            src.append(f"{TIER2_SRC} ({idx}, editor={src_ed}) · канон editor={v.get('editor') or '—'}")
         if tier1_raw:
             src.append(TIER1_C02_SRC if "унаследовано" in category else
                        f"{CANON} (TIER1_NEW, scripts/build_c3_sundara1_pilot.py)")
@@ -245,8 +246,9 @@ def build_records():
         "tier1_inherited_c02": sum(1 for r in records if "унаследовано из C0.2" in r["category"]),
         "tier1_proposed_new": sum(1 for r in records if r["variant"] != NO_VARIANT),
         "duplicate_ids": len(records) - len({r["id"] for r in records}),
-        "status_open_all": all("открыт" in r["status_leonov"] or "открыт" in r["status_kostina"]
-                               for r in records),
+        "closed_status_fields": sum(
+            1 for r in records for f in ("status_leonov", "status_kostina")
+            if "согласован" in r[f] or "принято" in r[f]),
     }
     reviewers = {
         "Леонов": {"gated_apparatus_verdicts_in_pilot_range": per_reviewer.get("Леонов", 0),
@@ -294,6 +296,22 @@ def build_records():
     return records, stats, reviewers, checks
 
 
+SUMMARY_HEAD = ["ID заметки", "Строфа", "Ярус 1", "Ярус 2", "Размещение", "Леонов", "Костина"]
+
+
+def summary_rows(records):
+    """The at-a-glance table, derived from the records (never a second source of truth)."""
+    return [
+        [r["id"], r["verse"],
+         "есть" if r["tier1"] != NO_TIER1 else "—",
+         "есть" if r["tier2"] != NO_TIER2 else "—",
+         r["placement"],
+         "открыт" if "открыт" in r["status_leonov"] else "?",
+         "открыт" if "открыт" in r["status_kostina"] else "?"]
+        for r in records
+    ]
+
+
 def records_digest(records) -> str:
     blob = json.dumps([[r[k] for k, _, _ in FIELDS] for r in records], ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
@@ -333,20 +351,14 @@ def build_docx(records, stats, pins, path):
                       f"parity: см. data/packet/{MANIFEST}")
 
     doc.add_heading("Сводка", level=1)
-    head = ["ID заметки", "Строфа", "Ярус 1", "Ярус 2", "Размещение", "Леонов", "Костина"]
-    table = doc.add_table(rows=1, cols=len(head))
+    table = doc.add_table(rows=1, cols=len(SUMMARY_HEAD))
     table.style = "Table Grid"
-    for i, h in enumerate(head):
+    for i, h in enumerate(SUMMARY_HEAD):
         table.rows[0].cells[i].text = h
-    for r in records:
+    for row in summary_rows(records):
         cells = table.add_row().cells
-        cells[0].text = r["id"]
-        cells[1].text = r["verse"]
-        cells[2].text = "есть" if r["tier1"] != NO_TIER1 else "—"
-        cells[3].text = "есть" if r["tier2"] != NO_TIER2 else "—"
-        cells[4].text = r["placement"]
-        cells[5].text = "открыт" if "открыт" in r["status_leonov"] else "?"
-        cells[6].text = "открыт" if "открыт" in r["status_kostina"] else "?"
+        for i, val in enumerate(row):
+            cells[i].text = val
 
     doc.add_heading("Записи", level=1)
     for r in records:
@@ -409,14 +421,10 @@ def build_portal(records, stats, pins, path):
             f'    <caption>{esc(r["verse"])} · {esc(r["id"])}</caption>\n'
             + "\n".join(body) + "\n  </table>")
     summary = []
-    for r in records:
-        summary.append("<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
-            esc(r["id"]), esc(r["verse"]),
-            "есть" if r["tier1"] != NO_TIER1 else "—",
-            "есть" if r["tier2"] != NO_TIER2 else "—",
-            esc(r["placement"]),
-            "открыт" if "открыт" in r["status_leonov"] else "?",
-            "открыт" if "открыт" in r["status_kostina"] else "?"))
+    for row in summary_rows(records):
+        summary.append('<tr class="summary-row" data-record="{}">'.format(esc(row[0]))
+                       + "".join(f'<td data-summary="{i}">{esc(v)}</td>' for i, v in enumerate(row))
+                       + "</tr>")
     page = f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -444,7 +452,7 @@ def build_portal(records, stats, pins, path):
 <p class="meta pins">Пины: <code>{esc(CANON)}</code> sha256 {esc(pins[CANON]['sha256'])} ·
 <code>{esc(TIER2_SRC)}</code> sha256 {esc(pins[TIER2_SRC]['sha256'])}</p>
 <h2>Сводка</h2>
-<table class="summary">
+<table class="summary" id="summary-table">
 <tr><th>ID заметки</th><th>Строфа</th><th>Ярус 1</th><th>Ярус 2</th><th>Размещение</th><th>Леонов</th><th>Костина</th></tr>
 {chr(10).join(summary)}
 </table>
@@ -463,35 +471,59 @@ def build_portal(records, stats, pins, path):
 
 
 class PortalParser(HTMLParser):
-    """Collect data-field cells of every note-record table, as the reviewer sees them."""
+    """Collect what the reviewer actually sees: note-record fields and the summary rows."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.records = []
-        self._cur = None
+        self.summary = []
+        self._rec = None
         self._field = None
+        self._sum_row = None
+        self._sum_idx = None
         self._buf = []
+
+    def _flush(self):
+        text = norm("".join(self._buf))
+        if self._sum_row is not None and self._sum_idx is not None:
+            self._sum_row[str(self._sum_idx)] = text
+        elif self._rec is not None and self._field is not None:
+            self._rec[self._field] = text
+        self._buf = []
+        self._field = None
+        self._sum_idx = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "table" and "note-record" in (a.get("class") or ""):
-            self._cur = {}
-        elif tag == "td" and self._cur is not None and a.get("data-field"):
+        cls = a.get("class") or ""
+        if tag == "table" and "note-record" in cls:
+            self._rec = {}
+        elif tag == "table" and a.get("id") == "summary-table":
+            self._rec = None
+        elif tag == "tr" and a.get("data-record"):
+            self._sum_row = {"id": norm(a["data-record"])}
+            self.summary.append(self._sum_row)
+        elif tag == "td" and self._sum_row is not None and a.get("data-summary") is not None:
+            self._sum_idx = int(a["data-summary"])
+            self._buf = []
+        elif tag == "td" and self._rec is not None and a.get("data-field"):
             self._field = a["data-field"]
             self._buf = []
-        elif tag == "br" and self._field:
+        elif tag == "br":
             self._buf.append(" ")
 
     def handle_endtag(self, tag):
-        if tag == "td" and self._field:
-            self._cur[self._field] = norm("".join(self._buf))
-            self._field = None
-        elif tag == "table" and self._cur is not None:
-            self.records.append(self._cur)
-            self._cur = None
+        if tag == "td":
+            self._flush()
+        elif tag == "tr":
+            self._sum_row = None
+        elif tag == "table":
+            if self._rec is not None:
+                self.records.append(self._rec)
+                self._rec = None
 
     def handle_data(self, data):
-        if self._field:
+        if self._field is not None or self._sum_idx is not None:
             self._buf.append(data)
 
 
@@ -499,7 +531,38 @@ def extract_portal(path):
     p = PortalParser()
     with open(path, encoding="utf-8") as fh:
         p.feed(fh.read())
-    return p.records
+    return p.records, p.summary
+
+
+def extract_md(path):
+    """Read the diffable build source back: `- **Label:** value` under `## <verse> · <id>`."""
+    out = []
+    cur = None
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("## "):
+            cur = {}
+            out.append(cur)
+            continue
+        if cur is None or not line.startswith("- **"):
+            continue
+        body = line[4:]
+        if ":**" not in body:
+            continue
+        lab, val = body.split(":**", 1)
+        key = KEY_BY_LABEL.get(lab.strip())
+        if key:
+            cur[key] = norm(val.strip())
+    return [r for r in out if "id" in r]
+
+
+def extract_docx_summary(path):
+    from docx import Document
+    doc = Document(path)
+    for table in doc.tables:
+        rows = [[c.text for c in row.cells] for row in table.rows]
+        if rows and len(rows[0]) == len(SUMMARY_HEAD) and rows[0][0] == SUMMARY_HEAD[0]:
+            return [[norm(v) for v in row] for row in rows[1:]]
+    return []
 
 
 def extract_docx(path):
@@ -550,6 +613,21 @@ def compare(expected, actual, view):
     return problems
 
 
+def compare_summary(expected, actual, view):
+    problems = []
+    if len(actual) != len(expected):
+        problems.append(f"{view} summary: {len(actual)} rows != expected {len(expected)}")
+    for i, exp in enumerate(expected):
+        if i >= len(actual):
+            break
+        got = actual[i]
+        got = [got[j] for j in range(len(exp))] if isinstance(got, list) else got
+        for j, val in enumerate(exp):
+            if norm(val) != norm(got[j] if isinstance(got, list) else got.get(str(j), "")):
+                problems.append(f"{view} summary: row {i + 1} column {j} differs")
+    return problems
+
+
 def staleness_pins():
     pins = {}
     for rel in (CANON, TIER2_SRC, TIER1_C02_SRC, GATE_LEDGER, CONTRACT):
@@ -570,8 +648,12 @@ def cmd_build():
     build_portal(records, stats, pins, os.path.join(OUT_DIR, PORTAL))
 
     word_recs = extract_docx(docx_path)
-    portal_recs = extract_portal(os.path.join(OUT_DIR, PORTAL))
-    parity = compare(records, word_recs, "word") + compare(records, portal_recs, "portal")
+    portal_recs, portal_summary = extract_portal(os.path.join(OUT_DIR, PORTAL))
+    exp_summary = summary_rows(records)
+    parity = (compare(records, word_recs, "word")
+              + compare(records, portal_recs, "portal")
+              + compare_summary(exp_summary, extract_docx_summary(docx_path), "word")
+              + compare_summary(exp_summary, portal_summary, "portal"))
 
     manifest = {
         "packet": PACKET,
@@ -591,7 +673,11 @@ def cmd_build():
         "view_records_digest": {
             "word": records_digest(word_recs) if len(word_recs) == len(records) else None,
             "portal": records_digest(portal_recs) if len(portal_recs) == len(records) else None,
+            "markdown": (records_digest(extract_md(os.path.join(OUT_DIR, WORD_MD)))
+                         if len(extract_md(os.path.join(OUT_DIR, WORD_MD))) == len(records) else None),
         },
+        "summary_rows_digest": hashlib.sha256(
+            json.dumps(summary_rows(records), ensure_ascii=False).encode("utf-8")).hexdigest(),
         "checks": {
             "parity_word_portal_canonical": "PASS" if not parity else "FAIL",
             "parity_problems": parity,
@@ -620,8 +706,12 @@ def cmd_check():
         print(f"FAIL: {MANIFEST} missing")
         return 1
     man = load_json(os.path.join("data", "packet", MANIFEST))
+    exp_summary = summary_rows(records)
     problems += compare(records, extract_docx(os.path.join(OUT_DIR, WORD)), "word")
-    problems += compare(records, extract_portal(os.path.join(OUT_DIR, PORTAL)), "portal")
+    portal_recs, portal_summary = extract_portal(os.path.join(OUT_DIR, PORTAL))
+    problems += compare(records, portal_recs, "portal")
+    problems += compare_summary(exp_summary, extract_docx_summary(os.path.join(OUT_DIR, WORD)), "word")
+    problems += compare_summary(exp_summary, portal_summary, "portal")
     if man.get("records_digest") != records_digest(records):
         problems.append("manifest: records_digest stale against the pinned sources")
     for rel, pin in (man.get("pins") or {}).items():
@@ -634,12 +724,8 @@ def cmd_check():
     if content_checks["tier2_rederivation"]["mismatches"]:
         problems.append("tier 2 differs from " + TIER2_SRC + ": "
                         + "; ".join(content_checks["tier2_rederivation"]["mismatches"]))
-    # the Word source markdown must still describe the same records
-    md = open(os.path.join(OUT_DIR, WORD_MD), encoding="utf-8").read()
-    for r in records:
-        if f"**{LABEL['id']}:** {r['id']}" not in md:
-            problems.append(f"markdown: missing record {r['id']}")
-            break
+    md_recs = extract_md(os.path.join(OUT_DIR, WORD_MD))
+    problems += compare(records, md_recs, "markdown")
     if problems:
         for p in problems:
             print("FAIL " + p)
@@ -667,17 +753,22 @@ def cmd_selftest():
     neg_status = compare(mutated2, built, "word")
     # negative control 3: dropped record must be caught
     neg_drop = compare(records, built[1:], "word")
+    # negative control 5: a flipped status in the at-a-glance summary must be caught
+    tmp_summary = [list(r) for r in summary_rows(records)]
+    tmp_summary[3][5] = "согласовано"
+    neg_summary = compare_summary(summary_rows(records), tmp_summary, "portal")
     # negative control 4: malformed record id must be caught
     mutated3 = json.loads(json.dumps(built))
     mutated3[2]["id"] = "sundara1/leonov/comment_9_9"
     neg_id = compare(records, mutated3, "word")
 
-    ok = (not problems_pos) and neg_text and neg_status and neg_drop and neg_id
+    ok = (not problems_pos) and neg_text and neg_status and neg_drop and neg_id and neg_summary
     print(f"positive control (unmutated build): {'PASS' if not problems_pos else 'FAIL'}")
     print(f"negative control text:   {'PASS' if neg_text else 'FAIL'} — {neg_text[:1]}")
     print(f"negative control status: {'PASS' if neg_status else 'FAIL'} — {neg_status[:1]}")
     print(f"negative control drop:   {'PASS' if neg_drop else 'FAIL'} — {neg_drop[:1]}")
     print(f"negative control id:     {'PASS' if neg_id else 'FAIL'} — {neg_id[:1]}")
+    print(f"negative control summary:{'PASS' if neg_summary else 'FAIL'} — {neg_summary[:1]}")
     return 0 if ok else 1
 
 

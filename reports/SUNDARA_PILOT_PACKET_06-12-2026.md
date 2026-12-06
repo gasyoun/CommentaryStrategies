@@ -54,12 +54,28 @@ negative control text:   PASS — ['word: sundara1/leonov/comment_1_1 field tier
 negative control status: PASS — ['word: sundara1/leonov/comment_1_6 field status_kostina differs']
 negative control drop:   PASS — ['word: record count 19 != expected 20']
 negative control id:     PASS — ['word: missing record sundara1/leonov/comment_1_3']
+negative control summary:PASS — ['portal summary: row 4 column 5 differs']
                                                                           (exit 0)
 ```
 
 **Wired into CI** (`.github/workflows/ci.yml`, job *Review platform contracts*): `--check` and `--selftest` now run on every push, so a hand-edited portal, a stale manifest or a drifted pin turns the job red instead of ageing quietly. `python-docx>=1.1` is installed in that job and added to `requirements.txt`.
 
-Three independent channels are compared, not one object with two renderings: the canonical JSON, the **docx tables read back with python-docx**, and the **portal DOM parsed with `html.parser`**. A text, status, count or ID mutation in either surface fails the check.
+Four channels are compared, not one object with three renderings: the canonical JSON, the **docx record tables read back with python-docx**, the **docx at-a-glance table**, the **portal DOM parsed with `html.parser`** (record fields *and* the summary table), and the diffable Markdown build source. The records must match in all four; the summary table is compared cell-by-cell against its own derivation from the records, so the at-a-glance view cannot say something the records do not.
+
+**Attack-tested, not asserted** (independent review pass, 06-12-2026, found the summary table unchecked — fixed and proved):
+
+```
+# hand-edited a status cell in the committed portal summary table
+$ python3 scripts/build_sundara_pilot_packet.py --check
+FAIL portal summary: row 1 column 5 differs                                     (exit 1)
+
+# hand-edited a note text inside the committed docx via python-docx
+$ python3 scripts/build_sundara_pilot_packet.py --check
+FAIL word: sundara1/leonov/comment_1_1 field tier2 differs                      (exit 1)
+
+# both restored -> exit 0
+PASS: 20 records parity across word/portal/canonical; pins current
+```
 
 **Independent re-derivation of the content layers** (also in the manifest, recomputed by `--check`):
 
