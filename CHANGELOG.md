@@ -1,4 +1,4 @@
-_Created: 13-06-2026 · Last updated: 29-11-2026_
+_Created: 13-06-2026 · Last updated: 07-12-2026_
 
 # Changelog
 
@@ -11,7 +11,16 @@ changes. Each released version is git-tagged (`vX.Y.Z`) with a matching
 Work not yet on `main` stays under **[Unreleased]**.
 
 ## [Unreleased]
-<!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
+
+### Added
+- **data/review_packet/h8808/** (H8808, DeepSeek v4.1 Flash): рецензентский пакет
+  Sundara 1.1–1.20 — Word-пакет, зеркальный портал только для чтения, манифест
+  с пинами обеих ревизий и sha256 источников, квитанция паритета. Паритет ID,
+  текста и статуса Word ↔ портал ↔ манифест проверяется побайтово
+  (`scripts/check_h8808_packet_parity.py`, 4 контроля: положительный + три
+  подмены), классификация изменений — `regenerated` 14 / `inherited` 6 /
+  `editorial_new` 4 / `expected_gap` 6 (Q62). Гейт `human:leonov,kostina`
+  остаётся; публикация — отдельное одобрение (Q76–Q79).
 
 ## [1.28.9] - 2026-11-29
 

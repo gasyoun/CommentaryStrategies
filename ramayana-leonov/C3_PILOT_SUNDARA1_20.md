@@ -1,6 +1,6 @@
 # C3 — пилот: 20 строф Sundara 1 (модель II, born-structured)
 
-_Created: 02-09-2026 · Last updated: 02-09-2026_
+_Created: 02-09-2026 · Last updated: 07-12-2026_
 
 > Шаг C3 дорожной карты ([docs/ROADMAP_2026H2.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/ROADMAP_2026H2.md), Workstream C).
 > Расширяет [C0.2](https://github.com/gasyoun/CommentaryStrategies/blob/main/ramayana-leonov/C0_SPECIMENS_SUNDARA1.md) (10 строф, три слепых аппарата) до 20 строф
@@ -38,6 +38,23 @@ _Created: 02-09-2026 · Last updated: 02-09-2026_
   работа рецензентов (Говиндараджа/Тилака как *независимая* проверка апарата Леонова, а не
   то, что Леонов уже процитировал из них).
 - **Ратификация `axis_2_kazansky`** и любых других осей — первый проход, гейт на review.
+
+## Рецензентский пакет (H8808, 07-12-2026)
+
+Для ревью Леонова/Костиной собран пакет, где каждый факт пилота показан с
+пином ревизии, стабильным ID и статусом по каждому рецензенту:
+[`data/review_packet/h8808/`](https://github.com/gasyoun/CommentaryStrategies/tree/main/data/review_packet/h8808) —
+Word-пакет, зеркальный портал только для чтения, манифест с контрольными
+суммами и [квитанция паритета](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/review_packet/h8808/parity_receipt.md).
+Оба вида совпадают по ID, тексту и статусу побайтово
+(`scripts/check_h8808_packet_parity.py --selftest`). Ярус 2 (14 строф) сверен
+дословно с `data/leonov_own_notes.json`, ярус 1 строф 1/3/6/7/8/10 — дословно
+с аппаратом II из [C0.2](https://github.com/gasyoun/CommentaryStrategies/blob/main/ramayana-leonov/C0_SPECIMENS_SUNDARA1.md),
+ярус 1 строф 16/18/19/20 помечен как новый и ждёт решения о размещении (Q69).
+Решения Леонова от 2026-07-11 (126 записей `gate_ledger`) покрывают аппарат
+песни 1, но не строки пилота — в пакете это «принято выше по конвейеру», сама
+строка остаётся предложенной. Поимённых решений Костиной в репозитории нет —
+её позиция открыта явно. Гейт ниже не снят.
 
 ## Гейт
 
