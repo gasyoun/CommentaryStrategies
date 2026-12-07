@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import math
 import re
 import subprocess
 import sys
@@ -24,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from secret_rules import scan_line  # noqa: E402 - sibling module, same directory
 
-GATE_VERSION = "1.0.0"
+GATE_VERSION = "1.11.0"
 _QUIET = False
 MARKER = "secret_gate.py"
 
@@ -262,7 +261,7 @@ def pushed_ranges(repo: Path, stdin_text: str) -> tuple[list[tuple[str, str]], i
             ranges.append((local_ref, NEW_BRANCH_PREFIX + local_sha))
     return ranges, seen
 
-def scan_commit_messages(repo: Path, spec: str, patterns: list[str]) -> list[dict]:
+def scan_commit_messages(repo: Path, spec: str) -> list[dict]:
     """A token in a commit message leaves the machine verbatim."""
     # NUL-separated records: a message body contains newlines and spaces, so any
     # line-oriented parse loses exactly the stand-alone secret line.
@@ -345,7 +344,7 @@ def main(argv=None) -> int:
                           file=sys.stderr)
                     return 2
                 findings.extend(scan_diff(text, patterns))
-                findings.extend(scan_commit_messages(repo, spec, patterns))
+                findings.extend(scan_commit_messages(repo, spec))
             return report(findings, "pre-push")
         if args.range:
             text = diff_for_range(repo, args.range)
@@ -354,7 +353,7 @@ def main(argv=None) -> int:
                       f"is a reviewed decision (set SECRET_GATE_IGNORE_CHANGE_OK=1 to accept it)", file=sys.stderr)
                 return 2
             findings = scan_diff(text, patterns)
-            findings.extend(scan_commit_messages(repo, args.range, patterns))
+            findings.extend(scan_commit_messages(repo, args.range))
             return report(findings, args.range)
         skipped: list[str] = []
         findings = scan_tree(repo, patterns, skipped=skipped)

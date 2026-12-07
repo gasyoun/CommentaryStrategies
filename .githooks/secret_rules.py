@@ -27,7 +27,7 @@ TOKEN_CLASSES = [
 ]
 
 ASSIGN_RE = re.compile(
-    r"(?<![A-Za-z0-9])(KEY|SECRET|TOKEN|PASSWORD|PASSWD|API_?KEY|ACCESS_?KEY|PRIVATE_?KEY)"
+    r"(?<![A-Za-z0-9])([A-Za-z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|PASSWD))"
     r"[A-Z_]*[\"']?\s*[=:]\s*[\"']?([A-Za-z0-9_\-/+=\.!@#$%&*]{20,})[\"']?", re.I)
 
 PLACEHOLDER_PREFIXES = (
