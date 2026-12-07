@@ -51,6 +51,8 @@ CENSUS = ROOT / "data" / "binary_census.json"
 #           соавтор/анонимизация): момент выкладки решает владелец
 # build-input — функциональный вход сборки (pandoc reference): остаётся в git,
 #           релизным ассетом быть не должен
+# derived — сгенерированный производный артефакт (H8808): пересобирается
+#           генератором из источников в git, ассетом релиза быть не должен
 VERDICTS = {
     "tronsky-XXX/sources/kazansky_1987.pdf": "rights",
     "ramayana-leonov/02_Lidova_31-66.pdf": "rights",
@@ -60,12 +62,14 @@ VERDICTS = {
     "tronsky-XXX/article_v_tronsky_anon.docx": "timing",
     "tronsky-XXX/scripts/custom-reference.docx": "build-input",
     "tronsky-XXX/scripts/tronsky_reference.docx": "build-input",
+    "data/review_packet/h8808/H8808_Sundara_1-20_review_packet.docx": "derived",
 }
 
 VERDICT_LABEL = {
     "rights": "правовая дорожка C (скан чужого текста)",
     "timing": "решение о моменте публикации (неопубликованная рукопись)",
     "build-input": "вход сборки — остаётся в git, не ассет",
+    "derived": "сгенерированный производный артефакт — пересобирается генератором",
 }
 
 # ---- распознавание бинарников ----------------------------------------------
@@ -194,6 +198,11 @@ def cmd_upload(args):
         _, verdict = by_path[path]
         if verdict == "build-input":
             print(f"ОТКАЗ: {path} — вход сборки, в релизы не выкладывается")
+            return 1
+        if verdict == "derived":
+            print(f"ОТКАЗ: {path} — сгенерированный артефакт "
+                  f"(scripts/build_h8808_sundara_review_packet.py), в релизы не "
+                  f"выкладывается")
             return 1
         if verdict == "rights" and not args.rights_cleared:
             print(f"ОТКАЗ: {path} — скан чужого охраняемого текста; без "

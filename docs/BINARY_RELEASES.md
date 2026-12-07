@@ -22,6 +22,7 @@ _Created: 29-08-2026 · Last updated: 29-08-2026_
 | [tronsky-XXX/archive/CommentaryStrategies-Tronsky30.docx](https://github.com/gasyoun/CommentaryStrategies/blob/main/tronsky-XXX/archive/CommentaryStrategies-Tronsky30.docx) | 0,03 МБ | **timing** — архивный черновик той же статьи | покрыт решением по статье |
 | [tronsky-XXX/article_v_tronsky_anon.docx](https://github.com/gasyoun/CommentaryStrategies/blob/main/tronsky-XXX/article_v_tronsky_anon.docx) | 0,03 МБ | **timing** — анонимизированная версия (слепое ревью) | покрыт решением по статье |
 | [tronsky-XXX/scripts/custom-reference.docx](https://github.com/gasyoun/CommentaryStrategies/blob/main/tronsky-XXX/scripts/custom-reference.docx) | 0,01 МБ | **build-input** — pandoc style reference | никто: остаётся в git, ассетом не бывает |
+| [data/review_packet/h8808/H8808_Sundara_1-20_review_packet.docx](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/review_packet/h8808/H8808_Sundara_1-20_review_packet.docx) | 0,05 МБ | **derived** — Word-пакет рецензентов, генерируется из пилота (H8808) | никто: пересобирается `scripts/build_h8808_sundara_review_packet.py`, ассетом не бывает |
 | [tronsky-XXX/scripts/tronsky_reference.docx](https://github.com/gasyoun/CommentaryStrategies/blob/main/tronsky-XXX/scripts/tronsky_reference.docx) | 0,01 МБ | **build-input** — pandoc style reference | никто: остаётся в git, ассетом не бывает |
 
 **Итог классификации: механически выкладываемых файлов сегодня — ноль.**
