@@ -22,10 +22,12 @@ minor .7-.9, major < .7) - the older alignment files document no thresholds.
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
 from sa_align import backend as _align_backend
 from sa_align import canon as norm
 

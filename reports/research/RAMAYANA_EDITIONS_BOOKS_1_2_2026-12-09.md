@@ -98,4 +98,4 @@ python data/analysis/ramayana_per_sarga_alignment.py bala ayodhya
 python data/analysis/ramayana_per_sarga_alignment.py aranya kishkindha  # книги 3–4, тот же прогон
 ```
 
-Книга 5 уже покрыта `data/edition_comparison/book_summary.json`; книга 6 — восстановленным выравниванием (`scripts/align_edition_kanda.py` → `yuddha_vulgate_alignment_2026-12-09.json`, затем `yuddha_per_sarga_2026-12-09.json`; у 14 сарг 17–30 пара заполнена по 5-граммовой близости и помечена). Книга 7 не сделана: Gita Supersite отдаёт по Уттаре «Data Entry In Progress» (проверено 09-12-2026), а другого текста южной Уттары в хозяйстве нет.
+Книга 5 уже покрыта `data/edition_comparison/book_summary.json`; книга 6 — восстановленным выравниванием (`data/analysis/align_edition_kanda.py` → `yuddha_vulgate_alignment_2026-12-09.json`, затем `yuddha_per_sarga_2026-12-09.json`; у 14 сарг 17–30 пара заполнена по 5-граммовой близости и помечена). Книга 7 не сделана: Gita Supersite отдаёт по Уттаре «Data Entry In Progress» (проверено 09-12-2026), а другого текста южной Уттары в хозяйстве нет.
