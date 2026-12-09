@@ -200,12 +200,12 @@ def main():
     for group, pattern in DENSITY:
         need(f"плотность: {group}", pattern.format(ru(rank[group], 1)))
     ut = n4["by_kanda"]["7"]
-    need("Uttarakāṇḍa", f"{ut['simple']} вхождений на {ut['files']} сарг")
+    need("Uttarakāṇḍa", f"{ut['simple']} вхождений простого стема на {ut['files']} сарг")
 
     # ---- «Махабхарата»
     bp = n3["by_parvan"]
     need("«Махабхарата» по парвам",
-         f"{n3['totals']['simple']} вхождений распределены",
+         f"{n3['totals']['simple']} вхождений простого стема распределены",
          f"(Vana) даёт {bp['3']['simple']},",
          f"вместе {bp['7']['simple'] + bp['6']['simple']} (",
          f"ещё {bp['1']['simple']} приходится на")
@@ -232,7 +232,7 @@ def main():
          f"{ru(n2['strata_density']['archaic_vedic']['simple_per'], 2)}",
          f"(Kathāsaritsāgara {ru(rank['Kathāsaritsāgara'], 1)}; "
          f"Bhāratamañjarī {ru(rank['Bhāratamañjarī'], 1)})",
-         f"Из {ot['form_family']} вхождений этого слоя {so['being']}")
+         f"Из {ot['form_family']} форм семейства {so['being']}")
     me, md = au["non_epic_senses"]["medicine"], n1["strata"]["medicine"]
     need("технические смыслы",
          f"жизнь — {au['by_label']['technical']} вхождений",
