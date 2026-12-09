@@ -33,6 +33,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 IN_DIR = HERE.parent.parent / "data" / "edition_comparison" / "gitasupersite_kandas"
 DATE = "2026-12-09"
+sys.path.insert(0, str(HERE.parent.parent / "scripts"))
+from sa_align import canon as _canon
+
+
+def _tokens(text: str) -> set:
+    """Character 5-grams of the space-free canon: robust to unspaced southern text."""
+    s = _canon(text or "").replace(" ", "")
+    return {s[i : i + 5] for i in range(max(0, len(s) - 4))}
 
 
 def sarga_of(locus: str | None) -> int | None:
@@ -44,10 +52,17 @@ def sarga_of(locus: str | None) -> int | None:
     return int(parts[1])
 
 
-def one_kanda(name: str) -> dict:
+def one_kanda(name: str, fill: bool = False) -> dict:
     src = IN_DIR / f"{name}_gitasupersite_alignment.json"
+    if not src.exists():
+        alt = sorted(IN_DIR.glob(f"{name}_vulgate_alignment_*.json"))
+        if not alt:
+            raise SystemExit(f"no alignment file for {name}")
+        src = alt[-1]
     data = json.loads(src.read_text(encoding="utf-8"))
     ce: dict[int, dict] = {}
+    a_sets: dict[int, set] = {}
+    b_sets: dict[int, set] = {}
     b_only_by_sarga: Counter = Counter()
     for pair in data.get("variants", []):
         a_s = sarga_of(pair.get("a_locus"))
@@ -58,14 +73,19 @@ def one_kanda(name: str) -> dict:
         row["pairs"] += 1
         if b_s is not None:
             row["b"][b_s] += 1
+        a_sets.setdefault(a_s, set()).update(_tokens(pair.get("a_text")))
+        if b_s is not None:
+            b_sets.setdefault(b_s, set()).update(_tokens(pair.get("b_text")))
     for item in data.get("a_only", []):
         a_s = sarga_of(item.get("locus"))
         if a_s is not None:
             ce.setdefault(a_s, {"pairs": 0, "a_only": 0, "b": Counter()})["a_only"] += 1
+            a_sets.setdefault(a_s, set()).update(_tokens(item.get("text")))
     for item in data.get("b_only", []):
         b_s = sarga_of(item.get("locus"))
         if b_s is not None:
             b_only_by_sarga[b_s] += 1
+            b_sets.setdefault(b_s, set()).update(_tokens(item.get("text")))
     rows = []
     for a_s in sorted(ce):
         row = ce[a_s]
@@ -88,6 +108,41 @@ def one_kanda(name: str) -> dict:
                 "southern_only_verses_of_mapped_sarga": b_only_by_sarga.get(mapped, 0),
             }
         )
+    # optional: fill pair-less sargas by token Jaccard inside the monotone bounds
+    for r in rows:
+        r["mapped_by"] = "pair-mode" if r["mapped_southern_sarga"] else None
+    if fill:
+        max_b = max(b_sets) if b_sets else 0
+        prev = 0
+        for idx, r in enumerate(rows):
+            if r["mapped_southern_sarga"]:
+                prev = r["mapped_southern_sarga"]
+                continue
+            nxt = next(
+                (
+                    x["mapped_southern_sarga"]
+                    for x in rows[idx + 1 :]
+                    if x["mapped_southern_sarga"]
+                ),
+                max_b + 1,
+            )
+            a = a_sets.get(r["critical_sarga"], set())
+            best, bestj = 0.0, None
+            for j in range(prev + 1, nxt):
+                b = b_sets.get(j, set())
+                if not a or not b:
+                    continue
+                jac = len(a & b) / len(a | b)
+                if jac > best:
+                    best, bestj = jac, j
+            if bestj is not None and best >= 0.05:
+                r["mapped_southern_sarga"] = bestj
+                r["mapped_share"] = round(best, 3)
+                r["mapped_by"] = "token-jaccard-fill"
+                r["southern_only_verses_of_mapped_sarga"] = b_only_by_sarga.get(
+                    bestj, 0
+                )
+                prev = bestj
     # monotonicity of the mode mapping: how often the mapped southern sarga decreases
     seq = [r["mapped_southern_sarga"] for r in rows if r["mapped_southern_sarga"]]
     inversions = sum(1 for x, y in itertools.pairwise(seq) if y < x)
@@ -113,14 +168,22 @@ def one_kanda(name: str) -> dict:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    names = sys.argv[1:] or ["bala"]
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    fill = "--fill-unmapped" in sys.argv[1:]
+    names = args or ["bala"]
     if names == ["all"]:
         names = sorted(
             p.name.split("_gitasupersite_alignment")[0]
             for p in IN_DIR.glob("*_gitasupersite_alignment.json")
         )
     for name in names:
-        report = one_kanda(name)
+        report = one_kanda(name, fill=fill)
+        if fill:
+            report["fill_note"] = (
+                "mapped_by=token-jaccard-fill: no variant pair exists; the southern sarga "
+                "was chosen by character 5-gram Jaccard (space-free canon) inside the monotone bounds of the "
+                "pair-mapped neighbours, and mapped_share holds that Jaccard"
+            )
         out = IN_DIR / f"{name}_per_sarga_{DATE}.json"
         out.write_text(
             json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"
