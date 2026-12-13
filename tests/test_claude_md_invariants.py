@@ -50,6 +50,8 @@ def test_no_utf8_bom_in_tracked_files() -> None:
         if not rel.endswith(exts):
             continue
         p = ROOT / rel
-        if p.is_file() and p.read_bytes()[:3] == b"\xef\xbb\xbf":
+        # Read only the 3 BOM bytes — full reads of the 170 MB JSON corpus
+        # made this one test ~90% of the suite's wall-clock.
+        if p.is_file() and p.open("rb").read(3) == b"\xef\xbb\xbf":
             boms.append(rel)
     assert not boms, f"UTF-8 BOM found in: {boms}"
