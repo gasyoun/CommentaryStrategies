@@ -8,7 +8,7 @@ Companion to
 [PLAN_CommentaryStrategies_SUNDARA_PACKET_SPOTCHECK_2026-12.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/PLAN_CommentaryStrategies_SUNDARA_PACKET_SPOTCHECK_2026-12.md).
 Canon: Uprava `docs/GRILL_SUNDARA_GATES_KOSTINA_DEADLINE_02-10-2026.md`.
 
-## W1a — packet ship + H1685 spotcheck + truth-pass (GLM, medium)
+## W1a — packet ship + H1685 spotcheck + truth-pass (DeepSeek, medium — retiered from GLM at mint)
 
 1. Packet: on current `main`, re-run PR #339's reproducibility and parity
    checks (pins, byte-identical rebuild, parity receipt). Green → the PR is
