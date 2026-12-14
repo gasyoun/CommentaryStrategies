@@ -1,10 +1,10 @@
-_Created: 10-07-2026 · Last updated: 05-09-2026_
+_Created: 10-07-2026 · Last updated: 01-12-2026_
 
 ---
 paper_id: A22
 title: "Submission-readiness report — A22 Nīlakaṇṭha commentary traditions (EN)"
 manuscript: "article3_nilakantha_en.md"
-venue: "@DECIDE — was Indologica Taurinensia (ceased with issue 45, 2019)"
+venue: "Bulletin of the School of Oriental and African Studies (BSOAS) — resolved 01-12-2026 (was Indologica Taurinensia, ceased 2019)"
 byline: "M. Gasūns (sole author)"
 orcid: 0000-0003-4513-884X
 readiness_now: 4/5
@@ -104,8 +104,7 @@ by then, soften to "submitted" or "in preparation" per venue convention.
 
 ## Remaining gates to 5/5 → submitted
 
-1. **[@DECIDE] Venue** — shared with A21 (IT defunct; Scrinium out of scope). The venue
-   choice decides which of the RU/EN pair leads and the cover-letter target.
+1. ~~**[@DECIDE] Venue**~~ ✅ **RESOLVED 01-12-2026 (M.G. interactive ruling):** **BSOAS** (*Bulletin of the School of Oriental and African Studies*). Unblocks cover-letter drafting once the author review pass and Paribok 2011 book check clear.
 2. **[@DO] Author review pass** — sign off that the EN faithfully renders the RU argument
    and reads as native scholarly English (the draft's own in-file gate).
 3. **[@DO] Paribok source check** (AXIS4_KD_DECISION §5) → ~~then mirror the A21 rewording

@@ -1,11 +1,11 @@
-_Created: 18-05-2026 · Last updated: 05-09-2026_
+_Created: 18-05-2026 · Last updated: 01-12-2026_
 
 ---
 title: "Indigenous and Academic Commentary Traditions: Nīlakaṇṭha's Bharatabhāvadīpa and Russian Translators of the Mahābhārata"
 author: "M. Gasūns"
 author-ru: "М. Ю. Гасунс"
 orcid: "0000-0003-4513-884X"
-target: "@DECIDE — was Indologica Taurinensia (ceased with issue 45, 2019); shares A21's venue decision"
+target: "Bulletin of the School of Oriental and African Studies (BSOAS) — resolved 01-12-2026 (replacing ceased Indologica Taurinensia)"
 status: "4/5 — draft (needs author review; Paribok attribution reworded 26-07-2026, bibliography book-check gate open)"
 date: 2026-05-18
 lang: en
@@ -31,7 +31,7 @@ keywords-en:
      + Table 1/2 captions and column headers — the scale is operational, built on the model of Paribok's distinction, not identical to it;
      the convergence is presented as structural correspondence, not empirical confirmation. Remaining gates: Paribok 2011 bibliography entry
      (book check, AXIS4_KD_DECISION §5 — do NOT "fix" from web sources) and author review of the reworded blocks.
-     Venue @DECIDE (Indologica Taurinensia ceased 2019; Scrinium out of scope — see SUBMISSION_READINESS_A21.md hostile check 02-07-2026). -->
+     Venue resolved 01-12-2026 (M.G. interactive ruling): BSOAS (Indologica Taurinensia ceased 2019; Scrinium out of scope — see SUBMISSION_READINESS_A21.md hostile check 02-07-2026). -->
 
 ---
 
