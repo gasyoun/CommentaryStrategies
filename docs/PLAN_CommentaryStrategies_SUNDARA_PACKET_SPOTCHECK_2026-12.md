@@ -36,7 +36,7 @@ CE sarga frame confirmed for all seven khandas (#348/#349).
 
 | Handoff slug | Model tier | Deliverable |
 |---|---|---|
-| `commentarystrategies-sundara-packet-spotcheck` | GLM (medium) | Packet ship path for PR #339 (reproducibility/parity green, merge-ready) + H1685 blind spotcheck execution against the recorded apply bar + CS-F4 queue truth-pass; apply wave (`flag_anchor` 5.21.19 → v.18) only inside the same handoff's gated tail if the bar is met |
+| `commentarystrategies-sundara-packet-spotcheck` | DeepSeek (medium, retiered from GLM at mint 14-12-2026 — GLM lane DEAD) | Packet ship path for PR #339 (reproducibility/parity green, merge-ready) + H1685 blind spotcheck execution against the recorded apply bar + CS-F4 queue truth-pass; apply wave (`flag_anchor` 5.21.19 → v.18) only inside the same handoff's gated tail if the bar is met |
 | `commentarystrategies-pr336-rebase` | DeepSeek (medium) | CS-F3: rebase PR #336 onto `origin/main`, land still-owed rulings, close superseded duplicates with pointers |
 
 Later waves (not minted by this batch): the apply wave proper if the spotcheck
