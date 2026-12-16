@@ -1,6 +1,6 @@
 # ROADMAP — CommentaryStrategies (2026-12 window)
 
-_Created: 14-12-2026 · Last updated: 14-12-2026_
+_Created: 14-12-2026 · Last updated: 16-12-2026_
 
 _Dr. Mārcis Gasūns_
 
@@ -9,8 +9,8 @@ Programme view for the December 2026 `/ask-batch` tranche 2. Index:
 
 | Wave | Content | Gate / trigger | State |
 |---|---|---|---|
-| W1a | Sundara packet ship path (PR #339) + H1685 blind spotcheck (133 cards) + queue truth-pass (CS-F1, CS-F4) | queued handoff launched by a human | 🟡 queued |
-| W1b | PR #336 rebase onto `main`, land still-owed rulings (CS-F3) | queued handoff launched by a human | 🟡 queued |
+| W1a | Sundara packet [#339](https://github.com/gasyoun/CommentaryStrategies/pull/339) + H1685 blind spotcheck (133 cards) + queue reconciliation (CS-F1, CS-F4) | Packet PR still open; record the blind verdict before changing anchors | 🟡 Review pending |
+| W1b | Rebase [#336](https://github.com/gasyoun/CommentaryStrategies/pull/336) and land the seven outstanding rulings (CS-F3) | Rebase recorded 15-12-2026. Merge is a separate event | 🟠 Rebased, PR still open |
 | W2 | Apply wave (`flag_anchor` 5.21.19 → v.18) if the spotcheck bar is met | spotcheck verdict | ⏸ verdict-gated |
 | — | Book 7 per-sarga mapping (CS-F2) | source input arrives | ⏸ external-blocked |
 

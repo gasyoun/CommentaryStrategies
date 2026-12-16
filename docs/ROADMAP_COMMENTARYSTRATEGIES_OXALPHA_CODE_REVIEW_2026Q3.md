@@ -1,8 +1,10 @@
 # CommentaryStrategies OxAlpha code-review roadmap
 
-_Created: 26-08-2026 · Last updated: 26-08-2026_
+_Created: 26-08-2026 · Last updated: 16-12-2026_
 
-Owner: H3551 (OxAlpha) — CommentaryStrategies 30-day risk-ranked code review and future independent review gate; intended executor OxAlpha (x-preview-f-free).
+> **Truth-pass 16-12-2026.** The review report, draft concurrency fix and inactive gate design landed. Evidence: [#214](https://github.com/gasyoun/CommentaryStrategies/pull/214), [#215](https://github.com/gasyoun/CommentaryStrategies/pull/215).
+
+Original review plan (H3551): CommentaryStrategies 30-day risk-ranked code review and future independent review gate.
 
 ## Wave 0 — adapter
 

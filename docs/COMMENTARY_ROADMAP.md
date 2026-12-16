@@ -1,10 +1,12 @@
 # Сундараканда (Леонов/Костина) — манифест стратегии и план работы
 
+> **Truth-pass 16-12-2026.** Пакет для рецензирования [#339](https://github.com/gasyoun/CommentaryStrategies/pull/339) еще на рассмотрении. Для [#336](https://github.com/gasyoun/CommentaryStrategies/pull/336) выполнено перебазирование, но изменения не вошли в `main`. Слепая проверка 133 карточек остается условием для изменения привязок. Одобрение второго этапа не подразумевается.
+
 > **Wave-2 verdict 22-10-2026 (H7126):** retained in place — live canonical Sundarakāṇḍa programme record; Phase-2 commentator apparatus stays human-gated (MG/Kostina approval) per the standing skill contract; all shipped waves verified.
 
 
 
-_Created: 01-07-2026 · Last updated: 28-07-2026_
+_Created: 01-07-2026 · Last updated: 16-12-2026_
 
 > **Что это.** Roadmap комментаторского аппарата Сундараканды: сверху — манифест стратегии и
 > редакционная политика (что и как комментируем), снизу — план, сроки и открытые решения. Вырос из
