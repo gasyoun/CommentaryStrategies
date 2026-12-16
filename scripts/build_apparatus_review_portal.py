@@ -114,8 +114,10 @@ def index_html(doc: dict, reviewer: str, slug: str) -> str:
 
 def webmanifest(reviewer: str) -> str:
     gen = REVIEWER_GEN.get(reviewer, reviewer)
+    slug = REVIEWER_SLUG[reviewer]
+    start = "./" if slug == "kostina" else "./" + paths_for(slug)["index"].name
     return json.dumps({"name": f"Сундараканда — рецензирование {gen}",
-                       "short_name": "Sundara review", "start_url": "./",
+                       "short_name": "Sundara review", "start_url": start,
                        "display": "standalone", "background_color": "#f6f2ea",
                        "theme_color": "#73562c"}, ensure_ascii=False, indent=2) + "\n"
 
@@ -124,7 +126,11 @@ def service_worker(doc: dict, slug: str) -> str:
     version = doc["manifest_hash"][:16]
     # kostina keeps the legacy cache name (saved PWA states must survive);
     # other reviewers namespace by slug so caches never collide.
-    cache = "sundara-review-" + (version if slug == "kostina" else f"{slug}-{version}")
+    prefix = "sundara-review-" + ("" if slug == "kostina" else f"{slug}-")
+    cache = prefix + version
+    # CacheStorage is shared by every app on the origin. A prefix-only
+    # match for kostina would also remove every other reviewer's cache.
+    cache_pattern = f"^{prefix}[a-f0-9]{{16}}$"
     index_name = "index.html" if slug == "kostina" else f"index_{slug}.html"
     webmanifest_name = "review.webmanifest" if slug == "kostina" else f"review_{slug}.webmanifest"
     manifest_name = "reviewer_manifest.json" if slug == "kostina" else f"reviewer_manifest_{slug}.json"
@@ -133,8 +139,8 @@ def service_worker(doc: dict, slug: str) -> str:
              "../../js/review-portal.js", "../../js/review-sync.js", "../../js/apparatus-review.js"]
     return f'''"use strict";const CACHE="{cache}";const SHELL={json.dumps(shell)};
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
-self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener("fetch",event=>{{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).then(response=>{{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response;}}).catch(()=>caches.match(event.request)));}});\n'''
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&/{cache_pattern}/.test(k)).map(k=>caches.delete(k))))));
+self.addEventListener("fetch",event=>{{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).then(response=>{{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response;}}).catch(()=>caches.match(event.request,{{cacheName:CACHE}}).then(hit=>hit||caches.match(event.request))));}});\n'''
 
 
 def expected(reviewer: str, slug: str) -> dict[Path, str]:
