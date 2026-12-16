@@ -43,7 +43,7 @@ EPITHETS_JSON = HERE.parent / "ramayana_epithets.json"
 SHLOKAS_SUNDARA = HERE.parent / "valmiki_shlokas" / "kanda_5_sundarakanda"
 
 sys.path.insert(0, str(HERE))
-import a74_c_branch_n1_n4 as n14  # noqa: E402 — метод H8579: классы, счётчики, слои
+import a74_c_branch_n1_n4 as n14
 
 PIN = "f6ec30f2fc0340189a39be8f47a792988f9f4784"   # пин хендоффа = пин свипа = пин H8579
 RAM, MBH = "Rāmāyaṇa", "Mahābhārata"
@@ -77,12 +77,12 @@ FORM_CLASSES = ["fem_i", "fem_ya", "gen_sg", "stem_inflected",
                 "compound_first", "compound_other", "cross_morpheme", "irregular"]
 
 # --- русский эпитетный материал ---------------------------------------------
-RU_WORD = re.compile("ракшас", re.I)
-RU_FORM = re.compile(r"ракшас[а-яё]*", re.I)
+RU_WORD = re.compile("ракшас", re.IGNORECASE)
+RU_FORM = re.compile(r"ракшас[а-яё]*", re.IGNORECASE)
 CAP_RU = re.compile(r"[А-ЯЁ][а-яё]+")
-OTHER_CLASS_WORDS = {"якшини": re.compile(r"якшин", re.I),
-                     "асуры": re.compile(r"асур", re.I),
-                     "данавы": re.compile(r"данав", re.I)}
+OTHER_CLASS_WORDS = {"якшини": re.compile(r"якшин", re.IGNORECASE),
+                     "асуры": re.compile(r"асур", re.IGNORECASE),
+                     "данавы": re.compile(r"данав", re.IGNORECASE)}
 ROSTER_ENTRY = "Ракшасы"
 # Класс носителя записи — чтение исполнителя по тексту самих записей (27-11-2026),
 # закрытый список: носитель вне списка останавливает прогон. Ростр (запись
@@ -548,7 +548,7 @@ def build_guards(vul):
                     # Английское написание может разойтись с глоссой (Surpanakha /
                     # Soorpanakha): в стихе с единственным именем по глоссе относим к нему.
                     key = names[0][1] if len(names) == 1 else tr
-                    mm = re.search(r"([ऀ-ॿ]+)\s+" + re.escape(tr) + r"\b", wbw, re.I)
+                    mm = re.search(r"([ऀ-ॿ]+)\s+" + re.escape(tr) + r"\b", wbw, re.IGNORECASE)
                     named_b.setdefault(key, []).append((vid, mm.group(1) if mm else None))
             if STEM in txt:
                 seen = 0

@@ -18,10 +18,10 @@ Sources (read-only):
 Deterministic, stdlib-only (difflib). Outputs under data/edition_comparison/.
 Usage: python scripts/compare_editions.py
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 from difflib import SequenceMatcher
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -38,7 +38,9 @@ OUTDIR = os.path.join(REPO, "data", "edition_comparison")
 VERSE_RE = re.compile(r"5\.(\d+)\.(\d+)([ac])\s+(.+)")
 
 sys.path.insert(0, HERE)
-from sa_align import canon as norm, backend as _align_backend  # noqa: E402
+from sa_align import backend as _align_backend
+from sa_align import canon as norm
+
 # `norm` = sanskrit_util nfold-based canon (strips diacritics/length, folds nasals→n):
 # neutralizes sandhi/orthographic noise so the SAME shloka matches across editions.
 
@@ -128,8 +130,8 @@ def main():
             for k in range(i2 - i1):
                 identical += 1
                 concordance.append({"status": "identical",
-                                    **{"critical": f"5.{crit[i1+k][0]}.{crit[i1+k][1]}",
-                                       "southern": f"5.{south[j1+k][0]}.{south[j1+k][1]}"}})
+                                    "critical": f"5.{crit[i1+k][0]}.{crit[i1+k][1]}",
+                                       "southern": f"5.{south[j1+k][0]}.{south[j1+k][1]}"})
         elif tag == "insert":
             for j in range(j1, j2):
                 s, v, t = south[j]
@@ -238,8 +240,7 @@ def main():
             if inter < 2:
                 continue
             j = inter / len(a | b)
-            if j > best:
-                best = j
+            best = max(best, j)
         r["best_crit_jaccard"] = round(best, 2)
         r["divergence"] = "structural_absence" if best < 0.25 else "reworded"
     structural_absence = [r for r in south_only if r["divergence"] == "structural_absence"]

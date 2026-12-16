@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from secret_rules import scan_line  # noqa: E402 - sibling module, same directory
+from secret_rules import scan_line
 
 GATE_VERSION = "1.11.0"
 _QUIET = False
@@ -46,7 +46,7 @@ IGNORE_FILE = ".secret-gate-ignore"
 def ignore_changed(text: str) -> bool:
     """The judged diff touches the exception list: a secret plus its own exemption in
     one push defeats the model, so that range is cannot-judge without an explicit ack."""
-    return bool(re.search(rf"^diff --git .*? b/{re.escape(IGNORE_FILE)}$", text, re.M))
+    return bool(re.search(rf"^diff --git .*? b/{re.escape(IGNORE_FILE)}$", text, re.MULTILINE))
 
 def load_ignore(root: Path) -> list[str]:
     """`.secret-gate-ignore`, one glob per line (`#` comments). SECRET_GATE_IGNORE

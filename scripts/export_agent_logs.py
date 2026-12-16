@@ -20,11 +20,11 @@ Example:
     python scripts/export_agent_logs.py \
         ~/.claude/projects/<slug>/<session-id> data/analysis/phase2_batch2/logs
 """
-import sys
+import glob
+import json
 import os
 import re
-import json
-import glob
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

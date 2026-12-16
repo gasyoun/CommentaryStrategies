@@ -31,15 +31,15 @@ def main():
         '<html lang="ru"><head><meta charset="utf-8">',
         "<title>H2833 — правка лексических примечаний песни 1: до/после</title>",
         '<link rel="stylesheet" href="../../css/commentary.css">',
-        "<style>.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;"
+        ("<style>.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;"
         "margin:1rem 0;padding:.8rem;border:1px solid #ddd;border-radius:6px}"
         ".before{color:#7a3030}.after{color:#1e5c1e}"
-        ".lemma{font-weight:bold;margin-top:1.5rem}</style>",
+        ".lemma{font-weight:bold;margin-top:1.5rem}</style>"),
         "</head><body>",
         '<main class="container"><div>',
         "<h1>H2833 — Гринцеровская правка лексических примечаний песни 1</h1>",
-        "<p>Конвенции: docs/LEXICAL_NOTE_STYLE_GRINTSER_2026.md. Правка внесена "
-        "в источники (JSON); бюллетень пересобран. Слева — до, справа — после.</p>",
+        ("<p>Конвенции: docs/LEXICAL_NOTE_STYLE_GRINTSER_2026.md. Правка внесена "
+        "в источники (JSON); бюллетень пересобран. Слева — до, справа — после.</p>"),
     ]
     total = 0
     for label, path in LEDGERS:

@@ -42,7 +42,7 @@ def audit(cards):
     per_card = []
     for src, shloka, lemma, text, verdict in cards:
         probs = []
-        toks = [w.lower() for w in re.findall(r"\b({0})\b".format(IAST_WORD), text) if len(w) > 3]
+        toks = [w.lower() for w in re.findall(rf"\b({IAST_WORD})\b", text) if len(w) > 3]
         counts = Counter(toks)
         lem = (lemma or "").lower()
         if lem and counts.get(lem, 0) >= 2:

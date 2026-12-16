@@ -34,9 +34,7 @@ Usage:
   python scripts/build_sutra_tm.py --check yoga,citta,brahman  # debug lookup
 """
 import argparse
-import glob
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -55,7 +53,8 @@ REPO   = Path(__file__).parent.parent
 MW_TM  = (REPO.parent / "SanskritLexicography" / "RussianTranslation"
           / "src" / "mw_en_tm.json")
 sys.path.insert(0, str(MW_TM.parent))
-from mw_en_tm import slp1_simplify as slp1_to_simple, build_simplified_index  # noqa: E402
+from mw_en_tm import build_simplified_index
+from mw_en_tm import slp1_simplify as slp1_to_simple
 
 BS_DIR = REPO / "data" / "brahmasutra"
 YS_DIR = REPO / "data" / "yogasutra"
@@ -95,15 +94,7 @@ def resolve_slp1(simple_form: str, idx: dict, mw_data: dict) -> str | None:
 # All entries MUST be simplified forms (all lowercase, digraphs, no long vowels,
 # visarga/anusvara stripped) so is_stop(slp1_to_simple(x)) works correctly.
 
-_STOP = frozenset("""
-    atha ata ca na api eva iva tu hi yat tat idam etat sa tad kim ayam
-    iti evam tata enam iha tatha yah tam tena tasya tesam tebhyah esah
-    imam atra tatra yatra tada yada sada asmin asmat tasmat yadyapi
-    tathapi param nanu tasmin kintu athava vapi capi nacet ced svayam
-    vai ha aho yadi mad tvam aham sah sa te asmad
-    pratham dvitiya trtiya caturtha pada adhyaya chapter padam
-    tad tu hi na va
-""".split())
+_STOP = frozenset(["atha", "ata", "ca", "na", "api", "eva", "iva", "tu", "hi", "yat", "tat", "idam", "etat", "sa", "tad", "kim", "ayam", "iti", "evam", "tata", "enam", "iha", "tatha", "yah", "tam", "tena", "tasya", "tesam", "tebhyah", "esah", "imam", "atra", "tatra", "yatra", "tada", "yada", "sada", "asmin", "asmat", "tasmat", "yadyapi", "tathapi", "param", "nanu", "tasmin", "kintu", "athava", "vapi", "capi", "nacet", "ced", "svayam", "vai", "ha", "aho", "yadi", "mad", "tvam", "aham", "sah", "sa", "te", "asmad", "pratham", "dvitiya", "trtiya", "caturtha", "pada", "adhyaya", "chapter", "padam", "tad", "tu", "hi", "na", "va"])
 
 
 def is_stop(simple: str) -> bool:
@@ -122,11 +113,9 @@ def greedy_segment(slp1_token: str, idx: dict, mw_data: dict,
     """
     token = slp1_token
     # Strip terminal visarga (always an inflectional ending, not part of stem)
-    if token.endswith('H'):
-        token = token[:-1]
+    token = token.removesuffix('H')
     # Strip terminal anusvara before checking
-    if token.endswith('M'):
-        token = token[:-1]
+    token = token.removesuffix('M')
 
     results = []
     pos = 0
@@ -314,7 +303,7 @@ def main():
         print(f"  Unique terms: {len(bs_out):,}")
         print(f"  Output: {BS_OUT}")
         if args.report:
-            print(f"\n── Top 30 BS terms ──")
+            print("\n── Top 30 BS terms ──")
             for k, v in list(bs_out.items())[:30]:
                 print(f"  {k!r:20s} ×{v['count']:3d}  "
                       f"{v['mw_gloss'][:60]}")
@@ -331,7 +320,7 @@ def main():
         print(f"  Unique terms: {len(ys_out):,}")
         print(f"  Output: {YS_OUT}")
         if args.report:
-            print(f"\n── Top 30 YS terms ──")
+            print("\n── Top 30 YS terms ──")
             for k, v in list(ys_out.items())[:30]:
                 print(f"  {k!r:20s} ×{v['count']:3d}  "
                       f"{v['mw_gloss'][:60]}")

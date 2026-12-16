@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """a74_a_registers.check_draft — числовой журнал микроразделов и ж. рода драфта M02.
 
 Сверяет каждое печатное число и каждую клетку таблиц микроразделов статьи M02
@@ -322,22 +321,22 @@ def main():
                        f"({ru(round(100 * rec['sundara']['fem_total'] / rec['totals']['fem_total'], 1), 1)} %)",
                        "(44 из 90)")), []))
     checks.append(("таблица 1: ж. колонка (Аранья/Сундара/Юддха/Всего)",
-                   f"{rk['Аранья']['fem_total']}/{rk['Сундара']['fem_total']}/"
-                   f"{rk['Юддха']['fem_total']}/{rec['totals']['fem_total']}",
+                   (f"{rk['Аранья']['fem_total']}/{rk['Сундара']['fem_total']}/"
+                   f"{rk['Юддха']['fem_total']}/{rec['totals']['fem_total']}"),
                    all(needle in draft_flat for needle in (
                        f"| Аранья | 2 242 | 277 | {rk['Аранья']['fem_total']} | 21 | 12,4 |",
                        f"| Сундара | 2 536 | 326 | {rk['Сундара']['fem_total']} | 62 | 12,9 |",
                        f"| Юддха | 5 209 | 877 | {rk['Юддха']['fem_total']} | 98 | 16,8 |",
-                       f"| **Всего** | **18 320** | **1 566** | **{rec['totals']['fem_total']}** | "
-                       f"**193** | **8,5** |")), []))
+                       (f"| **Всего** | **18 320** | **1 566** | **{rec['totals']['fem_total']}** | "
+                       f"**193** | **8,5** |"))), []))
     checks.append(("«Женская доля»: шапка и строки таблицы",
                    "ж. (rākṣasī + rākṣasy-)",
                    all(needle in draft_flat for needle in (
                        "| Книга | rākṣasa- всего | ж. (rākṣasī + rākṣasy-) | м./н. | ж. доля |",
                        row_micro("Бала"), row_micro("Аётья"), row_micro("Аранья"),
                        row_micro("Кишкиндха"), row_micro("Сундара"), row_micro("Юддха"),
-                       f"| Всего | 1 566 | {rec['totals']['fem_total']} | "
-                       f"{ru(rec['totals']['masc_other'])} | {ru(rec['totals']['fem_share_pct'], 1)} % |")), []))
+                       (f"| Всего | 1 566 | {rec['totals']['fem_total']} | "
+                       f"{ru(rec['totals']['masc_other'])} | {ru(rec['totals']['fem_share_pct'], 1)} % |"))), []))
     pf = rec["sundara"]["per_sarga_fem"]
     blk = sum(pf[str(s)] for s in range(22, 28))
     weep = sum(pf.get(str(s), 0) for s in range(14, 22))
@@ -346,11 +345,11 @@ def main():
     checks.append(("«Женская доля»: карта 90 (блок/23–26/плач/58/65/россыпь)",
                    f"{blk}/{s2326}/{weep}/{pf['58']}/{pf['65']}/{rest_karta}",
                    all(needle in draft_flat for needle in (
-                       f"Карта 90 ж. вхождений Сундары: стражи Ашока-рощи {blk} "
-                       f"(сарги 23–26 несут {s2326})",
+                       (f"Карта 90 ж. вхождений Сундары: стражи Ашока-рощи {blk} "
+                       f"(сарги 23–26 несут {s2326})"),
                        f"блок плача Ситы (сарги 14–21) — {weep}, пересказ Ханумана (58) — {pf['58']}",
-                       f"возвращение (65) — {pf['65']}, остальное — {rest_karta} россыпью "
-                       f"по саргам 1–59")), []))
+                       (f"возвращение (65) — {pf['65']}, остальное — {rest_karta} россыпью "
+                       f"по саргам 1–59"))), []))
     checks.append(("«Женская доля»: нормы и доли (8–10 %, Юддха, Сундара)",
                    f"Юддха {share('Юддха')} %, Сундара {ru(rec['sundara']['fem_share_pct'], 1)} %",
                    all(needle in draft_flat for needle in (

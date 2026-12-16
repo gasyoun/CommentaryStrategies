@@ -24,9 +24,9 @@ Format is per COMMENTARY_ROADMAP §3 and is [to ratify].
 Usage: python scripts/build_edition_footnotes.py
 Output: data/edition_footnotes/candidates.json + footnotes_review.html
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -38,7 +38,7 @@ OUTDIR = os.path.join(REPO, "data", "edition_footnotes")
 APPARATUS_PATH = os.path.join(REPO, "data", "analysis", "helayo_spike", "apparatus_sundara_variants.json")
 
 sys.path.insert(0, HERE)
-from footnote_review_required import (  # noqa: E402
+from footnote_review_required import (
     load_footnote_evidence_index,
     review_required_for_candidate,
     variant_locate,

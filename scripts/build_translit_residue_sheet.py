@@ -33,8 +33,8 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(REPO), "sanskrit-util", "py"))
 
-from csl_pyutil import RU_UI_STRINGS, render_review_sheet, mark_cyrillic  # noqa: E402
-from csl_pyutil.evidence import EvidenceManifest  # noqa: E402
+from csl_pyutil import RU_UI_STRINGS, mark_cyrillic, render_review_sheet
+from csl_pyutil.evidence import EvidenceManifest
 
 try:
     from sanskrit_util import from_slp1
@@ -165,15 +165,15 @@ def screen(cards):
         before = ctx[max(0, i - 30):i] if i >= 0 else ""
         if RECONSTRUCTION.search(before):
             out.append((c, "deterministic",
-                        "реконструкция (и.-е./слав.) — смешение письменности "
-                        "здесь нормативно, ложное срабатывание сканера"))
+                        ("реконструкция (и.-е./слав.) — смешение письменности "
+                        "здесь нормативно, ложное срабатывание сканера")))
             continue
         if (all(o["field"] in SLP1_FIELDS for o in c["occurrences"])
                 and re.fullmatch(r"[A-Za-z]+", c["word"])
                 and from_slp1 is not None):
             out.append((c, "deterministic",
-                        f"SLP1 в лемма-поле отклонённого кандидата → "
-                        f"from_slp1 даёт «{from_slp1(c['word'])}» однозначно"))
+                        (f"SLP1 в лемма-поле отклонённого кандидата → "
+                        f"from_slp1 даёт «{from_slp1(c['word'])}» однозначно")))
             continue
         human.append(c)
     return human, out
@@ -397,7 +397,7 @@ def main():
         from csl_pyutil.evidence import find_mixed_script
         html_out = render_review_sheet(items, cfg, screening=screening)
         visible = re.sub(r"<[^>]+>", " ", re.sub(
-            r"<(script|style)\b.*?</\1>", " ", html_out, flags=re.S | re.I))
+            r"<(script|style)\b.*?</\1>", " ", html_out, flags=re.DOTALL | re.IGNORECASE))
         for frag in find_mixed_script(visible):
             j = visible.find(frag)
             print(f"  {frag!r}: …{visible[max(0, j - 90):j + 60]!r}…")

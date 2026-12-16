@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """a74_census_verify - independent re-derivation of the DCS FORM-family headline.
 
 Third-family verification pass for A74/M02 §1.4.2a: instead of trusting

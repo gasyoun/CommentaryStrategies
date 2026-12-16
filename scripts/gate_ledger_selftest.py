@@ -29,8 +29,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import gate_ledger                      # noqa: E402
-import build_sarga_apparatus as bsa      # noqa: E402
+import build_sarga_apparatus as bsa
+import gate_ledger
 
 FAILED = []
 

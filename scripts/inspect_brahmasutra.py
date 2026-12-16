@@ -1,6 +1,12 @@
 """Verify sutra counts beyond 31 and intro paragraph structure."""
-import re, requests, urllib3, sys, time
+import re
+import sys
+import time
+
+import requests
+import urllib3
 from bs4 import BeautifulSoup
+
 urllib3.disable_warnings()
 sys.stdout.reconfigure(encoding="utf-8")
 

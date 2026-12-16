@@ -20,9 +20,12 @@ Rules:
   - Evidence is verse-level / soft — stated in every note.
   - UTF-8, no BOM.
 """
-import sys, json, re, collections
-from pathlib import Path
+import collections
+import json
+import re
+import sys
 from datetime import date
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -1025,7 +1028,7 @@ md_lines = [
     "",
     "| Показатель | Значение |",
     "|---|---|",
-    f"| Шлок в кн. V (гл. 1–68) | 2 859 |",
+    "| Шлок в кн. V (гл. 1–68) | 2 859 |",
     f"| Шлок с примечанием | {len(accepted_shlokas)} |",
     f"| Шлок без примечания | {2859 - len(accepted_shlokas)} |",
     f"| Всего примечаний | {total_notes_final} |",

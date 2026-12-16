@@ -11,7 +11,6 @@ Output:
 """
 
 import json
-import re
 import statistics
 import sys
 from collections import defaultdict
@@ -272,11 +271,11 @@ def main():
     (OUT / "bg_divergence.json").write_text(
         json.dumps(json_out, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"JSON → data/analysis/bg_divergence.json")
+    print("JSON → data/analysis/bg_divergence.json")
 
     html = render_html(results)
     (OUT / "bg_divergence.html").write_text(html, encoding="utf-8")
-    print(f"HTML → data/analysis/bg_divergence.html")
+    print("HTML → data/analysis/bg_divergence.html")
 
 
 if __name__ == "__main__":

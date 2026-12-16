@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Assemble the curated grintser (Rāmāyaṇa I-III deepening) cross-text notes.
 
 Each entry was hand-judged from the rare-shared-stem index
@@ -7,7 +6,10 @@ Each entry was hand-judged from the rare-shared-stem index
 parallel #sa/#ru is pulled LIVE from the corpus so the quoted text is exact and
 never hand-transcribed. Output: data/crosstext/ramayana_grintser.json
 """
-import json, sys, os, re
+import json
+import os
+import sys
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 

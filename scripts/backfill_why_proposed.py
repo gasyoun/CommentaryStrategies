@@ -8,10 +8,10 @@ injects Opus-authored rationales (why each note earns a place beyond the
 
 Usage: python scripts/backfill_why_proposed.py
 """
-import sys
-import os
-import json
 import glob
+import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
