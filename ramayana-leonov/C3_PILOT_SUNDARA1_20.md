@@ -1,6 +1,6 @@
 # C3 — пилот: 20 строф Sundara 1 (модель II, born-structured)
 
-_Created: 02-09-2026 · Last updated: 02-09-2026_
+_Created: 02-09-2026 · Last updated: 06-12-2026_
 
 > Шаг C3 дорожной карты ([docs/ROADMAP_2026H2.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/ROADMAP_2026H2.md), Workstream C).
 > Расширяет [C0.2](https://github.com/gasyoun/CommentaryStrategies/blob/main/ramayana-leonov/C0_SPECIMENS_SUNDARA1.md) (10 строф, три слепых аппарата) до 20 строф
@@ -43,5 +43,20 @@ _Created: 02-09-2026 · Last updated: 02-09-2026_
 
 **`{gate: human:leonov,kostina}`** — roadmap-пункт «Ревью Леонова/Костиной → итерация guidelines»
 (строка 127) требует их прочтения и решения; ни один тир этого не заменяет.
+
+## Пакет рецензента (H8808, 06-12-2026)
+
+Пилот отдаётся на ревью не JSON-файлом, а двумя согласованными видами одной и той же записи:
+компактным Word-пакетом и портальным видом только для чтения.
+
+- Word: [`data/packet/sundara1_pilot_c3_20_packet.docx`](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/packet/sundara1_pilot_c3_20_packet.docx) (одна таблица из 13 строк на строфу: ID заметки, строфа, URN, IAST, перевод, ярус 1, ярус 2, размещение, класс изменения, предлагаемый вариант, источники, статус каждого рецензента).
+- Портал (только чтение): [`data/packet/sundara1_pilot_c3_20_portal.html`](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/packet/sundara1_pilot_c3_20_portal.html).
+- Манифест пиннов и паритета: [`data/packet/sundara1_pilot_c3_20_manifest.json`](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/packet/sundara1_pilot_c3_20_manifest.json).
+- Сборка и сверка: `python3 scripts/build_sundara_pilot_packet.py` · `--check` · `--selftest` · `--verify-upstream <clone>`; отчёт — [reports/SUNDARA_PILOT_PACKET_06-12-2026.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/reports/SUNDARA_PILOT_PACKET_06-12-2026.md).
+
+**Контракт локально не изменился:** пакет — производный вид, канонический источник остаётся
+`data/sundara1_pilot_c3_20.json` (вендорная копия `gasyoun/Sundara-commentaries`). Статус каждой
+заметки в пакете — **открыт**; пакет не ратифицирует ни ярус, ни ось 2. Публикация (Q76–Q79)
+и полносборный LP-гейт не начинались.
 
 _Dr. Mārcis Gasūns_

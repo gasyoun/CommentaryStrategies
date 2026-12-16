@@ -51,6 +51,8 @@ CENSUS = ROOT / "data" / "binary_census.json"
 #           соавтор/анонимизация): момент выкладки решает владелец
 # build-input — функциональный вход сборки (pandoc reference): остаётся в git,
 #           релизным ассетом быть не должен
+# derived — производный артефакт из собственного корпуса: пересобирается
+#           скриптом (H8808: Word-пакет рецензента), релизным ассетом не является
 VERDICTS = {
     "tronsky-XXX/sources/kazansky_1987.pdf": "rights",
     "ramayana-leonov/02_Lidova_31-66.pdf": "rights",
@@ -60,12 +62,14 @@ VERDICTS = {
     "tronsky-XXX/article_v_tronsky_anon.docx": "timing",
     "tronsky-XXX/scripts/custom-reference.docx": "build-input",
     "tronsky-XXX/scripts/tronsky_reference.docx": "build-input",
+    "data/packet/sundara1_pilot_c3_20_packet.docx": "derived",
 }
 
 VERDICT_LABEL = {
     "rights": "правовая дорожка C (скан чужого текста)",
     "timing": "решение о моменте публикации (неопубликованная рукопись)",
     "build-input": "вход сборки — остаётся в git, не ассет",
+    "derived": "производный артефакт из своего корпуса (пересобирается скриптом)",
 }
 
 # ---- распознавание бинарников ----------------------------------------------
