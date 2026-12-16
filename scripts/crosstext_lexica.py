@@ -15,7 +15,10 @@ Method:
      the matching headword entry from each dict.
   4. Dump a raw index for agent curation -> data/crosstext/_lexica_raw_index.json
 """
-import sys, json, re, collections
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

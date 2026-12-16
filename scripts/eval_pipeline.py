@@ -13,7 +13,10 @@ Reports accuracy and confusion matrix for axis_2_kazansky and axis_4_paribok.
 These are the two axes that matter most for Article 1 (ВЯ) argument.
 """
 
-import sys, json, pathlib, argparse
+import argparse
+import json
+import pathlib
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -31,7 +34,7 @@ def load(path: pathlib.Path) -> list[dict]:
 
 def confusion_matrix(pairs: list[tuple]) -> dict:
     """pairs = [(gold, pred), ...]"""
-    labels = sorted(set(g for g, _ in pairs) | set(p for _, p in pairs))
+    labels = sorted({g for g, _ in pairs} | {p for _, p in pairs})
     matrix = defaultdict(Counter)
     for gold, pred in pairs:
         matrix[gold][pred] += 1
@@ -134,7 +137,7 @@ def main() -> None:
         print(f"\n## Summary ({len(results)} translators)")
         print(f"   axis_2_kazansky avg accuracy: {avg_k2:.1%}")
         print(f"   axis_4_paribok  avg accuracy: {avg_k4:.1%}")
-        print(f"   Target: ≥85% on both axes (Article 1 data quality threshold)")
+        print("   Target: ≥85% on both axes (Article 1 data quality threshold)")
 
 
 if __name__ == "__main__":

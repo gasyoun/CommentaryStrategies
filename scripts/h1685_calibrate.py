@@ -25,13 +25,12 @@ Writes data/analysis/h1685_adjudication/calibration.json.
 
 Usage: python scripts/h1685_calibrate.py [--sample N]
 """
-import sys
-import os
-import re
-import json
-import time
-import random
 import argparse
+import json
+import os
+import random
+import sys
+import time
 from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -45,8 +44,8 @@ OUT = os.path.join(OUTDIR, "calibration.json")
 SEED = 1685
 
 sys.path.insert(0, HERE)
-from h1685_evidence import build_global_matcher, load  # noqa: E402
-from compare_editions import load_critical, load_southern  # noqa: E402
+from compare_editions import load_critical, load_southern
+from h1685_evidence import build_global_matcher, load
 
 
 def pct(sorted_vals, p):
@@ -102,7 +101,7 @@ def main():
           f"{recovered}/{len(sample)} = {rec_rate:.1%}")
     for (st, res), n in sorted(by_status.items()):
         print(f"     {st:<10} {res:<5} {n}")
-    print(f"\n2. SEPARATION  best-global-Jaccard percentiles")
+    print("\n2. SEPARATION  best-global-Jaccard percentiles")
     print(f"     {'':<22}{'p1':>7}{'p5':>7}{'p10':>7}{'p25':>7}{'p50':>7}{'p75':>7}{'p90':>7}")
     print(f"     {'known-present (n=' + str(len(jac_pos)) + ')':<22}"
           + "".join(f"{pct(jac_pos, p):>7}" for p in (1, 5, 10, 25, 50, 75, 90)))

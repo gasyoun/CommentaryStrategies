@@ -63,7 +63,7 @@ DESTRUCTIVE_APPLIERS = (
 
 # Curated record floors live in tests/curated_floors.py (pytest-free, so the
 # `corpus` CI job can import it without pytest); re-exported here for tests.
-from curated_floors import CURATED_FLOORS_2026_09_08  # noqa: E402,F401
+from curated_floors import CURATED_FLOORS_2026_09_08  # noqa: F401
 
 # Exact source lines that pin a Windows checkout; rewritten per sandbox. The
 # value is a tuple of (old, new) pairs — one script pins two paths.
@@ -109,7 +109,7 @@ class Stage:
         dst.write_text(src, encoding="utf-8")
         return dst
 
-    def fixture(self, applier: str) -> "Stage":
+    def fixture(self, applier: str) -> Stage:
         """Copy tests/fixtures/appliers/<applier>/ over the sandbox root."""
         srcdir = FIXTURES / applier
         assert srcdir.is_dir(), f"no fixture tree for {applier}"

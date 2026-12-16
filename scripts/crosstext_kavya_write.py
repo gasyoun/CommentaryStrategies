@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 crosstext_kavya_write.py  — assemble the CURATED kāvya cross-text notes.
 
@@ -16,9 +15,10 @@ type: А = ходячая формула/гномическая максима/�
 
 Writes data/crosstext/kavya.json (UTF-8, no BOM). Never touches Leonov.
 """
-import sys, json
-from pathlib import Path
+import json
+import sys
 from datetime import date
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')

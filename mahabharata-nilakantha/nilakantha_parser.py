@@ -1,12 +1,13 @@
+import argparse
+import html as _html
+import json
 import os
 import re
 import sys
-import json
 import time
-import argparse
-import html as _html
-import urllib.request
 import urllib.error
+import urllib.request
+
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import transliterate
 
@@ -285,9 +286,9 @@ HARIVAMSHA = "harivamsha"
 _SHLOKA_START = re.compile(
     r'<div class="shloka[^"]*"\s+id="(P\d+_U\d+_A\d+_S\d+)"\s*>')
 _SHLOKA_TEXT = re.compile(
-    r'<p class="shloka_text[^"]*"[^>]*>(.*?)</p>', re.S)
+    r'<p class="shloka_text[^"]*"[^>]*>(.*?)</p>', re.DOTALL)
 _BHAVADEEPA = re.compile(
-    r'<p class="bhavadeepa"[^>]*>(.*?)</p>', re.S)
+    r'<p class="bhavadeepa"[^>]*>(.*?)</p>', re.DOTALL)
 _TAG = re.compile(r'<[^>]+>')
 _WS = re.compile(r'[ \t ]+')
 
@@ -296,7 +297,7 @@ def _clean_html(fragment):
     """HTML-фрагмент -> чистый Devanagari-текст (снять теги, <br>->\\n, unescape)."""
     if not fragment:
         return ""
-    t = re.sub(r'<br\s*/?>', '\n', fragment, flags=re.I)
+    t = re.sub(r'<br\s*/?>', '\n', fragment, flags=re.IGNORECASE)
     t = _TAG.sub('', t)          # убрать <span class="uvacha"> и прочие теги, сохранив текст
     t = _html.unescape(t)
     t = _WS.sub(' ', t)
@@ -321,7 +322,7 @@ def fetch_parva_page(parva, page, cache_dir, delay=1.0, timeout=60):
                 f.write(body)
             time.sleep(delay)     # вежливость к серверу
             return body
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError):
             if attempt == 2:
                 raise
             time.sleep(2 * (attempt + 1))

@@ -25,10 +25,10 @@ counts by layer/status, and the open human gates.
 Deterministic, stdlib-only.  Usage:
     python scripts/build_book_apparatus.py            # all 68 sargas
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 from collections import defaultdict
 from html.parser import HTMLParser
 
@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DATA = os.path.join(REPO, "data")
 sys.path.insert(0, HERE)
-from sa_align import find_sibling  # noqa: E402
+from sa_align import find_sibling
 
 SRC = os.path.join(REPO, "ramayana-leonov", "Рамаяна. Книга 5. Сундараканда 2026.html")
 T1 = os.path.join(DATA, "leonov_own_notes.json")
@@ -201,7 +201,7 @@ def main():
             body.append(f"**{v}.** {txt}{''.join(marks)}\n")
 
         sarga_notes = []
-        for v in sorted(set(k[1] for k in list(leo) + list(t2map) if k[0] == s)):
+        for v in sorted({k[1] for k in list(leo) + list(t2map) if k[0] == s}):
             entries = []
             for n in leo.get((s, v), []):
                 text = n["raw_text"].strip()

@@ -27,10 +27,10 @@ CLI (all optional; defaults reproduce the original Sundarakāṇḍa run exactly
 
 Stdlib-only. Read-only inputs. Usage: python build_edition_apparatus.py [opts]
 """
-import sys
-import os
-import json
 import argparse
+import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -38,7 +38,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_DEFAULT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from spike_helayo_align import clean, align_aksara  # noqa: E402
+from spike_helayo_align import align_aksara, clean
+
 # H776: akṣara-level aligner (align_aksara) replaces the char-level
 # gotoh+collapse_loci pair used through H784/H802/H804 -- same substitution
 # matrix underneath (nested inside align_aksara's per-syllable scoring), but

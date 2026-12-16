@@ -139,11 +139,11 @@ def main() -> int:
     for ds_id, out in sorted(declared.items()):
         path = path_by_dataset.get(ds_id)
         if path is None:
-            drift.append("{}: no matching pinned_artifacts entry".format(ds_id))
+            drift.append(f"{ds_id}: no matching pinned_artifacts entry")
             continue
         fpath = REPO / path
         if not fpath.is_file():
-            drift.append("{}: {} not found".format(ds_id, path))
+            drift.append(f"{ds_id}: {path} not found")
             continue
         raw = canonical(fpath.read_bytes())
         recomputed = {
@@ -155,8 +155,8 @@ def main() -> int:
             if recomputed[key] is None:
                 continue
             if recomputed[key] != out.get(key):
-                drift.append("{}: {} {!r} != recomputed {!r}".format(ds_id, key, out.get(key), recomputed[key]))
-    record("CHK-3-output-parity", not drift, "{} dataset(s)".format(len(declared)))
+                drift.append(f"{ds_id}: {key} {out.get(key)!r} != recomputed {recomputed[key]!r}")
+    record("CHK-3-output-parity", not drift, f"{len(declared)} dataset(s)")
     if drift:
         print(report(results, extra=drift))
 
@@ -167,18 +167,18 @@ def main() -> int:
         ds_id = sp["dataset"]
         commit = git("cat-file", "-t", sp["pin_commit"])
         if commit != "commit":
-            record("CHK-4-source-pin:{}".format(ds_id), True, "pin commit not reachable (shallow clone?)", skipped=True)
+            record(f"CHK-4-source-pin:{ds_id}", True, "pin commit not reachable (shallow clone?)", skipped=True)
             continue
         blob = git("show", "{}:{}".format(sp["pin_commit"], sp["source_path"]), binary=True)
         if blob is None:
-            pin4_drift.append("{}: blob unresolvable at pin".format(ds_id))
-            record("CHK-4-source-pin:{}".format(ds_id), False, "blob unresolvable")
+            pin4_drift.append(f"{ds_id}: blob unresolvable at pin")
+            record(f"CHK-4-source-pin:{ds_id}", False, "blob unresolvable")
             tag_ok = False
             continue
         dig = sha256_bytes(canonical(blob))
         matches_declared = dig == sp["sha256"]
         record(
-            "CHK-4-source-pin:{}".format(ds_id),
+            f"CHK-4-source-pin:{ds_id}",
             matches_declared,
             "pin {} digests {} (declared match: {})".format(sp["pin_commit"][:12], dig[:16], matches_declared),
         )
@@ -218,7 +218,7 @@ def report(results, fatal: str = None, extra=None) -> str:
     if fatal:
         lines.append("FATAL: " + fatal)
     for cid, res, detail in results:
-        lines.append("  [{}] {} — {}".format(res.rjust(4), cid, detail))
+        lines.append(f"  [{res.rjust(4)}] {cid} — {detail}")
     for e in extra or []:
         lines.append("         · " + e)
     passed = sum(1 for _, r, _ in results if r == "pass")

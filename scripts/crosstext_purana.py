@@ -9,7 +9,9 @@ Hanumān, Rāvaṇa's Purāṇic backstory, cosmological terms in Sundara.
 
 Method: curated-lexicon substring (same as dharmashastra.py).
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

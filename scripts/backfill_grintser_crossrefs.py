@@ -2,7 +2,11 @@
 Only entities CONFIRMED in Grintser's glossary (Books I-II) AND found as a proper
 inflected form in Books I-III text. Coordinate = first appearance (corpus-derived);
 review_required so the editor confirms against Grintser's printed apparatus."""
-import json,sys,re,unicodedata
+import json
+import re
+import sys
+import unicodedata
+
 sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
 S='C:/Users/user/Documents/GitHub/SamudraManthanam/web/corpus_builder/jsonl/'
 M=[('ā','A'),('ī','I'),('ū','U'),('ṝ','F'),('ṛ','f'),('ḹ','X'),('ḷ','x'),('ṅ','N'),('ñ','Y'),

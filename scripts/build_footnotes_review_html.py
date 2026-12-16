@@ -9,9 +9,9 @@ artifact (CLAUDE.md "Human review / gating artifacts") — NOT a checkbox markdo
 Usage: python scripts/build_footnotes_review_html.py
 Output: data/edition_footnotes/footnotes_review.html
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

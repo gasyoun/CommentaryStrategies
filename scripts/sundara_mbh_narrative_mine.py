@@ -10,7 +10,10 @@ gnomic parallel).
 
 Output: scratchpad/mbh_candidates.json (ranked candidate pairs, NOT final notes).
 """
-import sys, json, re, collections
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -36,32 +39,10 @@ LABELS = {
 }
 
 # Ultra-common epic function words / particles / pronouns / ubiquitous verbs+stems.
-STOP = set("""
-tat tato tatas tatra tada tadā iva ca tu iti eva api hi na sa te tam tan sma vai
-yat kim yad tad idam asya tasya atra yatra yatha tathā tatha puna punar atha
-atah ata ha svam tena yena cha anu upa pra sam pari nis nir dur sus abhi avi ava
-ati adhi aha ima maha mahA para param asmin tasmAt yasmin enam etat etad ayam imAn
-aham mama me tvam tava te vā va so 'sya 'pi 'tha 'bhavat 'bravIt evam tāḥ tān tāṃ
-yaḥ yā ye yān yām sā taiḥ tair tais kaḥ kā ke nara naram nareṣu rājan rājā rājñaḥ
-abravIt uvāca bravIti bhavati babhūva āsīt āsa gata gatā prāpya kṛtvā tasmin
-ubha ubhau sarva sarve sarvān sarvāḥ kāma artha bahu mahat mahā tasyāḥ tāsāṃ
-naḥ vaḥ asmākam yuṣmākam tataḥ kaścit kecit kasya kasmin
-nfpa nfpati BUmi loka jagat sthita sthitā vacana vAkya uvac
-abravIt provAca sūta vāsudeva
-""".split())
+STOP = {"tat", "tato", "tatas", "tatra", "tada", "tadā", "iva", "ca", "tu", "iti", "eva", "api", "hi", "na", "sa", "te", "tam", "tan", "sma", "vai", "yat", "kim", "yad", "tad", "idam", "asya", "tasya", "atra", "yatra", "yatha", "tathā", "tatha", "puna", "punar", "atha", "atah", "ata", "ha", "svam", "tena", "yena", "cha", "anu", "upa", "pra", "sam", "pari", "nis", "nir", "dur", "sus", "abhi", "avi", "ava", "ati", "adhi", "aha", "ima", "maha", "mahA", "para", "param", "asmin", "tasmAt", "yasmin", "enam", "etat", "etad", "ayam", "imAn", "aham", "mama", "me", "tvam", "tava", "te", "vā", "va", "so", "'sya", "'pi", "'tha", "'bhavat", "'bravIt", "evam", "tāḥ", "tān", "tāṃ", "yaḥ", "yā", "ye", "yān", "yām", "sā", "taiḥ", "tair", "tais", "kaḥ", "kā", "ke", "nara", "naram", "nareṣu", "rājan", "rājā", "rājñaḥ", "abravIt", "uvāca", "bravIti", "bhavati", "babhūva", "āsīt", "āsa", "gata", "gatā", "prāpya", "kṛtvā", "tasmin", "ubha", "ubhau", "sarva", "sarve", "sarvān", "sarvāḥ", "kāma", "artha", "bahu", "mahat", "mahā", "tasyāḥ", "tāsāṃ", "naḥ", "vaḥ", "asmākam", "yuṣmākam", "tataḥ", "kaścit", "kecit", "kasya", "kasmin", "nfpa", "nfpati", "BUmi", "loka", "jagat", "sthita", "sthitā", "vacana", "vAkya", "uvac", "abravIt", "provAca", "sūta", "vāsudeva"}
 
 # Pure-SLP1 STOP variants (the slp1 field uses A I U f x E O M H etc.)
-STOP_SLP1 = set("""
-tato tatas tatra tadA iva ca tu iti eva api hi na sa te tam tan sma vE yat kim yad
-tad idam asya tasya atra yatra yaTA taTA tatha punar aTa ataH ata ha svam tena yena
-ca anu upa pra sam pari nis nir dur sus aBi avi ava ati aDi aha ima mahA para param
-asmin tasmAt yasmin enam etat etad ayam imAn aham mama me tvam tava vA so api aTa
-evam yaH yA ye yAn yAm sA tEH tEs kaH kA ke nara naram narezu rAjan rAjA rAjYaH
-abravIt uvAca BavataH Bavati baBUva AsIt Asa gata gatA prApya kftvA tasmin uBa uBO
-sarva sarve sarvAn sarvAH kAma arTa bahu mahat mahA tasyAH tAsAM naH vaH asmAkam
-yuzmAkam kaScit kecit kasya kasmin nfpa nfpati BUmi loka jagat sTita sTitA vacana
-vAkya provAca sUta vAsudeva BavAn BAryA putra putraH rAjaputra nAma nAmnA gacCati
-""".split())
+STOP_SLP1 = {"tato", "tatas", "tatra", "tadA", "iva", "ca", "tu", "iti", "eva", "api", "hi", "na", "sa", "te", "tam", "tan", "sma", "vE", "yat", "kim", "yad", "tad", "idam", "asya", "tasya", "atra", "yatra", "yaTA", "taTA", "tatha", "punar", "aTa", "ataH", "ata", "ha", "svam", "tena", "yena", "ca", "anu", "upa", "pra", "sam", "pari", "nis", "nir", "dur", "sus", "aBi", "avi", "ava", "ati", "aDi", "aha", "ima", "mahA", "para", "param", "asmin", "tasmAt", "yasmin", "enam", "etat", "etad", "ayam", "imAn", "aham", "mama", "me", "tvam", "tava", "vA", "so", "api", "aTa", "evam", "yaH", "yA", "ye", "yAn", "yAm", "sA", "tEH", "tEs", "kaH", "kA", "ke", "nara", "naram", "narezu", "rAjan", "rAjA", "rAjYaH", "abravIt", "uvAca", "BavataH", "Bavati", "baBUva", "AsIt", "Asa", "gata", "gatA", "prApya", "kftvA", "tasmin", "uBa", "uBO", "sarva", "sarve", "sarvAn", "sarvAH", "kAma", "arTa", "bahu", "mahat", "mahA", "tasyAH", "tAsAM", "naH", "vaH", "asmAkam", "yuzmAkam", "kaScit", "kecit", "kasya", "kasmin", "nfpa", "nfpati", "BUmi", "loka", "jagat", "sTita", "sTitA", "vacana", "vAkya", "provAca", "sUta", "vAsudeva", "BavAn", "BAryA", "putra", "putraH", "rAjaputra", "nAma", "nAmnA", "gacCati"}
 
 _TOK = re.compile(r'[A-Za-z]{4,}')   # require length >=4 in slp1 to cut tiny words
 
@@ -105,7 +86,6 @@ def main():
     for p, o in sun_sa.items():
         for s in stems(o['slp1']):
             sun_idx[s].add(p)
-    sun_stem_count = {s: len(ps) for s, ps in sun_idx.items()}
 
     # load all sources, build a combined source index + per-work index
     src_sa = {}      # work -> {passage: obj}

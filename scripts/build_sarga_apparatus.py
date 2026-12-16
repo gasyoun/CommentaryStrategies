@@ -25,16 +25,16 @@ Vote controls on all non-tier-1 items, persisted in localStorage, exported via
 Usage:  python scripts/build_sarga_apparatus.py [sarga ...]     (default: 35 36 37)
 Output: data/apparatus/sarga_{NN}.html + sarga_{NN}.json
 """
-import sys
+import argparse
+import glob
+import hashlib
+import json
 import os
 import re
-import json
-import glob
-import argparse
-import hashlib
+import sys
 
-import gate_ledger
 import apparatus_notes
+import gate_ledger
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -623,8 +623,8 @@ def shared_page_template(page):
     """Replace legacy inline ballot code in generated output with shared assets."""
     page = re.sub(r"<style>.*?</style>",
                   '<link rel="stylesheet" href="../../css/apparatus-review.css">',
-                  page, count=1, flags=re.S)
-    return re.sub(r"<body>.*?</body>", SHARED_BODY, page, count=1, flags=re.S)
+                  page, count=1, flags=re.DOTALL)
+    return re.sub(r"<body>.*?</body>", SHARED_BODY, page, count=1, flags=re.DOTALL)
 
 
 PAGE = r"""<!DOCTYPE html>

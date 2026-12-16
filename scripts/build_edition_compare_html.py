@@ -9,9 +9,9 @@ reworded verses, word-variants, critical-only. No external deps; open locally.
 Usage: python scripts/build_edition_compare_html.py
 Output: data/edition_comparison/report.html
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

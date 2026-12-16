@@ -47,7 +47,7 @@ CALIBRATION = os.path.join(
 CANDIDATES = os.path.join(REPO, "data", "edition_footnotes", "candidates.json")
 
 sys.path.insert(0, HERE)
-from sa_align import canon  # noqa: E402
+from sa_align import canon
 
 # Apparatus "omitted here" marker — not a string to locate (H1685).
 EMPTY_READING = frozenset({"∅", "", "-", "—"})

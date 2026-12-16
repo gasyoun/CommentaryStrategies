@@ -15,7 +15,6 @@ Polite skip (exit 0, one note) when the sibling corpus is absent — same
 contract as the census itself.
 """
 import os
-import shutil
 import subprocess
 import sys
 import tempfile

@@ -14,9 +14,12 @@ Design principles:
   get no note.
 - All output files: UTF-8, no BOM, review_required: true throughout.
 """
-import sys, json, re, collections, subprocess
-from pathlib import Path
+import collections
+import json
+import re
+import sys
 from datetime import date
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -855,7 +858,7 @@ def process_chapter(ch_num: int, already_noted: set, book_omission_seen: set) ->
     return notes, already_noted, len(verses)
 
 # ── MAIN LOOP ─────────────────────────────────────────────────────────────────
-print(f"\nProcessing chapters 2–68 …")
+print("\nProcessing chapters 2–68 …")
 
 all_chapter_notes = {}   # ch_num → list of notes
 chapter_verse_counts = {}
@@ -913,7 +916,7 @@ book_notes.sort(key=shloka_sort_key)
 by_type    = collections.Counter(n['type'] for n in book_notes)
 by_trigger = collections.Counter(n['trigger'] for n in book_notes)
 by_prio    = collections.Counter(n['priority'] for n in book_notes)
-noted_shlokas = set(n['shloka'] for n in book_notes)
+noted_shlokas = {n['shloka'] for n in book_notes}
 total_verses  = sum(chapter_verse_counts.values())
 per_chapter_counts = {ch: len(all_chapter_notes.get(ch, [])) for ch in range(2, 69)}
 per_chapter_counts[1] = sum(1 for n in ch1_data if "_meta" not in n)
@@ -959,7 +962,7 @@ with open(DATA_DIR / "sundara_book_stats.json", 'w', encoding='utf-8') as f:
 print("Wrote sundara_book_stats.json")
 
 # ── SUMMARY REPORT ────────────────────────────────────────────────────────────
-print(f"\n=== BOOK-WIDE SUMMARY ===")
+print("\n=== BOOK-WIDE SUMMARY ===")
 print(f"Total verses (ch.1–68): {total_verses}")
 print(f"Total recommended notes: {len(book_notes)}")
 print(f"Verses with note: {len(noted_shlokas)} ({100*len(noted_shlokas)/total_verses:.1f}%)")

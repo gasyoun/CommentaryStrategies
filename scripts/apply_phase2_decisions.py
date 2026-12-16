@@ -37,11 +37,11 @@ After a real (non-dry) apply, rebuild the downstream artifacts:
 Usage: python scripts/apply_phase2_decisions.py <decisions.json>
            [--batch pilot|batch2|batch3|auto] [--dry-run] [--allow-flagged-anchor]
 """
-import sys
+import argparse
+import json
 import os
 import re
-import json
-import argparse
+import sys
 from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")

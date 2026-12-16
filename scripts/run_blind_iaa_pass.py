@@ -167,7 +167,7 @@ def write_inventory_md(inv: dict, path: Path) -> None:
     lines = [
         "# H2677 — unlabeled CS notes inventory",
         "",
-        f"_Created: 14-08-2026 · Last updated: 14-08-2026_",
+        "_Created: 14-08-2026 · Last updated: 14-08-2026_",
         "",
         "W1-CS inventory for [H2677 (Grok 4.6) — W1 Flash IAA on unlabeled CS notes](https://github.com/gasyoun/Uprava/blob/main/handoffs/H2677-Grok_CommentaryStrategies_deepseek-w1-cs-unlabeled-axes_13.08.26.md).",
         "Gold 300 is skipped. IAA `sources/{tr}_notes.json` is already the gold sample.",
@@ -313,11 +313,11 @@ def write_report(path: Path, inv: dict, schema: dict, spend: dict,
     lines = [
         "# H2677 — W1 Flash IAA unlabeled CS notes",
         "",
-        f"_Created: 14-08-2026 · Last updated: 14-08-2026_",
+        "_Created: 14-08-2026 · Last updated: 14-08-2026_",
         "",
-        f"Run UTC: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')}Z. "
+        (f"Run UTC: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')}Z. "
         "Model `deepseek-v4-flash` @ `https://api.deepseek.com`. "
-        "Executor Grok 4.6 (`grok-4.6`).",
+        "Executor Grok 4.6 (`grok-4.6`)."),
         "",
         "## Counts",
         "",
