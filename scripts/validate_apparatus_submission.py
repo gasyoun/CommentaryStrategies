@@ -20,7 +20,9 @@ def canonical(doc: object) -> bytes:
                       separators=(",", ":")).encode("utf-8")
 
 
-def validate(doc: dict, manifest: dict | None = None) -> list[str]:
+def validate(doc: object, manifest: dict | None = None) -> list[str]:
+    if not isinstance(doc, dict):
+        return ["submission must be a JSON object"]
     manifest = manifest or json.loads(MANIFEST.read_text(encoding="utf-8"))
     errors: list[str] = []
     if doc.get("schema_version") != 1 or doc.get("reviewer") != "Костина":
@@ -30,7 +32,8 @@ def validate(doc: dict, manifest: dict | None = None) -> list[str]:
     if doc.get("source_hash") != manifest.get("source_hash"):
         errors.append("source_hash mismatch")
     rows = doc.get("sargas")
-    if not isinstance(rows, list) or [r.get("sarga") for r in rows] != list(range(1, 69)):
+    if (not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows)
+            or [row.get("sarga") for row in rows] != list(range(1, 69))):
         errors.append("sargas must be exactly ordered unique 1–68")
         return errors
     allowed_by_sarga: dict[int, dict[str, dict]] = {}
