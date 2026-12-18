@@ -21,7 +21,9 @@ _Created: 24-04-2026 · Last updated: 26-08-2026_
 | Файл | Назначение |
 |------|-----------|
 | [docs/GEMINI.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/GEMINI.md) | Контекст для AI-агентов (читать первым) |
-| [docs/ROADMAP_2026H2.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/ROADMAP_2026H2.md) | Актуальный план (v2.0): DH-санация, праксис Сундараканды, греко-санскритское сравнение |
+| [docs/ROADMAP_2026H2.md](docs/ROADMAP_2026H2.md) | Базовый план на второе полугодие 2026 года: DH-санация, праксис Сундараканды, греко-санскритское сравнение |
+| [Декабрьская очередь Сундараканды](docs/ROADMAP_CommentaryStrategies_2026-12.md) | W1a: пакет и слепая проверка; W1b: сверка семи решений. [Критерии приёмки](docs/VERIFICATION_CommentaryStrategies_SUNDARA_PACKET_SPOTCHECK.md) |
+| [Проверка готовности, 18.12.2026](reports/SUNDARA_READINESS_CHECK_2026-12-18.md) | Подтверждённые проверки, источники и оставшиеся редакторские гейты |
 | [archive/ROADMAP.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/archive/ROADMAP.md) | Прежний пятифазный план (v1.0, фазы 1–3 выполнены; в архиве с 26-08-2026, остаток перенесён в ROADMAP_2026H2.md) |
 | [docs/ARCHITECTURE.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/ARCHITECTURE.md) | Архитектурный обзор |
 | [docs/TYPOLOGY_GREEK_SANSKRIT.md](https://github.com/gasyoun/CommentaryStrategies/blob/main/docs/TYPOLOGY_GREEK_SANSKRIT.md) | Сравнительная типология: схолии vs ṭīkā |
