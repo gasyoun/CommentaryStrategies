@@ -129,6 +129,9 @@ def main():
             urn, ok, note = derive(rec["shloka_addr"])
             total += 1
             if ok:
+                if check and rec.get("urn") != urn:
+                    bad.append((rec.get("comment_id", "?"), rec["shloka_addr"],
+                                f"сохранённый URN {rec.get('urn')!r} ≠ {urn!r}"))
                 new_records.append(reorder(rec, urn))
             else:
                 # Не пишем urn:null/непроверенный — оставляем запись как есть и репортим.
@@ -149,5 +152,8 @@ def main():
         print("✓ Все адреса разобраны, перекрёстная проверка книга↔номер пройдена.")
 
 
+    return 1 if check and bad else 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
