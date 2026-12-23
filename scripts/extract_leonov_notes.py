@@ -11,10 +11,10 @@ Deterministic, stdlib-only (html.parser).
 
 Usage: python scripts/extract_leonov_notes.py
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 from html.parser import HTMLParser
 
 sys.stdout.reconfigure(encoding="utf-8")

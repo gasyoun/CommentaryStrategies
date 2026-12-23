@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "tests"))
 
-from curated_floors import CURATED_FLOORS_2026_09_08  # noqa: E402
+from curated_floors import CURATED_FLOORS_2026_09_08
 
 
 def _load(rel: str):

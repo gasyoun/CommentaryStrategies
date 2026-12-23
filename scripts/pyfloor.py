@@ -24,7 +24,6 @@ Deliberately written without f-strings or any post-3.5 syntax: this module must 
 able to *parse* under a below-floor interpreter in order to print why it refuses.
 """
 
-import io
 import os
 import sys
 
@@ -172,7 +171,7 @@ def require(minimum=None, tool=None):
 
 def read_text(path, encoding=None, errors=None, newline=None):
     """Exactly `Path(path).read_text(encoding, errors, newline)` from Python 3.13."""
-    with io.open(path, "r", encoding=encoding, errors=errors, newline=newline) as fh:
+    with open(path, "r", encoding=encoding, errors=errors, newline=newline) as fh:
         return fh.read()
 
 
@@ -180,7 +179,7 @@ def write_text(path, data, encoding=None, errors=None, newline=None):
     """Exactly `Path(path).write_text(data, encoding, errors, newline)` from Python 3.13."""
     if not isinstance(data, str):
         raise TypeError("data must be str, not " + type(data).__name__)
-    with io.open(path, "w", encoding=encoding, errors=errors, newline=newline) as fh:
+    with open(path, "w", encoding=encoding, errors=errors, newline=newline) as fh:
         return fh.write(data)
 
 

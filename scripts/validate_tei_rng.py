@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Полная RelaxNG-валидация tei/*.xml против схемы tei_all (шаг B3 дорожной карты).
 
 Экспортер export_tei.py проверяет выгрузку разбором через ElementTree — это
@@ -19,10 +18,10 @@ xml/tei/custom/schema/relaxng/tei_all.rng из релиза TEI P5
 """
 
 import os
+import pathlib
 import shutil
 import subprocess
 import sys
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

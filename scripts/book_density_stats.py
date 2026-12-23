@@ -14,10 +14,10 @@ Measures, for every sarga of the southern vulgate Sundarakāṇḍa:
 Writes data/analysis/book_density_stats.json and prints a compact table.
 Deterministic, stdlib-only.
 """
-import sys
-import os
 import json
+import os
 import re
+import sys
 from collections import defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -26,7 +26,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from sa_align import find_sibling  # noqa: E402
+from sa_align import find_sibling
 
 TARGET = 0.37
 

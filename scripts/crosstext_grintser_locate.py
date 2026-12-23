@@ -10,7 +10,9 @@ Usage:
   work in: sund bala ayodhya aranya all
 UTF-8, no BOM.
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

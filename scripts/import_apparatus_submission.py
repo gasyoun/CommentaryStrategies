@@ -14,8 +14,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-import gate_ledger  # noqa: E402
-from validate_apparatus_submission import canonical, validate  # noqa: E402
+import gate_ledger
+from validate_apparatus_submission import canonical, validate
 
 
 def reviewer_subtree(doc: dict, reviewer: str) -> dict:

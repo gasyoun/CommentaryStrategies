@@ -5,7 +5,10 @@ Output files:
   data/sundara_ch1_corpus_relevance.json
   data/leonov_sundara_ch1_candidates.json
 """
-import sys, os, json, re, collections, math
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -46,14 +49,14 @@ def slp1_tokens(text: str) -> list[str]:
 # Stop-set: ultra-common SLP1 words (function words, particles, copula etc.)
 STOP_SLP1 = {
     'tat','tato','iva','ca','tu','iti','eva','api','hi','na','sa','te','tam',
-    'sma','vai','vai','yat','kim','yad','tad','idam','asya','tasya','atra',
-    'tatra','yatra','atra','puna','atha','tatah','tatas','tatHA','yathA',
-    'atah','ata','sma','ha','svam','tat','tat','iti','yena','yasya',
+    'sma','vai','yat','kim','yad','tad','idam','asya','tasya','atra',
+    'tatra','yatra','puna','atha','tatah','tatas','tatHA','yathA',
+    'atah','ata','ha','svam','yena','yasya',
     'asmin','tasmAt','yasmin','enam','etat','etad','ayam','imAn',
-    'mahA','maha','para','param','tena','yena','cha','cha',
+    'mahA','maha','para','param','tena','cha','cha',
     # short noise
     'anu','upa','pra','sam','pari','nis','nir','dur','sus','abhi',
-    'avi','ava','ati','adhi','aha','ima','ima',
+    'avi','ava','ati','adhi','aha','ima',
 }
 
 def content_tokens(slp1: str) -> set[str]:
@@ -212,7 +215,7 @@ for fpath in all_jsonl:
 # Sort by shared stems descending
 relevance_results.sort(key=lambda x: x['shared_stems'], reverse=True)
 print(f"  Works with shared stems: {len(relevance_results)}")
-print(f"  Top-10:")
+print("  Top-10:")
 for r in relevance_results[:10]:
     print(f"    {r['file']:50s}  shared={r['shared_stems']:4d}  ({r['overlap_pct']}%)")
 
@@ -604,7 +607,7 @@ for k, v in stats.items():
         print(f"  {k}: {v}")
 
 print("\n✓ Pipeline complete — Steps 0–3 done.")
-print(f"  Deliverables:")
+print("  Deliverables:")
 print(f"    {rel_path}")
 print(f"    {cand_path}")
 print(f"    {stats_path}")

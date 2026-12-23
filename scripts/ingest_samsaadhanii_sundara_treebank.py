@@ -48,7 +48,6 @@ import hashlib
 import json
 import os
 import re
-import sys
 from collections import Counter
 from datetime import date
 
@@ -425,9 +424,8 @@ mode), not this table.
 | sarga.anvaya | slokano | first words (WX) | IAST |
 |---|---|---|---|
 """)
-        for s in sample:
-            fh.write(f"| {s['sarga.anvaya']} | {s['slokano']} | {' '.join(s['first_words_wx'])} | {' '.join(s['first_words_iast'])} |\n")
-        fh.write(f"""
+        fh.writelines(f"| {s['sarga.anvaya']} | {s['slokano']} | {' '.join(s['first_words_wx'])} | {' '.join(s['first_words_iast'])} |\n" for s in sample)
+        fh.write("""
 ## Residue
 
 - Upstream carries **no LICENSE**: the row-level layer is deliberately NOT

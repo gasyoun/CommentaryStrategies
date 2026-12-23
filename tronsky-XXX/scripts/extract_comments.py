@@ -1,5 +1,5 @@
-import os
 from docx import Document
+
 
 def extract_comments(docx_path):
     doc = Document(docx_path)

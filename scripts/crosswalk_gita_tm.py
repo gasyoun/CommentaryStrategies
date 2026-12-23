@@ -33,7 +33,6 @@ Usage:
 """
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -48,8 +47,7 @@ OUT     = REPO / "data" / "gita_tm_slp1.json"
 MW_TM   = (REPO.parent / "SanskritLexicography" / "RussianTranslation"
            / "src" / "mw_en_tm.json")
 sys.path.insert(0, str(MW_TM.parent))
-from mw_en_tm import build_simplified_index  # noqa: E402
-
+from mw_en_tm import build_simplified_index
 
 # ── Gita key → candidate stem forms ──────────────────────────────────────────
 # gita_tm keys are inflected forms. We try stripping common endings to find
@@ -207,7 +205,7 @@ def main():
     print(f"Output    : {OUT}")
 
     if args.report:
-        print(f"\n── Top 20 unmatched (by frequency) ──")
+        print("\n── Top 20 unmatched (by frequency) ──")
         for key, cnt in sorted(unmatched_terms, key=lambda x: -x[1])[:20]:
             entry = gita_data.get(key, {})
             sample = entry['glosses'][0][:70] if entry.get('glosses') else ''

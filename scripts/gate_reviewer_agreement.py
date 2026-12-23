@@ -39,9 +39,8 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import gate_ledger                                        # noqa: E402
-from compute_iaa_kappa import (SEED, N_BOOT, bootstrap_ci,  # noqa: E402
-                               confusion)
+import gate_ledger
+from compute_iaa_kappa import N_BOOT, SEED, bootstrap_ci, confusion
 
 ROOT = HERE.parent
 LEDGER = ROOT / "data" / "apparatus" / "gate_ledger.json"

@@ -176,10 +176,10 @@ def drift_check() -> int:
         if drift:
             print(f"FAIL: {slug} ballot and view-only twin disagree: "
                   + ", ".join(drift)
-                  + f"\n      rebuild BOTH: build_sarga_apparatus.py <NN> and "
-                    f"build_sarga_apparatus.py --reviewer "
+                  + "\n      rebuild BOTH: build_sarga_apparatus.py <NN> and "
+                    "build_sarga_apparatus.py --reviewer "
                   + next(k for k, v in REVIEWER_SLUG.items() if v == slug)
-                  + f" <NN>")
+                  + " <NN>")
             failures += 1
     return failures
 

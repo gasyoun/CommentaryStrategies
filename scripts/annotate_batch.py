@@ -38,7 +38,13 @@ See docs/ANNOTATION_BACKENDS.md for per-provider recipes.
 Resumable: skips notes already in the output file (matched by comment_id).
 """
 
-import sys, os, json, re, time, argparse, pathlib
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import time
 from datetime import datetime, timezone
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -310,8 +316,8 @@ def run(translator: str, backend_name: str, model: str, limit: int | None,
 
     if not source_file.exists():
         print(f"ERROR: source file not found: {source_file}")
-        print(f"  Expected format: array of objects with 'raw_text' field.")
-        print(f"  See sources/README.md for format specification.")
+        print("  Expected format: array of objects with 'raw_text' field.")
+        print("  See sources/README.md for format specification.")
         sys.exit(1)
 
     notes: list[dict] = json.loads(source_file.read_text(encoding="utf-8"))
@@ -425,7 +431,7 @@ def run(translator: str, backend_name: str, model: str, limit: int | None,
     else:
         print(f"\nNo notes classified ({errors} errors); output file not written.")
     if errors:
-        print(f"  Re-run to retry failed notes (pipeline is resumable).")
+        print("  Re-run to retry failed notes (pipeline is resumable).")
 
 
 # ── CLI ────────────────────────────────────────────────────────────────────────
