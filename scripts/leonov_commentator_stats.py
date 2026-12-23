@@ -11,9 +11,9 @@ Deterministic, stdlib-only.
 Usage: python scripts/leonov_commentator_stats.py
 Output: data/analysis/leonov_commentator_stats.json (+ printed table)
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

@@ -52,7 +52,6 @@ Usage:
 import argparse
 import csv
 import json
-import os
 import re
 import sys
 from collections import defaultdict
@@ -65,7 +64,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 
 sys.path.insert(0, str(REPO.parent / "sanskrit-util" / "py"))
-from sanskrit_util import (  # noqa: E402
+from sanskrit_util import (
     from_slp1,
     linkid_build_anchor_id,
     linkid_build_target_locus,
@@ -74,11 +73,11 @@ from sanskrit_util import (  # noqa: E402
 )
 
 sys.path.insert(0, str(REPO.parent / "kosha" / "scripts"))
-from concordance_core import TIER_CONFIDENCE  # noqa: E402
+from concordance_core import TIER_CONFIDENCE
 
 sys.path.insert(0, str(REPO.parent / "csl-pyutil"))
-from csl_pyutil import render_review_sheet  # noqa: E402
-from csl_pyutil.evidence import EvidenceManifest  # noqa: E402
+from csl_pyutil import render_review_sheet
+from csl_pyutil.evidence import EvidenceManifest
 
 LEXICAL_DIR = REPO / "data" / "lexical"
 MW_ROOTS = REPO.parent / "WhitneyRoots" / "crosswalk" / "mw_roots.json"
@@ -300,28 +299,28 @@ def write_dedup_report(records, unresolved, stats):
     lines = [
         "# Dedup vs Leonov/Kostina 1058 — Type-D Sundara pilot (H3346)",
         "",
-        f"_Generated: {DATE} · baseline: "
+        (f"_Generated: {DATE} · baseline: "
         f"[leonov_own_notes.json](https://github.com/gasyoun/"
         f"CommentaryStrategies/blob/main/data/leonov_own_notes.json) "
-        f"({stats['leonov_baseline_total']} notes)_",
+        f"({stats['leonov_baseline_total']} notes)_"),
         "",
         "| dedup_status | rows | meaning |",
         "|---|---|---|",
-        f"| unique-vs-1058 | {counts['unique-vs-1058']} | no tier-1 note on "
-        "that verse at all |",
-        f"| verse-overlap | {counts['verse-overlap']} | tier-1 covers the "
-        "verse but never cites this root — complementary, keep candidate |",
-        f"| root-overlap | {counts['root-overlap']} | a tier-1 note on the "
+        (f"| unique-vs-1058 | {counts['unique-vs-1058']} | no tier-1 note on "
+        "that verse at all |"),
+        (f"| verse-overlap | {counts['verse-overlap']} | tier-1 covers the "
+        "verse but never cites this root — complementary, keep candidate |"),
+        (f"| root-overlap | {counts['root-overlap']} | a tier-1 note on the "
         "same verse mentions this root too — duplicate-or-merge suspect, "
-        "vote first |",
+        "vote first |"),
         "",
-        f"Scanned {stats['notes_with_citations']}/{stats['notes_scanned']} "
+        (f"Scanned {stats['notes_with_citations']}/{stats['notes_scanned']} "
         "lexical notes carried ≥1 root citation; "
         f"{len(unresolved)} cited forms were skipped because their SLP1 key "
         "is absent from the WhitneyRoots mw_roots inventory (reuse-don't-"
         "mint, TYPED_LINK_ID_GRAMMAR §0) — listed in "
         "[dedup_vs_1058.json](https://github.com/gasyoun/CommentaryStrategies"
-        "/blob/main/data/analysis/typed_link_sundara/dedup_vs_1058.json).",
+        "/blob/main/data/analysis/typed_link_sundara/dedup_vs_1058.json)."),
         "",
         "## root-overlap rows (rank first on the sheet)",
         "",
@@ -482,8 +481,8 @@ def write_sheet(records):
                           "dedup_vs_1058.json"),
         "rules": [
             "linkid_validate_link_record() 0 ошибок на всех строках",
-            "хвосты root: сверены с инвентарём WhitneyRoots mw_roots "
-            "(704 SLP1-ключа) — вне инвентаря ID не минтуется",
+            ("хвосты root: сверены с инвентарём WhitneyRoots mw_roots "
+            "(704 SLP1-ключа) — вне инвентаря ID не минтуется"),
             "дедуп против 1058 посчитан машиной (статус на карточке)",
         ],
     }
@@ -554,7 +553,7 @@ def apply_decisions(path):
             w.writerow(r)
     with open(conf_jsonl, "w", encoding="utf-8") as fh:
         for r in kept:
-            fh.write(json.dumps(row_key := {"_row_key":
+            fh.write(json.dumps({"_row_key":
                                             f'{r["anchor_id"]}|'
                                             f'{r["target_locus"]}',
                                             **r},

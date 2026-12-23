@@ -1,6 +1,10 @@
 """Inspect yogasutra_content page — field discovery and structure."""
-import re, requests, urllib3, sys, time
+import sys
+
+import requests
+import urllib3
 from bs4 import BeautifulSoup
+
 urllib3.disable_warnings()
 sys.stdout.reconfigure(encoding="utf-8")
 

@@ -15,7 +15,7 @@ import argparse
 import json
 import random
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -161,7 +161,7 @@ def main() -> int:
 
     overall2 = summarize_axis(all_p2, AXIS2, "axis_2_kazansky")
     overall4 = summarize_axis(all_p4, AXIS4, "axis_4_paribok")
-    print("\n## Overall (pooled n={})".format(len(all_p2)))
+    print(f"\n## Overall (pooled n={len(all_p2)})")
     print(
         f"  axis_2 κ={overall2['kappa']:.3f} "
         f"[{overall2['kappa_ci95'][0]:.3f}–{overall2['kappa_ci95'][1]:.3f}] "

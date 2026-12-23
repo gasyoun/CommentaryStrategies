@@ -1,6 +1,6 @@
-import os
 from docx import Document
 from lxml import etree
+
 
 def find_tracked_changes(docx_path):
     doc = Document(docx_path)

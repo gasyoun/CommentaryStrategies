@@ -2,7 +2,9 @@
 merge_new_crosstext.py -- Merge new cluster notes into sundara_commentary_to_add.json
 Clusters: kavya (6), veda (2), upanishads (1), purana (0) = 9 new notes
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -82,7 +84,7 @@ meta["_meta"]["total_notes"] = total_new
 meta["_meta"]["base_notes"] = base_total
 meta["_meta"]["cross_text_notes"] = cross_text_total
 meta["_meta"]["generated"] = "2026-06-27"
-meta["_meta"]["cross_text_expanded"] = f"2026-06-27: добавлены кластеры kavya (+6), veda (+2), upanishads (+1) = +9 примечаний"
+meta["_meta"]["cross_text_expanded"] = "2026-06-27: добавлены кластеры kavya (+6), veda (+2), upanishads (+1) = +9 примечаний"
 
 # Recount by_type and by_trigger from all_notes
 by_type = {}
@@ -98,6 +100,7 @@ meta["_meta"]["by_trigger"] = by_trigger
 
 # Rebuild per_chapter_notes
 from collections import defaultdict
+
 ch_notes = defaultdict(int)
 for n in all_notes:
     addr = n.get("shloka","V.0.0")

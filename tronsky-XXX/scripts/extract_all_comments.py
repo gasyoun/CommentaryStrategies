@@ -1,5 +1,7 @@
 import zipfile
+
 from lxml import etree
+
 
 def extract_all_comments(docx_path, output_path):
     ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main',

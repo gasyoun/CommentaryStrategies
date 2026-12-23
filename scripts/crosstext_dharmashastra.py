@@ -17,7 +17,9 @@ Method (mirrors crosstext_mbh_battle.py):
   2. Dump a raw index (manu verses x sundara verses per stem) for curation.
   3. (curation done by the agent reading the raw index, then notes written.)
 """
-import sys, json, re, collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

@@ -16,7 +16,10 @@ Input:  data/leonov_sundara_ch1_candidates.json  (162 raw candidates)
 Output: data/sundara_ch1_commentary_to_add.json  (finished notes, sorted)
         data/sundara_ch1_stats.json              (regenerated stats)
 """
-import sys, os, json, re, collections
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -97,7 +100,7 @@ KB = {
     "nāga": {
         "ru": "наг / слон", "type": "Б", "trigger": "term", "priority": "high",
         "note": "слово nāga двузначно: «наг» (полубожественный змей) и «слон». Из комментаторов только «Широмани» глоссирует здесь gaja (слон); "
-                "большинство западных переводчиков — «наг» (Goldman 1984: 302). Подстрочник выбирает один вариант, скрывая амбивалентность оригинала.",
+                "большинство западных переводчиков — «наг» (Goldman & Sutherland-Goldman 1996: 302). Подстрочник сохраняет «слон» (Широмани, H7925 Q10) при большинстве «наг» у Голдменов.",
         "commentators": ["Śiromaṇi"], "western": ["Goldman 1994"],
     },
     "mārutātmaja": {
@@ -332,7 +335,7 @@ with open(DATA_DIR / "sundara_ch1_commentary_to_add.json", 'w', encoding='utf-8'
 by_type    = collections.Counter(n['type'] for n in notes)
 by_trigger = collections.Counter(n['trigger'] for n in notes)
 by_prio    = collections.Counter(n['priority'] for n in notes)
-noted_shlokas = set(n['shloka'] for n in notes)
+noted_shlokas = {n['shloka'] for n in notes}
 verses_total = 213
 verses_noted = len(noted_shlokas)
 

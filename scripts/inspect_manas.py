@@ -1,6 +1,10 @@
 """Inspect a specific page's raw HTML to debug empty-segment failures."""
-import requests, urllib3, sys
+import sys
+
+import requests
+import urllib3
 from bs4 import BeautifulSoup
+
 urllib3.disable_warnings()
 sys.stdout.reconfigure(encoding="utf-8")
 

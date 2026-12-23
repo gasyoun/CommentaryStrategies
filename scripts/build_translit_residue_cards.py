@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-import translit_hygiene as th  # noqa: E402
+import translit_hygiene as th
 
 OUT = os.path.join(REPO, "data", "analysis", "translit_residue_cards.json")
 
@@ -51,7 +51,7 @@ def walk_strings(node, path=""):
 
 def locate(node, path=""):
     """Nearest verse address for a hit — the reader needs to find the place."""
-    return None
+    return
 
 
 def verse_of(record):

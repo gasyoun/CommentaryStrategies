@@ -1,4 +1,3 @@
-import os
 
 path = r'c:\Users\user\Documents\GitHub\CommentaryStrategies\tronsky-XXX\article_current.md'
 

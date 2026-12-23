@@ -9,7 +9,10 @@ so a human can judge genuine illumination.
 
 UTF-8, no BOM.
 """
-import sys, json, re, collections
+import collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -37,11 +40,7 @@ def load_jsonl(p):
     return rows
 
 _TOK = re.compile(r'[A-Za-z][A-Za-z]{2,}')
-STOP = set("""tat tato tata tatas iva ca cha tu iti eva api hi na sa se te tam sma vai yat
-kim yad tad idam asya tasya atra tatra yatra puna atha atah ata ha svam tena yena anu upa
-pra sam pari nis nir dur sus abhi avi ava ati adhi aha ima para param asmin tasmAt yasmin
-enam etat etad ayam imAn aham mama tvam mAm me tu uta vA yaTA taTA sarva sarve sarvam asti
-bhU bhUta kf kfta gata yA gam gacCati gatA ca""".split())
+STOP = {"tat", "tato", "tata", "tatas", "iva", "ca", "cha", "tu", "iti", "eva", "api", "hi", "na", "sa", "se", "te", "tam", "sma", "vai", "yat", "kim", "yad", "tad", "idam", "asya", "tasya", "atra", "tatra", "yatra", "puna", "atha", "atah", "ata", "ha", "svam", "tena", "yena", "anu", "upa", "pra", "sam", "pari", "nis", "nir", "dur", "sus", "abhi", "avi", "ava", "ati", "adhi", "aha", "ima", "para", "param", "asmin", "tasmAt", "yasmin", "enam", "etat", "etad", "ayam", "imAn", "aham", "mama", "tvam", "mAm", "me", "tu", "uta", "vA", "yaTA", "taTA", "sarva", "sarve", "sarvam", "asti", "bhU", "bhUta", "kf", "kfta", "gata", "yA", "gam", "gacCati", "gatA", "ca"}
 
 def stems(slp1):
     toks=_TOK.findall(slp1.lower())

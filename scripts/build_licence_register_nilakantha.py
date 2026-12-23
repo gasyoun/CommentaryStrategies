@@ -79,7 +79,7 @@ HIT_RE = re.compile(rf"(?:(?<![ऀ-ॿ])(?P<a>{ARSA})|(?P<c>{CHANDASA}))")
 TOKEN_RE = re.compile(r"[ऀ-ॣॱ-ॿ]+")
 # The scrape carries stray ZWNJ/ZWJ inside words (…त‌ङ्भाव…); they are invisible
 # to a reader and fatal to a regex, so they are stripped before any matching.
-ZW_RE = re.compile("[​‌‍]")
+ZW_RE = re.compile("[\u200b‌‍]")
 
 # ---------------------------------------------------------------------------
 # 2. deviation_type — auto-derived from the grammatical noun Nīlakaṇṭha names
@@ -323,8 +323,7 @@ def write_table(rows, stem, fields=FIELDS):
     # normalises it back to LF, and the repo's "every generator reproduces its
     # artifact with no git diff" CI gate then fails on a phantom change.
     with open(stem + ".jsonl", "w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps({k: r.get(k, "") for k in fields}, ensure_ascii=False) + "\n")
+        f.writelines(json.dumps({k: r.get(k, "") for k in fields}, ensure_ascii=False) + "\n" for r in rows)
 
 
 def main():

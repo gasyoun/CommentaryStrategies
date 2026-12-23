@@ -13,10 +13,10 @@ Rule: if concept introduced in Books I–III → cross-ref article only.
 New-in-Book-V → fuller intro article.
 Do NOT duplicate what is already in lexical layer or sundara_commentary_to_add.json.
 """
-import sys
 import json
 import os
 import re
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

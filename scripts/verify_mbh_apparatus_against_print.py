@@ -26,12 +26,10 @@ this particular independent source", which is reported as such.
 Usage: python scripts/verify_mbh_apparatus_against_print.py [PARVA_NO ...]
        (default: all 18)
 """
-import sys
+import json
 import os
 import re
-import json
-import difflib
-import bisect
+import sys
 from collections import defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -41,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 APPS_DIR = os.path.join(REPO, "mahabharata-nilakantha", "bori-apps")
 sys.path.insert(0, HERE)
-from sa_align import canon as norm  # noqa: E402
+from sa_align import canon as norm
 
 # Word-token Jaccard was tried first and badly penalized compound-spacing
 # differences: the vulgate source is sandhi-fused Devanagari (no internal

@@ -5,7 +5,6 @@ are exercised on synthetic fixtures only (the build itself needs the
 gitignored source mirror, which CI never fetches).
 """
 import importlib.util
-import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent

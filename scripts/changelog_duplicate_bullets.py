@@ -170,7 +170,7 @@ def main():
     path = next((os.path.join(repo, n) for n in CHANGELOG_NAMES
                  if os.path.isfile(os.path.join(repo, n))), None)
     if path is None:
-        print('no changelog found in {0} — nothing to check'.format(repo))
+        print(f'no changelog found in {repo} — nothing to check')
         return 0
 
     as_json = '--json' in sys.argv
@@ -185,7 +185,7 @@ def main():
         print(json.dumps(
             {'file': name, 'skipped': skipped,
              'duplicates': [{'entry': b, 'bullet': b.split('\n')[0], 'count': len(h),
-                             'sections': sorted(set(s for s, _ in h)),
+                             'sections': sorted({s for s, _ in h}),
                              'lines': [n for _, n in h]}
                             for b, h in dupes]},
             ensure_ascii=False, indent=2))
@@ -194,32 +194,31 @@ def main():
     note = ''
     if skipped:
         note = '  (not compared: {0})'.format(
-            ', '.join('{1} {0}'.format(k, v) for k, v in sorted(skipped.items())))
+            ', '.join(f'{v} {k}' for k, v in sorted(skipped.items())))
 
     if not dupes:
-        print('{0}: no duplicated entries{1}'.format(name, note))
+        print(f'{name}: no duplicated entries{note}')
         return 0
 
-    print('{0}: {1} entr(y/ies) duplicated, {2} copies total{3}\n'.format(
-        name, len(dupes), sum(len(h) for _, h in dupes), note))
+    print(f'{name}: {len(dupes)} entr(y/ies) duplicated, {sum(len(h) for _, h in dupes)} copies total{note}\n')
     for entry, hits in dupes:
-        sections = sorted(set(s for s, _ in hits))
+        sections = sorted({s for s, _ in hits})
         head = entry.split('\n')[0]
         extra = entry.count('\n')
-        print('{0}x across {1} section(s):'.format(len(hits), len(sections)))
+        print(f'{len(hits)}x across {len(sections)} section(s):')
         print('  {0}{1}'.format(head[:120], '…' if len(head) > 120 else ''))
         if extra:
-            print('  (+{0} continuation line(s), identical in every copy)'.format(extra))
+            print(f'  (+{extra} continuation line(s), identical in every copy)')
         for section, lineno in hits:
-            print('    line {0:<6} {1}'.format(lineno, section))
+            print(f'    line {lineno:<6} {section}')
         print()
 
     print('Each entry belongs to exactly ONE section. To find which, take the')
     print('commit that introduced it and the earliest tag containing it:')
-    print('  git log -S"<distinctive words>" --oneline -- {0}'.format(name))
+    print(f'  git log -S"<distinctive words>" --oneline -- {name}')
     print('  git tag --contains <sha> --sort=creatordate | head -1')
     print('Keep the copy in that version\'s section; delete the others.')
-    print('If a line legitimately repeats, add a substring of it to {0}.'.format(ALLOW_FILE))
+    print(f'If a line legitimately repeats, add a substring of it to {ALLOW_FILE}.')
     return 1
 
 

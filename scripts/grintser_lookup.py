@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Targeted lookup helper: given a list of SLP1 substrings, find in Books I-III
 the BEST (earliest / most salient) exemplar verse and the Sundara verses that
 share it. Used to author the curated grintser cross-text notes by hand.
 """
-import json, sys, re, os
+import json
+import os
+import re
+import sys
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
@@ -58,4 +61,4 @@ for term in terms:
     print(f"  -- Sundara hits: {len(shits)} -> {','.join('V.'+p for p,_ in shits[:12])}")
     for p,d in shits[:6]:
         print(f"   [V.{p}] SA:", d['sa'])
-        print(f"          RU:", d['ru'])
+        print("          RU:", d['ru'])

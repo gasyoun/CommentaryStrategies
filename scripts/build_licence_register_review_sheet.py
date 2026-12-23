@@ -27,8 +27,8 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 
-from csl_pyutil import RU_UI_STRINGS, render_review_sheet  # noqa: E402
-from csl_pyutil.evidence import EvidenceManifest  # noqa: E402
+from csl_pyutil import RU_UI_STRINGS, render_review_sheet
+from csl_pyutil.evidence import EvidenceManifest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, "data", "licence_register")
@@ -184,9 +184,9 @@ def main():
                 "который Нилакантха называет рядом со словом-лицензией.</p>"
             ),
             "panels": [("Что проверяется",
-                        "<p>Вопрос карточки — <u>не</u> «licence-claim ли это» (наличие "
+                        ("<p>Вопрос карточки — <u>не</u> «licence-claim ли это» (наличие "
                         "названной грамматической операции рядом со словом-лицензией это уже "
-                        "доказывает), а «верно ли операция переведена в deviation_type».</p>"),
+                        "доказывает), а «верно ли операция переведена в deviation_type».</p>")),
                        ("Что делают кнопки", BUTTONS_AUTO)],
             "note_placeholder": "Если тип неверен — какой верен?",
         })

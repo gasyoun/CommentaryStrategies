@@ -18,12 +18,12 @@ printed either way so the choice is made against a count, not a feeling.
 Usage:
   python scripts/h1685_score_spotcheck.py <h1685_spotcheck_decisions.json> [--bar 0.8]
 """
-import sys
-import os
+import argparse
 import json
 import math
-import argparse
-from collections import defaultdict, Counter
+import os
+import sys
+from collections import defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -78,10 +78,6 @@ def main():
                 "human_comment": v.get("comment", ""),
                 "adjudicator_reason": row.get("reason", "")[:300]})
 
-    pop = Counter()
-    strata_of = {}
-    for cid, row in ledger.items():
-        pass
     # population per stratum comes from the sheet's own plan
     plan = {p["stratum"]: p for p in doc.get("meta", {}).get("plan", [])}
 

@@ -151,7 +151,6 @@ def fetch_verse(session: requests.Session, chapter: int, verse: int) -> dict | N
 
         # Verify the verse belongs to the requested chapter (detect silent fallback)
         first_text = next(iter(fields.values()), "")
-        expected = f"{chapter}."
         # A verse from a different chapter would start "N.M" with different N
         if first_text and not re.search(rf"\b{chapter}\.\d", first_text):
             # Only warn, don't treat as absent — some fields may lack verse refs
