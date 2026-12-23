@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Mine rare shared SLP1 content stems between Sundarakanda (kn. V) and
 Ramayana I-III (Bala/Ayodhya/Aranya) for genuine intratextual parallels.
 
@@ -7,8 +6,11 @@ Outputs a raw candidate index (rare-stem -> sundara verses + earliest source
 verse) to data/crosstext/_grintser_raw_index.json. The final curated notes are
 authored by hand from this index.
 """
-import json, sys, re, os
-from collections import defaultdict, Counter
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -23,19 +25,7 @@ SUNDARA = "05_ramayana-sundarakanda.jsonl"
 OUT = r"C:\Users\user\Documents\GitHub\CommentaryStrategies\data\crosstext\_grintser_raw_index.json"
 
 # very common SLP1 stems / function words to drop (not content)
-STOP = set("""
-ca tu hi vA eva iva tataH tato tatra atha api na no mA sa saH tat tad tasya tasmin
-te tAH tAn tAni yaH yat ye yA yan yena yasya sma kim ko kaH kaSca iti asya enam enaM
-ayaM idaM ezaH eza asti AsIt aBavat babhUva tathA evaM yathA punaH punar saH tAm imAM
-aham ahaM mAm mama me tvam tvAm tava nas vas saMnidhO ataH tu ha vai nu khalu uta cet
- advaitam SrI atra kvacit param paraM sarva sarve sarvam sarvAn sarvaM kaScid kaScit
-mahA mahat mahAn mahatI mahatA bhUya bhUyas saMprati sAmprata loka bhU bhUmi nara nR
-naraH dina rAtri kAla samaya gam Agam pratiyA yA i gaM gata gatvA gacCati
-asmin teza yathA tathA yad yataH sma uvAca abravIt vacaH vAkya gira Aha procya uktvA
-dfS dfzwa dfzwvA paSya paSyati apaSyat dadarSa ICa kf kfta karma kftvA karoti cakAra
-bhU babhUva bhavati bhUtvA as Asa AsIt sTita sTA sTitaH dA dadO datta gfh gfhIta
-han hatvA hata yA yAti gata ev tat saH sa tasmAt tena
-""".split())
+STOP = {"ca", "tu", "hi", "vA", "eva", "iva", "tataH", "tato", "tatra", "atha", "api", "na", "no", "mA", "sa", "saH", "tat", "tad", "tasya", "tasmin", "te", "tAH", "tAn", "tAni", "yaH", "yat", "ye", "yA", "yan", "yena", "yasya", "sma", "kim", "ko", "kaH", "kaSca", "iti", "asya", "enam", "enaM", "ayaM", "idaM", "ezaH", "eza", "asti", "AsIt", "aBavat", "babhUva", "tathA", "evaM", "yathA", "punaH", "punar", "saH", "tAm", "imAM", "aham", "ahaM", "mAm", "mama", "me", "tvam", "tvAm", "tava", "nas", "vas", "saMnidhO", "ataH", "tu", "ha", "vai", "nu", "khalu", "uta", "cet", "advaitam", "SrI", "atra", "kvacit", "param", "paraM", "sarva", "sarve", "sarvam", "sarvAn", "sarvaM", "kaScid", "kaScit", "mahA", "mahat", "mahAn", "mahatI", "mahatA", "bhUya", "bhUyas", "saMprati", "sAmprata", "loka", "bhU", "bhUmi", "nara", "nR", "naraH", "dina", "rAtri", "kAla", "samaya", "gam", "Agam", "pratiyA", "yA", "i", "gaM", "gata", "gatvA", "gacCati", "asmin", "teza", "yathA", "tathA", "yad", "yataH", "sma", "uvAca", "abravIt", "vacaH", "vAkya", "gira", "Aha", "procya", "uktvA", "dfS", "dfzwa", "dfzwvA", "paSya", "paSyati", "apaSyat", "dadarSa", "ICa", "kf", "kfta", "karma", "kftvA", "karoti", "cakAra", "bhU", "babhUva", "bhavati", "bhUtvA", "as", "Asa", "AsIt", "sTita", "sTA", "sTitaH", "dA", "dadO", "datta", "gfh", "gfhIta", "han", "hatvA", "hata", "yA", "yAti", "gata", "ev", "tat", "saH", "sa", "tasmAt", "tena"}
 
 VERSE_RE = re.compile(r'[।॥|\d०-९॰\.\-]')
 

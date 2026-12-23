@@ -14,7 +14,9 @@ Instead, targets 5 RV books + 4 AV books with the richest Sundara-relevant hymns
 Method: curated Vedic stem lexicon. Only a genuine ANCHOR (Vedic locus for a
 Sundara epithet or divine name) passes. Coincidental stem collision rejected.
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

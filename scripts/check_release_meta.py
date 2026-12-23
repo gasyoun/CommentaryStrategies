@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Паритет релизных метаданных: CITATION.cff ↔ .zenodo.json ↔ git-теги (шаг B6).
 
 Ловит класс дрифта, найденный drain-проходом A05 (29-08-2026): .zenodo.json

@@ -13,7 +13,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-import gate_ledger  # noqa: E402
+import gate_ledger
 
 
 def build(doc: dict) -> dict:

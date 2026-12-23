@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Структурирование формульно-эпитетного слоя Рамаяны (шаг C2 дорожной карты).
 
 Преобразует рукописный перечень ramayana-leonov/ramayana-formulas_1-2.md
@@ -27,13 +26,13 @@ CTS-URN эпитетной статье приписать неоткуда. Ч�
 """
 
 import json
+import pathlib
 import re
 import sys
-import pathlib
 from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from derive_urn import derive  # noqa: E402  (CTS-URN из shloka_addr, шаг B2)
+from derive_urn import derive
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

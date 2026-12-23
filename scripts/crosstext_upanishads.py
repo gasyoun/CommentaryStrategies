@@ -11,7 +11,9 @@ Qualifying terms: ātman, brahman, māyā, tapas, satya, ṛta, prāṇa (as cos
 akṣara, karma. These MUST appear in a philosophically relevant Sundara context
 (not just any casual mention of prāṇa = breath or satya = truth).
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

@@ -1,13 +1,15 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Idempotent patch of the 'Межтекстовый слой' section in the enriched HTML.
 
 Replaces the pilot ch.1 section with a book-wide per-perspective table grouped
 by cluster, and rebuilds the ctData JS array from the merged commentary file.
 Safe to run repeatedly (replaces by stable markers).
 """
-import json, sys, os, re
-from collections import OrderedDict, Counter
+import json
+import os
+import re
+import sys
+from collections import Counter, OrderedDict
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')

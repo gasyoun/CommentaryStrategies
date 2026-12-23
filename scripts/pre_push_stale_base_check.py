@@ -314,7 +314,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
-    from generated_artifact_paths import GENERATED_SINGLE_WRITER_PATHS  # noqa: E402
+    from generated_artifact_paths import GENERATED_SINGLE_WRITER_PATHS
 except ImportError:
     # H4348: this file is vendored (cologne_batch_deploy.py, prepush-guard row)
     # into 14 sibling repos that never carry tools/generated_artifact_paths.py --
@@ -332,7 +332,7 @@ except ImportError:
 # design: a missing/broken logger degrades to exactly the old behaviour.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from guard_firing_log import log_firing  # noqa: E402
+    from guard_firing_log import log_firing
 except Exception:  # noqa: SE3 -- telemetry is optional; the guard is not
     log_firing = None
 
@@ -355,7 +355,7 @@ for _gate_dir in (Path(__file__).resolve().parent,
     if _gate_file.exists():
         try:
             sys.path.insert(0, str(_gate_dir))
-            import guard_escape_gate  # noqa: E402
+            import guard_escape_gate
         except Exception:  # noqa: SE3 -- advisory layer, never fatal
             guard_escape_gate = None
         break
@@ -740,7 +740,7 @@ def changelog_tag_drift(remote_ref: str, local_ref: str,
 def report_tag_drift(findings: list[dict]) -> None:
     total = sum(len(f["lines"]) for f in findings)
     e = sys.stderr
-    print("", file=e)
+    print(file=e)
     print("%s — LOCAL guard refusal, not a moved remote tip." % TAG_DRIFT_MARKER,
           file=e)
     print("  Override:  %s=1 git push ..." % TAG_DRIFT_ENV, file=e)
@@ -750,7 +750,7 @@ def report_tag_drift(findings: list[dict]) -> None:
     print("FINDINGS §469: a silent ADDITION inside a tagged section deletes "
           "nothing, so the deletion-side check above cannot see it; a released "
           "section must stay byte-identical to its tag.", file=e)
-    print("", file=e)
+    print(file=e)
     shown = 0
     for f in findings:
         print("  %s" % f["path"], file=e)
@@ -764,10 +764,10 @@ def report_tag_drift(findings: list[dict]) -> None:
         if shown >= MAX_LISTED:
             print("          …", file=e)
             break
-    print("", file=e)
+    print(file=e)
     print("If the change IS deliberate (fixing the section's prose, never its "
           "meaning):  %s=1 git push ..." % TAG_DRIFT_ENV, file=e)
-    print("", file=e)
+    print(file=e)
 
 
 STUB_MARKER = "STUB claimed by mint_handoff.py"
@@ -854,7 +854,7 @@ def changelog_structure_path_findings(remote_ref: str, local_ref: str,
 
 def report_structure_drift(findings: list[dict], path: str) -> None:
     e = sys.stderr
-    print("", file=e)
+    print(file=e)
     print("%s — LOCAL guard refusal, not a moved remote tip." % TAG_DRIFT_MARKER,
           file=e)
     print("  Override:  %s=1 git push ..." % TAG_DRIFT_ENV, file=e)
@@ -865,7 +865,7 @@ def report_structure_drift(findings: list[dict], path: str) -> None:
           "or a bad merge lodged content inside a tagged section — the "
           "tag-drift check cannot see a layout that is already broken or a "
           "duplicate heading, so this shape-level check refuses.", file=e)
-    print("", file=e)
+    print(file=e)
     shown = 0
     for f in findings:
         if shown >= MAX_LISTED:
@@ -874,10 +874,10 @@ def report_structure_drift(findings: list[dict], path: str) -> None:
         print("      line %-6d %s: %s (first occurrence line %d)"
               % (f["line"], f["kind"], f["version"], f["first_line"]), file=e)
         shown += 1
-    print("", file=e)
+    print(file=e)
     print("If the change IS deliberate (repairing the leaked layout):  "
           "%s=1 git push ..." % TAG_DRIFT_ENV, file=e)
-    print("", file=e)
+    print(file=e)
 
 
 def surviving_text(local_ref: str, path: str) -> set[str]:
@@ -1764,7 +1764,7 @@ def report_lane_warnings(warned: dict[str, list], e=None) -> None:
                                                         w["author"]), file=e)
     print("  If these lines could belong to ANOTHER session's work, verify by "
           "hand:  git blame --line-porcelain <remote> -- <path>", file=e)
-    print("", file=e)
+    print(file=e)
 
 
 def report_non_ff(found: dict[str, list], remote_ref: str,
@@ -1779,7 +1779,7 @@ def report_non_ff(found: dict[str, list], remote_ref: str,
     """
     e = e or sys.stderr
     total = sum(len(v) for v in found.values())
-    print("", file=e)
+    print(file=e)
     print("%s — push NOT blocked by this guard. %s is not an ancestor of the "
           "pushed commit, so this push is a NON-fast-forward: git will refuse "
           "it on its own (and on main the line gate refuses a forced one). The "
@@ -1792,7 +1792,7 @@ def report_non_ff(found: dict[str, list], remote_ref: str,
             print("      line %-6d added by %s (%s)" % (line, sha, author), file=e)
         if len(hits) > 5:
             print("      … %d more" % (len(hits) - 5), file=e)
-    print("", file=e)
+    print(file=e)
 
 
 def report(found: dict[str, list], modified: dict[str, list],
@@ -1802,7 +1802,7 @@ def report(found: dict[str, list], modified: dict[str, list],
     warned = warned or {}
     total = sum(len(v) for v in found.values())
     e = sys.stderr
-    print("", file=e)
+    print(file=e)
     if not found:
         # Class 5 pass-through: say WHY the rewrite was allowed so the note is
         # greppable from wrappers, mirroring the refusal banner's discipline.
@@ -1822,14 +1822,14 @@ def report(found: dict[str, list], modified: dict[str, list],
             if truncated:
                 print("NOTE: only the first %d changed paths were scanned (--max-paths)."
                       % max_paths, file=e)
-            print("", file=e)
+            print(file=e)
         return
     # The banner must match what main() actually returns — the H2656 lesson, kept
     # after the 16-08-2026 re-promotion to a blocker. It once printed "PUSH BLOCKED"
     # on a path that warned and let the push through; a session read that as a
     # refusal twice and hand-verified origin both times before noticing. Now the
     # check blocks unconditionally, so the one banner is the true one.
-    print("", file=e)
+    print(file=e)
     # H3134 (FINDINGS §493): the override belongs on the FIRST line, not twenty
     # lines into the banner — a retry loop that only greps stderr for
     # REFUSAL_MARKER can stop after one attempt instead of burning its whole
@@ -1843,7 +1843,7 @@ def report(found: dict[str, list], modified: dict[str, list],
           % (total, remote_ref), file=e)
     print("within the last %g day(s), in %d file(s), and your commits never "
           "reference them." % (recent_days, len(found)), file=e)
-    print("", file=e)
+    print(file=e)
     shown = 0
     for path, hits in found.items():
         print("  %s" % path, file=e)
@@ -1855,7 +1855,7 @@ def report(found: dict[str, list], modified: dict[str, list],
         if shown >= MAX_LISTED:
             print("      …", file=e)
             break
-    print("", file=e)
+    print(file=e)
     if sum(len(v) for v in warned.values()):
         print("Also warned (class 10 same-lane close-prep — listed, not blocked, "
               "but this push is refused for the OTHER lines above):", file=e)
@@ -1864,24 +1864,24 @@ def report(found: dict[str, list], modified: dict[str, list],
             for w in warns:
                 print("      line %-6d added by %s (%s)" % (w["line"], w["sha"],
                                                             w["author"]), file=e)
-        print("", file=e)
+        print(file=e)
     print("That is Uprava#1516. Twice now a clean fast-forward with green hooks has", file=e)
     print("installed a pre-image copy over another session's work: 6 files on 29-07", file=e)
     print("(stale index after `git reset --soft`), 19 link fixes on 04-08 (stale", file=e)
     print("checkout — the branch ref moved, the working tree did not).", file=e)
-    print("", file=e)
+    print(file=e)
     print("If you did NOT mean to touch those lines, your file content is stale:", file=e)
     print("    git fetch origin && git rebase %s" % remote_ref, file=e)
     print("and if `git status` lists files you never edited, do NOT `git add -A` and", file=e)
     print("do NOT lift a patch out of that tree (a patch encodes its base, FINDINGS", file=e)
     print("§308) — rebuild on a fresh worktree off %s and re-apply your edits." % remote_ref, file=e)
-    print("", file=e)
+    print(file=e)
     print(escape_paragraph("If the revert IS deliberate:  %s=1 git push ..."
                            % ESCAPE_ENV), file=e)
     if truncated:
-        print("", file=e)
+        print(file=e)
         print("NOTE: only the first %d changed paths were scanned (--max-paths)." % max_paths, file=e)
-    print("", file=e)
+    print(file=e)
 
 
 def report_circuit_break(uncheckable: dict[str, dict], ref_ok: bool,
@@ -1893,7 +1893,7 @@ def report_circuit_break(uncheckable: dict[str, dict], ref_ok: bool,
     marker sits on the first line so wrappers can grep it.
     """
     e = sys.stderr
-    print("", file=e)
+    print(file=e)
     print("%s — %d path(s) SKIPPED by the work bound, UNCHECKED at line level "
           "(FINDINGS §543, §605)." % (CIRCUIT_MARKER, len(uncheckable)), file=e)
     for path, info in uncheckable.items():
@@ -1912,7 +1912,7 @@ def report_circuit_break(uncheckable: dict[str, dict], ref_ok: bool,
     print("  If this push might revert ANOTHER SESSION's lines on those paths, "
           "verify by hand first:", file=e)
     print("    git blame --line-porcelain %s -- <path>" % remote_ref, file=e)
-    print("", file=e)
+    print(file=e)
 
 
 def main(argv: list[str] | None = None) -> int:

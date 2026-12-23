@@ -41,7 +41,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import git_ops  # noqa: E402
+import git_ops
 
 _GIT_OPS = git_ops.GitOperations()
 
@@ -210,8 +210,7 @@ def cr_candidates(repo: Path, ref: str) -> list[str]:
     for field in proc.stdout.split(b"\0"):
         if not field:
             continue
-        if field.startswith(prefix):
-            field = field[len(prefix):]
+        field = field.removeprefix(prefix)
         out.append(field.decode("utf-8", "surrogateescape"))
     return out
 

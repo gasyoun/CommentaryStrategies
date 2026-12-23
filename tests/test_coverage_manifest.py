@@ -9,7 +9,6 @@ import re
 from pathlib import Path
 
 import pytest
-
 from conftest import DESTRUCTIVE_APPLIERS, FIXTURES, SCRIPTS
 
 TESTS = Path(__file__).resolve().parent

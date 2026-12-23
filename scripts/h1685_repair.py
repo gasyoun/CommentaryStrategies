@@ -38,11 +38,11 @@ Usage:
   python scripts/h1685_repair.py                 # propose, write nothing
   python scripts/h1685_repair.py --apply
 """
-import sys
+import argparse
+import json
 import os
 import re
-import json
-import argparse
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -55,9 +55,9 @@ AD = os.path.join(DATA, "analysis", "h1685_adjudication")
 OUT = os.path.join(AD, "repairs.json")
 
 sys.path.insert(0, HERE)
-from sa_align import canon                                    # noqa: E402
-from compare_editions import load_southern                    # noqa: E402
-from h1685_evidence import lemma_alternatives, _match_in      # noqa: E402
+from compare_editions import load_southern
+from h1685_evidence import _match_in, lemma_alternatives
+from sa_align import canon
 
 # Exact, hand-verified text repairs. Key: (queue, card key) -> [(bad, good, why)]
 TEXT_REPAIRS = {

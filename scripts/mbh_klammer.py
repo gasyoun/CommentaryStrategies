@@ -149,7 +149,7 @@ def seg_right(token: str, vocab: set[str]) -> list[str] | None:
     """Pass B — greedy longest-match, right-to-left (independent strategy)."""
     members, j = [], len(token)
     while j > 0:
-        for start in range(0, j - MIN_CHUNK + 1):
+        for start in range(j - MIN_CHUNK + 1):
             if token[start:j] in vocab:
                 members.append(token[start:j])
                 j = start

@@ -227,7 +227,7 @@ def scrape_kanda(kanda_num: int, out_dir: Path, force: bool) -> dict:
         "Mozilla/5.0 (compatible; research-scraper/1.0; CommentaryStrategies)"
     )
 
-    for page_num in range(0, last_page + 1):
+    for page_num in range(last_page + 1):
         block_num = page_num + 1
         out_file = out_dir / f"block_{block_num:04d}.json"
 

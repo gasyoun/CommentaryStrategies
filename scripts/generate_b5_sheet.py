@@ -53,6 +53,7 @@ print(f"Key:   {len(records)} notes → sources/B5_ANSWER_KEY.tsv  (do not share
 
 # ── Distribution summary ───────────────────────────────────────────────────────
 from collections import Counter
+
 a2_counts = Counter(r.get("axis_2_kazansky") for r in records)
 a4_counts = Counter(r.get("axis_4_paribok")  for r in records)
 print("\nDistribution in machine labels:")

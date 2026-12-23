@@ -38,14 +38,14 @@ data/analysis/h1685_adjudication/evidence.json.
 
 Usage: python scripts/h1685_evidence.py [--limit-fn N]
 """
-import sys
-import os
-import re
-import json
-import time
 import argparse
 import difflib
-from collections import defaultdict, Counter
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -57,8 +57,9 @@ OUTDIR = os.path.join(DATA, "analysis", "h1685_adjudication")
 OUT = os.path.join(OUTDIR, "evidence.json")
 
 sys.path.insert(0, HERE)
-from sa_align import canon, backend as align_backend  # noqa: E402
-from compare_editions import load_critical, load_southern  # noqa: E402
+from compare_editions import load_critical, load_southern
+from sa_align import backend as align_backend
+from sa_align import canon
 
 try:
     import sanskrit_util as _su
@@ -101,17 +102,7 @@ def sheet_payload(p):
 
 
 # ---------------------------------------------------------------- text utils
-RU_STOP = set("и в во не что он на я с со как а то все она так его но да ты к у "
-              "же вы за бы по только ее мне было вот от меня еще нет о из ему "
-              "теперь когда даже ну вдруг ли если уже или ни быть был него до "
-              "вас нибудь опять уж вам ведь там потом себя ничего ей может они "
-              "тут где есть надо ней для мы тебя их чем была сам чтоб без будто "
-              "чего раз тоже себе под будет ж тогда кто этот того потому этого "
-              "какой совсем ним здесь этом один почти мой тем чтобы нее сейчас "
-              "были куда зачем всех никогда можно при наконец два об другой хоть "
-              "после над больше тот через эти нас про всего них какая много "
-              "разве три эту моя впрочем хорошо свою этой перед иногда лучше "
-              "чуть том нельзя такой им более всегда конечно всю между".split())
+RU_STOP = {"и", "в", "во", "не", "что", "он", "на", "я", "с", "со", "как", "а", "то", "все", "она", "так", "его", "но", "да", "ты", "к", "у", "же", "вы", "за", "бы", "по", "только", "ее", "мне", "было", "вот", "от", "меня", "еще", "нет", "о", "из", "ему", "теперь", "когда", "даже", "ну", "вдруг", "ли", "если", "уже", "или", "ни", "быть", "был", "него", "до", "вас", "нибудь", "опять", "уж", "вам", "ведь", "там", "потом", "себя", "ничего", "ей", "может", "они", "тут", "где", "есть", "надо", "ней", "для", "мы", "тебя", "их", "чем", "была", "сам", "чтоб", "без", "будто", "чего", "раз", "тоже", "себе", "под", "будет", "ж", "тогда", "кто", "этот", "того", "потому", "этого", "какой", "совсем", "ним", "здесь", "этом", "один", "почти", "мой", "тем", "чтобы", "нее", "сейчас", "были", "куда", "зачем", "всех", "никогда", "можно", "при", "наконец", "два", "об", "другой", "хоть", "после", "над", "больше", "тот", "через", "эти", "нас", "про", "всего", "них", "какая", "много", "разве", "три", "эту", "моя", "впрочем", "хорошо", "свою", "этой", "перед", "иногда", "лучше", "чуть", "том", "нельзя", "такой", "им", "более", "всегда", "конечно", "всю", "между"}
 
 
 def ru_tokens(text):
@@ -154,9 +145,7 @@ def _match_in(alt, cv, cvt):
     hits, misses = [], []
     for p in parts:
         probe = p[:-1] if len(p) > 5 else p          # tolerate one final letter
-        if len(probe) >= 4 and probe in cv:
-            hits.append(p)
-        elif len(p) >= 4 and p[:4] in cv:
+        if len(probe) >= 4 and probe in cv or len(p) >= 4 and p[:4] in cv:
             hits.append(p)
         else:
             misses.append(p)

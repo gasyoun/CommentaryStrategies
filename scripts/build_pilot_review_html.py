@@ -13,10 +13,10 @@ Usage: python scripts/build_pilot_review_html.py [batch_dir_name]
         and writes data/analysis/phase2_batch2/review.html)
 Output: data/analysis/<batch>/review.html
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """a74_edition_checks — сверки остатка пункта (4) метадока M02 (руление М.Г. 29-11-2026).
 
 1) Шурпанакха 5.24.46: вульгата против критического издания
@@ -11,8 +10,8 @@ Usage: python3 a74_edition_checks_2026-11-29.py
 Выход: JSON рядом со скриптом; rc 1 если проверки не сошлись.
 """
 import json
-import sys
 import re
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
