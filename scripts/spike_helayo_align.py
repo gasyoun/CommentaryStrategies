@@ -24,11 +24,11 @@ variant pairs from data/edition_comparison/critical_only_and_variants.json.
 
 Stdlib-only. Read-only inputs. Usage: python spike_helayo_align.py [CRIT_SARGA]
 """
-import sys
+import difflib
+import json
 import os
 import re
-import json
-import difflib
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

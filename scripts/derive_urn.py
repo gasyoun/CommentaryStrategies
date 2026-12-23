@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Деривация канонических CTS-URN из shloka_addr (шаг B2 дорожной карты).
 
 Каждому примечанию присваивается канонический идентификатор стиха в формате
@@ -23,9 +22,9 @@ CTS (Canonical Text Services, как в Perseus/SARIT):
 """
 
 import json
+import pathlib
 import re
 import sys
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Генератор data-driven визуализаций (visualizations.html).
 
 Считает РЕАЛЬНЫЙ профиль шести переводчиков из data/*_markup_50.json и встраивает
@@ -19,9 +18,9 @@
 """
 
 import json
+import pathlib
 import statistics
 import sys
-import pathlib
 from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")

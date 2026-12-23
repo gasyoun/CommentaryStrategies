@@ -26,7 +26,6 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Optional
 
 sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
 sys.stderr.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
@@ -195,7 +194,7 @@ def write_layer(rows: list[dict]) -> str:
     return buf.getvalue()
 
 
-def find_kosha_map(arg: Optional[str]) -> Path:
+def find_kosha_map(arg: str | None) -> Path:
     if arg:
         return Path(arg)
     import os
@@ -267,9 +266,9 @@ def write_report(rows: list[dict], sutras: dict[str, str], kosha_map: Path) -> N
         "",
         f"_Created: {today} · Last updated: {today}_",
         "",
-        "Join of `deviation_term_sa` in `commentary_licence_register_nilakantha.tsv` "
+        ("Join of `deviation_term_sa` in `commentary_licence_register_nilakantha.tsv` "
         f"({len(by_term) - (1 if '' in by_term else 0)} unique terms over {n_rows} register rows) "
-        f"to `sutra_coverage_map.tsv` ({len(sutras)} sutras, kosha data-v0.3.0).",
+        f"to `sutra_coverage_map.tsv` ({len(sutras)} sutras, kosha data-v0.3.0)."),
         "",
         "## Method",
         "",
@@ -284,8 +283,8 @@ def write_report(rows: list[dict], sutras: dict[str, str], kosha_map: Path) -> N
         "",
         "## Coverage",
         "",
-        f"- register rows: {n_rows}; rows with ≥1 sutra match: {n_matched_rows} "
-        f"({tier_counts_agg(rows)})",
+        (f"- register rows: {n_rows}; rows with ≥1 sutra match: {n_matched_rows} "
+        f"({tier_counts_agg(rows)})"),
         f"- unique terms matched: {len(matched_terms)}; unmatched: {len(unmatched)}",
         f"- kosha map: `{kosha_map}`",
         "",

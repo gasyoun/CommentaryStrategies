@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Пересчёт женского рода таблиц 1–2 и «Женской доли» M02 (руление М.Г. 29-11-2026,
 YX3 п.3 «Пересчитать»): ж. = fem_i + fem_ya (косвенный алломорф rākṣasy-) по ВСЕМ
 книгам, классификатор слоя H8641 (a74_a_registers.form_class). Корпус — тот же, что
@@ -23,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SHLOKAS = ROOT / "data" / "valmiki_shlokas"
 sys.path.insert(0, str(HERE))
-import a74_a_registers as reg  # noqa: E402 - классификатор слоя H8641 (метод)
+import a74_a_registers as reg
 
 KANDAS = [
     ("Бала", "kanda_1_balakanda"),

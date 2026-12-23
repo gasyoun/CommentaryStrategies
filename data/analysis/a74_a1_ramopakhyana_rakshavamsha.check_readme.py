@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """a74_a1_ramopakhyana_rakshavamsha.check_readme — числовой журнал заметки H8691.
 
 Сверяет заметку a74_a1_ramopakhyana_rakshavamsha.README.md с JSON

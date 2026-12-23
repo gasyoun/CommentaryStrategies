@@ -61,7 +61,7 @@ def main():
     # 1. Lemma repetition: within one note, how often does the same IAST token recur?
     rep2 = rep3 = with_iast = 0
     for t in texts:
-        toks = [w.lower() for w in re.findall(r"\(({0}(?:[- ]{0})*)\)".format(IAST_WORD), t)]
+        toks = [w.lower() for w in re.findall(rf"\(({IAST_WORD}(?:[- ]{IAST_WORD})*)\)", t)]
         if not toks:
             continue
         with_iast += 1
@@ -86,16 +86,16 @@ def main():
     print(f"    «Букв.:» directly after (iast) —    {right_after}")
 
     # 3. Hyphenation of compounds / stems.
-    hyph_compound = sum(len(re.findall(r"\({0}(?:-{0})+".format(IAST_WORD), t)) for t in texts)
+    hyph_compound = sum(len(re.findall(rf"\({IAST_WORD}(?:-{IAST_WORD})+", t)) for t in texts)
     plus_split = sum(t.count(" + ") for t in texts)
-    trailing_stem = sum(len(re.findall(r"«{0}-»".format(IAST_WORD), t)) for t in texts)
+    trailing_stem = sum(len(re.findall(rf"«{IAST_WORD}-»", t)) for t in texts)
     print(f"\n[3] Hyphenated compounds inside (…): {hyph_compound}")
     print(f"    «stem-» trailing-hyphen citations:  {trailing_stem}")
     print(f"    ' + ' morpheme-sum decompositions:  {plus_split}")
 
     # 4. Inline dictionary citations.
     for pat in ("MW", "Apte", "Monier", "PW"):
-        n = sum(len(re.findall(r"\b{0}\b".format(pat), t)) for t in texts)
+        n = sum(len(re.findall(rf"\b{pat}\b", t)) for t in texts)
         print(f"[4] inline '{pat}': {n}" if pat == "MW" else f"    inline '{pat}': {n}")
 
     # 5. Cross-reference form.
@@ -118,8 +118,8 @@ def main():
     print(f"\n[7] Notes opening with quoted lemma + (iast): {opener} of {len(texts)}")
 
     # 8. Glossary entry shape: «Имя\t(IAST[ — «gloss»]) — определение».
-    g_gloss = sum(1 for t in slovar if re.match(r"^[^\t]+\t\({0}".format(IAST_WORD), t))
-    g_litgloss = sum(1 for t in slovar if re.search(r"\({0}[^)]*—\s*«".format(IAST_WORD), t))
+    g_gloss = sum(1 for t in slovar if re.match(rf"^[^\t]+\t\({IAST_WORD}", t))
+    g_litgloss = sum(1 for t in slovar if re.search(rf"\({IAST_WORD}[^)]*—\s*«", t))
     print(f"[8] Glossary entries «Имя (IAST) — …»: {g_gloss} of {len(slovar)}; with inline «…» literal gloss: {g_litgloss}")
 
     # Feminine agreement spot-list: notes containing «имеющий/имеющая» near an -ā/-ī stem.

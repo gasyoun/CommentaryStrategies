@@ -23,10 +23,10 @@ Outputs (data/analysis/h1685_adjudication/):
 
 Usage: python scripts/h1685_adjudicate.py [--packet-only]
 """
-import sys
-import os
-import json
 import argparse
+import json
+import os
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -62,17 +62,17 @@ def rule(card, cal):
                 return None
             if e["n_readings_distinct"] == 0:
                 return ("reject", "reject",
-                        "Не разночтение: обе формы совпадают после снятия "
+                        ("Не разночтение: обе формы совпадают после снятия "
                         "орфографии (sanskrit_util.nfold) — сноска описывает "
-                        "различие, которого в тексте нет.",
+                        "различие, которого в тексте нет."),
                         [f"readings={e['readings_checked']}",
                          "n_readings_distinct=0"], "FN-VAR-NULL")
             if e["all_readings_located"]:
                 return ("accept", "accept",
-                        f"Каждое чтение найдено в своём издании "
+                        (f"Каждое чтение найдено в своём издании "
                         f"({e['readings_checked']} лок., из них "
                         f"{e['n_omission_markers']} — маркеры опущения ∅); "
-                        f"различие сохраняется после нормализации.",
+                        f"различие сохраняется после нормализации."),
                         [f"crit={card['verse_id']}",
                          f"south={e.get('difflib_similarity')}",
                          f"located={e['readings_checked']}"], "FN-VAR-OK")
@@ -85,19 +85,19 @@ def rule(card, cal):
         mid = [p for p in pv if ab <= p["best_jaccard"] < pb]
         if hi:
             return ("reject", "reject",
-                    "Шлока ЕСТЬ в критическом издании как вариант — "
+                    ("Шлока ЕСТЬ в критическом издании как вариант — "
                     "«отсутствует» ставить нельзя (README §Значимые отсутствия: "
                     "reworded — разночтение, не отсутствие). Найдено глобальным "
-                    "перепоиском по всей критической книге.",
+                    "перепоиском по всей критической книге."),
                     [f"{p['southern_id']}~{p['best_crit_id']} "
                      f"jaccard={p['best_jaccard']}" for p in hi[:3]], "FN-ABS-PRESENT")
         if mid:
             return None
         return ("accept", "accept",
-                f"Структурное отсутствие подтверждено независимым глобальным "
+                (f"Структурное отсутствие подтверждено независимым глобальным "
                 f"перепоиском по всем 2488 критическим шлокам: лучший аналог "
                 f"j={e['max_global_jaccard']} — ниже p1={ab} шлок, у которых "
-                f"аналог заведомо есть (recovery 600/600).",
+                f"аналог заведомо есть (recovery 600/600)."),
                 [f"max_global_jaccard={e['max_global_jaccard']}",
                  f"verses={e['verses_checked']}",
                  f"leonov_edition_note={e['leonov_edition_note_here']}"], "FN-ABS-OK")
@@ -117,10 +117,10 @@ def rule(card, cal):
             cited.append("commentators_attested="
                          + ",".join(e.get("commentators_attested") or []))
         return ("accept", "accept",
-                "Судья (Sonnet 5) поставил keep; независимая проверка "
+                ("Судья (Sonnet 5) поставил keep; независимая проверка "
                 "подтверждает три шлюза рубрики §3.4: названный комментатор "
                 "действительно комментирует этот стих, лемма стоит в стихе, "
-                "заметка не пересказывает подстрочник/tier-1.",
+                "заметка не пересказывает подстрочник/tier-1."),
                 cited, "NOTE-KEEP-CLEAN")
     return None                          # everything contested goes to Opus
 

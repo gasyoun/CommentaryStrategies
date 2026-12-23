@@ -22,9 +22,9 @@ refusal below, not a FileNotFoundError traceback.
 
 Usage: python scripts/h1685_adjudicate.py  &&  python scripts/h1685_merge_ledger.py
 """
-import sys
-import os
 import json
+import os
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """rakshasa_rigveda_recount - D3 recount of the Ṛgveda layer at the D1 DCS pin.
 
 The 01-11-2026 census (rakshasa_census_vulgate_2026-11-01.py) counted the
@@ -30,7 +29,6 @@ import argparse
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

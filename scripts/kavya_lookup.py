@@ -6,8 +6,10 @@ Usage:
   python kavya_lookup.py grep SRC <substr>          # grep a source for a slp1/text substr
 UTF-8 no BOM.
 """
-import sys, json
+import json
+import sys
 from pathlib import Path
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 

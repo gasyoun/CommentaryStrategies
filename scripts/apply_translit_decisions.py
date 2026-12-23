@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-import translit_hygiene as th  # noqa: E402
+import translit_hygiene as th
 
 sys.path.insert(0, os.path.join(os.path.dirname(REPO), "sanskrit-util", "py"))
 try:

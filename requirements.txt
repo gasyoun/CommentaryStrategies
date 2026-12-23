@@ -4,15 +4,18 @@
 # parse_formulas, build_pages, eval_pipeline) используют только стандартную
 # библиотеку Python 3.10+ и не требуют установки.
 #
-# Третья сторона нужна только двум скриптам:
+# Третья сторона нужна только трём скриптам:
 #   • scripts/annotate_batch.py — аннотация через выбираемый бэкенд (--backend):
 #       openai     → openai>=1.0      (бэкенд по умолчанию; любой OpenAI-совместимый
 #                    эндпойнт: OpenAI, OpenRouter, Gemini, YandexGPT, локальный Ollama …)
 #       anthropic  → anthropic>=0.40  (только если есть ANTHROPIC_API_KEY)
 #     Рецепты по провайдерам: docs/ANNOTATION_BACKENDS.md
 #   • scripts/profile_nilakantha.py — Devanagari→IAST (через канонический парсер)
+#   • scripts/build_sundara_pilot_packet.py — Word-пакет рецензента (H8808):
+#       python-docx>=1.1              (docx пишется и читается обратно для сверки паритета)
 #
 # Ставьте только тот клиент, чей бэкенд используете (оба ставить не обязательно).
 openai>=1.0
 anthropic>=0.40
 indic-transliteration>=2.3
+python-docx>=1.1

@@ -1,5 +1,7 @@
 import os
+
 import fitz  # PyMuPDF
+
 
 def extract_text_from_pdfs(folder_path):
     if not os.path.exists(folder_path):

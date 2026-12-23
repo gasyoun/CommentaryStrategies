@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Структурный профиль ṭīkā Нилакантхи (Bhāratabhāvadīpa) + пул для Article 4.
 
 ⚠️ НЕ маркер-детектор. Комментарий Нилакантхи к нарративным эпизодам (Налопакхьяна,
@@ -26,10 +25,10 @@ Article 4 (JAOS) / гл. 3 монографии.
 
 import importlib.util
 import json
+import pathlib
 import re
 import statistics
 import sys
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

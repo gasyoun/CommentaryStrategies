@@ -14,10 +14,10 @@ Usage:
     python scripts/extract_yellow_sargas.py                 # pilot sargas 35 36 37
     python scripts/extract_yellow_sargas.py 22 24 26        # custom sargas
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 COMM_DIR = os.path.join(REPO, "data", "valmiki_commentaries", "kanda_5_sundarakanda")
 sys.path.insert(0, HERE)
-from sa_align import find_sibling  # noqa: E402
+from sa_align import find_sibling
 
 _SM = find_sibling("SamudraManthanam")
 JSONL = os.path.join(
@@ -50,7 +50,8 @@ CONTENT_MOVE_MARGIN = 0.08  # how much the best must beat the current verse by
 MARKER = re.compile(r"।।\s*5\.(\d+)\.(\d+)\s*।।")
 
 sys.path.insert(0, HERE)
-from sa_align import canon_tokens, deva_to_iast, containment, backend as _align_backend  # noqa: E402
+from sa_align import backend as _align_backend
+from sa_align import canon_tokens, containment, deva_to_iast
 
 # pratīka = the verse catchword a gloss opens with; used to verify/repair which
 # verse a commentary chunk actually belongs to (§11 alignment accuracy).

@@ -37,13 +37,13 @@ Output: data/analysis/h1685_adjudication/
         commentarystrategies-h1685-adjudication-spotcheck_review.html
 Usage: python scripts/build_h1685_spotcheck_sheet.py
 """
-import sys
-import os
-import re
-import math
 import json
+import math
+import os
 import random
-from collections import defaultdict, Counter
+import re
+import sys
+from collections import defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -58,7 +58,7 @@ Z2 = 1.96 ** 2
 TARGET_LB = 0.80
 
 sys.path.insert(0, HERE)
-from compare_editions import load_southern  # noqa: E402
+from compare_editions import load_southern
 
 STRATA = [
     ("A", "Отсутствие в критическом издании — подтверждено глобальным перепоиском",
@@ -122,7 +122,6 @@ def main():
             c = ev[r["card_id"]]
             e = c["evidence"]
             vid = re.sub(r"[ab]$", "", c["verse_id"] or "")
-            ec = e.get("evidence_cited")
             shown = {
                 "id": r["card_id"], "stratum": sid, "queue": r["queue"],
                 "key": r["key"], "verse_id": c["verse_id"],

@@ -1,11 +1,14 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Idempotent full rebuild: BASE + deduped CROSS -> commentary, stats, ledger, rationale.
 
 Safe to run repeatedly. Reads sources fresh each time; full rewrite (no append).
 """
-import json, sys, glob, os, re
-from collections import Counter, defaultdict, OrderedDict
+import glob
+import json
+import os
+import re
+import sys
+from collections import Counter, OrderedDict, defaultdict
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -157,7 +160,7 @@ for n in all_final_notes:
 
 chapter_verse_counts = new_meta.get('chapter_verse_counts', {})
 total_verses = new_meta.get('total_verses', sum(int(v) for v in chapter_verse_counts.values()))
-verses_with_note = len(set(norm(n.get('shloka')) for n in all_final_notes))
+verses_with_note = len({norm(n.get('shloka')) for n in all_final_notes})
 
 new_meta.update({
     'generated': '2026-06-27',
@@ -283,7 +286,7 @@ for cl, lbl in CLUSTER_LABELS.items():
     conf = sum(1 for n in cross_final if n.get('cluster') == cl)
     rej = rejected_by_cluster.get(cl, 0)
     dup = sum(1 for n in dup_dropped if n.get('cluster') == cl)
-    stems = sorted(set(n.get('stem') for n in cross_final if n.get('cluster') == cl and n.get('stem')))
+    stems = sorted({n.get('stem') for n in cross_final if n.get('cluster') == cl and n.get('stem')})
     example_loci = []
     for n in cross_final:
         if n.get('cluster') == cl and len(example_loci) < 4:
@@ -356,7 +359,7 @@ stats['by_priority'] = dict(Counter(n.get('priority') for n in all_final_notes i
 stats['cross_text_by_cluster'] = dict(cluster_counts)
 stats['per_chapter'] = verses_noted_per_ch
 dump(STATS, stats)
-print(f'WROTE stats')
+print('WROTE stats')
 
 # emit machine-readable summary for the orchestrator
 summary = {

@@ -7,7 +7,9 @@ amaru-shataka, shatakatrayam, chaurapanchashika, shukasaptati.
 Method: curated-lexicon substring approach (same as dharmashastra.py).
 Dumps _kavya_deep_index.json then the curation step writes kavya.json.
 """
-import sys, json, re
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

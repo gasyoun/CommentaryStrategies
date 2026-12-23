@@ -57,10 +57,10 @@ or trust reviewer identity from a CLI flag.
 After a real (non-dry) apply, rebuild the downstream artifacts so the gate shows:
   python scripts/build_sarga_apparatus.py
 """
-import sys
-import os
-import json
 import argparse
+import json
+import os
+import sys
 from collections import Counter
 
 import gate_ledger
