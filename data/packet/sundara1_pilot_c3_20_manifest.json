@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "sundara1_pilot_c3_20_packet.docx": "45f2d232800614c190b822ba3633c856a896b045cc74418bb4e30c6673508935",
+    "sundara1_pilot_c3_20_packet.md": "e38335f8e00ddf82b9b3b1ecdf5e9d68fe6c14631a4b1595e343626759739b85",
+    "sundara1_pilot_c3_20_portal.html": "088abd4edec1a5edb2c230849729c77d6bf26ae13fb69033c5351f43f2f06861"
+  },
+  "checks": {
+    "parity_problems": [],
+    "parity_word_portal_canonical": "PASS",
+    "tier1_rederivation": {
+      "against": "ramayana-leonov/C0_SPECIMENS_SUNDARA1.md",
+      "inherited": 6,
+      "inherited_found_verbatim": 6,
+      "proposed_new": 4,
+      "proposed_new_absent_from_c02": 4
+    },
+    "tier2_rederivation": {
+      "against": "data/leonov_own_notes.json",
+      "checked": 20,
+      "exact": 20,
+      "mismatches": []
+    }
+  },
+  "contracts": [
+    "Q61-Q81 (Uprava docs/PORTFOLIO_REVIEW_SUNDARA_2026-12-02.md)",
+    "docs/REVIEW_PORTAL_PROVENANCE_CONTRACT.md"
+  ],
+  "counts": {
+    "closed_status_fields": 0,
+    "duplicate_ids": 0,
+    "stanzas": 20,
+    "tier1_inherited_c02": 6,
+    "tier1_proposed_new": 4,
+    "with_tier1": 10,
+    "with_tier2": 14,
+    "without_tier2": 6
+  },
+  "gate": "{human:leonov,kostina}",
+  "owner": "CommentaryStrategies",
+  "packet": "sundara1-pilot-c3-20",
+  "pins": {
+    "data/apparatus/gate_ledger.json": {
+      "git_rev": "e39aaa53afa4689092e2da1305ab5616ae10d93f",
+      "sha256": "af678956ca9ecbff78519cd5cc2c90c0b9cc8892091ff56fdd55bdc3d68d4ee1"
+    },
+    "data/leonov_own_notes.json": {
+      "git_rev": "c159d664e332dc814249a0eeda36c76d767124ad",
+      "sha256": "c0e2f374e91ae5488f85dd168b28e7998cdc19413137c2849b57444379bf87f8"
+    },
+    "data/sundara1_pilot_c3_20.json": {
+      "git_rev": "46cfe297e20d3df4db43c3da1e7e80356c4b82ed",
+      "sha256": "61df5b08d87beed09eee58755d50b3ff23b443e6d2ab1ef304ef637a22fe49a0"
+    },
+    "docs/REVIEW_PORTAL_PROVENANCE_CONTRACT.md": {
+      "git_rev": "ef10ffb5cf062eede7ea769308b6fadeb6580759",
+      "sha256": "6efdb69a10518b702cd8574bd9ba1e179c9db9ef74aab2aafaf4dec91239a14b"
+    },
+    "ramayana-leonov/C0_SPECIMENS_SUNDARA1.md": {
+      "git_rev": "eca881b16d24685fbfbabc6a41bc75a5e7ada840",
+      "sha256": "4c96ed078fe1f9aaa68b5b5f0e76e240b4802a78490905f809f46b2d0453445e"
+    }
+  },
+  "records_digest": "4f939153ca547a23159cf531ca81bd54d43a407c5842f1697643355f2c757117",
+  "reviewers": {
+    "Костина": {
+      "gated_apparatus_verdicts_in_pilot_range": 0,
+      "pilot_note_verdicts": 0,
+      "position": "no recorded verdict for the pilot -> open (gate human:leonov,kostina)"
+    },
+    "Леонов": {
+      "gated_apparatus_verdicts_in_pilot_range": 26,
+      "last_applied": {
+        "decisions_file": "votes/decisions_sarga_1.json",
+        "gated_date": "2026-07-11",
+        "reviewer": "Леонов",
+        "sarga": 1
+      },
+      "pilot_note_verdicts": 0,
+      "position": "evidence at apparatus-note level only; pilot tier-2 note not voted -> open"
+    }
+  },
+  "scope": "Sundara 5.1.1-5.1.20 (C3, model II)",
+  "summary_rows_digest": "85e7c350e97af105da952fa1663ecd6450a02d99d6cd95cb29d6a806ad6761d7",
+  "view_records_digest": {
+    "markdown": "4f939153ca547a23159cf531ca81bd54d43a407c5842f1697643355f2c757117",
+    "portal": "4f939153ca547a23159cf531ca81bd54d43a407c5842f1697643355f2c757117",
+    "word": "4f939153ca547a23159cf531ca81bd54d43a407c5842f1697643355f2c757117"
+  },
+  "views": {
+    "portal": "data/packet/sundara1_pilot_c3_20_portal.html",
+    "word": "data/packet/sundara1_pilot_c3_20_packet.docx",
+    "word_source": "data/packet/sundara1_pilot_c3_20_packet.md"
+  }
+}
