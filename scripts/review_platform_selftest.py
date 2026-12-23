@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline acceptance fixtures for raw validation/import/queue invariants."""
 from __future__ import annotations
+
 import copy
 import hashlib
 import json
@@ -12,9 +13,9 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;sys.path.insert(0,str(HERE))
-import gate_ledger  # noqa: E402
-from build_gate_disagreement_queue import build  # noqa: E402
-from validate_apparatus_submission import canonical,validate  # noqa: E402
+import gate_ledger
+from build_gate_disagreement_queue import build
+from validate_apparatus_submission import canonical, validate
 
 manifest=json.loads((ROOT/"data/apparatus/reviewer_manifest.json").read_text(encoding="utf-8"))
 base=json.loads((ROOT/"tests/fixtures/apparatus_submission_valid.json").read_text(encoding="utf-8"))

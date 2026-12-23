@@ -161,7 +161,7 @@ def scrape_pada(adhyaya: int, pada: int, out_dir: Path, force: bool) -> dict:
         "Mozilla/5.0 (compatible; research-scraper/1.0; CommentaryStrategies)"
     )
 
-    for sutra_num in range(0, MAX_SUTRA + 1):
+    for sutra_num in range(MAX_SUTRA + 1):
         out_file = out_dir / f"sutra_{sutra_num:03d}.json"
 
         if out_file.exists() and not force:

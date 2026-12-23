@@ -1,5 +1,6 @@
 from docx import Document
-from docx.shared import Pt, Cm
+from docx.shared import Cm, Pt
+
 
 def configure_template():
     input_file = "custom-reference.docx"
@@ -8,7 +9,7 @@ def configure_template():
     print(f"Открываем базовый шаблон Pandoc: {input_file}...")
     try:
         doc = Document(input_file)
-    except Exception as e:
+    except Exception:
         print(f"Ошибка при открытии {input_file}. Убедитесь, что вы выполнили команду генерации шаблона.")
         return
 

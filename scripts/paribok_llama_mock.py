@@ -1,6 +1,7 @@
 import json
 import random
 
+
 class ParibokLlama:
     """
     Mockup of the Paribok-Llama model for automatic commentary classification.

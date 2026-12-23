@@ -22,10 +22,10 @@ Usage:
   python scripts/h1685_export_decisions.py                     # reports, writes nothing
   python scripts/h1685_export_decisions.py --from-precision    # uses the measured gate
 """
-import sys
-import os
-import json
 import argparse
+import json
+import os
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")

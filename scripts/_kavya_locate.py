@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Locator helper: for given (stem, work) print the matching source verses
 and the matching Sundara verses, so the curator can pick the best parallel."""
-import sys, json, re
+import json
+import sys
 from pathlib import Path
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 

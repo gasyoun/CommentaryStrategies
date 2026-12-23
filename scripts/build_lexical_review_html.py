@@ -18,10 +18,10 @@ Output: data/analysis/lexical_judge/
 
 Usage: python scripts/build_lexical_review_html.py
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 from collections import defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")

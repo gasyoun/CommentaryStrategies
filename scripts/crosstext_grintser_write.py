@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 crosstext_grintser_write.py — WRITER for the cluster
 "Рамаяна I-III (Гринцер) — углубление" (ramayana_grintser).
@@ -18,7 +17,8 @@ formula- and myth-level illuminations, not name glosses.
 
 UTF-8, no BOM.
 """
-import sys, json
+import json
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

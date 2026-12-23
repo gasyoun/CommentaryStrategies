@@ -25,13 +25,13 @@ Deterministic, stdlib-only (difflib). Outputs under
 data/edition_comparison_mbh/<parva_slug>/.
 Usage: python scripts/compare_editions_mbh.py [PARVA_NO]   (default 3, vana)
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 import unicodedata
-from difflib import SequenceMatcher
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -42,7 +42,9 @@ BORI_DIR = os.path.join(REPO, "mahabharata-nilakantha", "bori-critical")
 VULGATE_PATH = os.path.join(REPO, "mahabharata-nilakantha", "nilakantha_vulgate_full.jsonl")
 
 sys.path.insert(0, HERE)
-from sa_align import canon as norm, deva_to_iast, backend as _align_backend  # noqa: E402
+from sa_align import backend as _align_backend
+from sa_align import canon as norm
+from sa_align import deva_to_iast
 
 PARVA_NAMES = {
     1: "adiparva", 2: "sabhaparva", 3: "vanaparva", 4: "virataparva",
@@ -275,8 +277,7 @@ def main():
             if inter < 2:
                 continue
             j = inter / len(a | b)
-            if j > best:
-                best = j
+            best = max(best, j)
         r["best_crit_jaccard"] = round(best, 2)
         r["divergence"] = "structural_absence" if best < 0.25 else "reworded"
     structural_absence = [r for r in vulgate_only if r["divergence"] == "structural_absence"]

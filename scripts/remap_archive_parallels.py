@@ -22,10 +22,10 @@ Rules (H141 subtask 1):
 Usage:  python scripts/remap_archive_parallels.py
 Output: data/crosstext/archive_parallels_vulgate.json
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

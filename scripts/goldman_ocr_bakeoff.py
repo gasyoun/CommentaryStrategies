@@ -58,7 +58,7 @@ import time
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 
-import fitz  # noqa: E402
+import fitz
 
 # --- the fixed sample -------------------------------------------------------
 # 1-based PDF page numbers in the Princeton Sundarakāṇḍa volume, chosen to span
@@ -132,7 +132,7 @@ TYPO_FOLD = str.maketrans(
         "‘": "'", "’": "'", "‛": "'", "´": "'", "`": "'",
         "“": '"', "”": '"', "„": '"', "‟": '"', "″": '"',
         "–": "—", "‒": "—", "―": "—",
-        "­": "", "​": "",
+        "­": "", "\u200b": "",
         "ﬁ": "fi", "ﬂ": "fl",
     }
 )

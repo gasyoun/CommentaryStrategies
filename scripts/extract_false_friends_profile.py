@@ -22,9 +22,9 @@ T/C/D (рамка ВЯ-статьи; ЗДЕСЬ — эвристический �
 """
 
 import json
+import pathlib
 import re
 import sys
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -68,7 +68,7 @@ TERMS = [
 ]
 
 IAST_RE = re.compile(r"[āĀīĪūŪṛṝḷṅñṭḍṇśṣḥṃ]")
-C_MARKERS = re.compile(r"букв\.|в данном контексте|точнее|иногда|вариант|\bср\.|\bили «", re.I)
+C_MARKERS = re.compile(r"букв\.|в данном контексте|точнее|иногда|вариант|\bср\.|\bили «", re.IGNORECASE)
 
 
 def load(path):
@@ -173,7 +173,7 @@ def main():
 
     print(f"\n## Редкие (1–{WELL_ATTESTED_MIN - 1} попаданий — гипотезы, нужен пайплайн): "
           + ", ".join(f"{t}({term_totals[t]})" for t in sparse))
-    print(f"## Отсутствуют в выборке: " + ", ".join(absent))
+    print("## Отсутствуют в выборке: " + ", ".join(absent))
 
 
 if __name__ == "__main__":
