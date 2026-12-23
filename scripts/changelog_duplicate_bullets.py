@@ -16,6 +16,17 @@ legitimate one, so no single section reads as wrong, and only a diff of the
 
   python scripts/changelog_duplicate_bullets.py           # check (exit 1 if dupes)
   python scripts/changelog_duplicate_bullets.py --json    # machine-readable
+  python scripts/changelog_duplicate_bullets.py --staged  # staged blob, not working tree
+  python scripts/changelog_duplicate_bullets.py --ref <sha>  # pushed blob at <sha>:CHANGELOG.md
+
+--staged and --ref read the changelog via `git show`, so a pre-push hook can
+check the content actually being pushed (a rebase or a different worktree can
+leave the working-tree file out of sync with what a given sha carries) the
+same way changelog_released_headings.py's `--staged` mode does; the working-
+tree read stays the default so pre-commit / ad-hoc runs are unaffected.
+`--staged` reads the index copy (`:CHANGELOG.md`), which equals the HEAD copy
+when nothing is staged — so its "no index copy" skip fires only for an
+untracked/new changelog, never for a tracked clean one.
 
 THE UNIT OF COMPARISON IS THE ENTRY, NOT THE BULLET LINE
 
@@ -54,20 +65,24 @@ that introduced the bullet, and `git tag --contains <sha> --sort=creatordate`
 names the release that shipped it. A script that guessed would quietly delete
 the real entry and keep the stray, so the report prints that recipe instead.
 
-Scope: top-level bullets (`- ` at column 0) inside `##` sections. Indented
-continuation lines are part of their parent entry.
+Scope: top-level bullets (`- ` at column 0) inside `##` sections. A level-2
+heading may omit the space after the hashes (`##[1.0.0]`), so the section
+regex accepts `##` followed by anything except a third `#`; `###` subheadings
+are still not sections. Indented continuation lines are part of their parent
+entry.
 """
 
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import defaultdict
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-SECTION_RE = re.compile(r'^## ')
+SECTION_RE = re.compile(r'^##(?!#)')
 BULLET_RE = re.compile(r'^- \S')
 NESTED_BULLET_RE = re.compile(r'^[ \t]+[-*+] \S')
 ALLOW_FILE = '.changelog-dupe-allow'
@@ -90,6 +105,27 @@ def _normalise(bullet):
     t = t.strip().strip('.:;').strip()
     t = re.sub(r'^\((.*)\)$', r'\1', t).strip()     # "(none in this release)"
     return t.lower()
+
+
+def git_show(repo_root, spec):
+    """Content of `spec` (e.g. `HEAD:CHANGELOG.md`), or None if unavailable."""
+    try:
+        res = subprocess.run(['git', 'show', spec], cwd=repo_root,  # noqa: S603, S607 (fixed argv, no shell)
+                             capture_output=True, text=True, encoding='utf-8',
+                             errors='replace', timeout=30)
+    except Exception:
+        return None
+    return res.stdout if res.returncode == 0 else None
+
+
+def repo_root_of(start):
+    try:
+        res = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=start,  # noqa: S603, S607 (fixed argv, no shell)
+                             capture_output=True, text=True, encoding='utf-8',
+                             errors='replace', timeout=30)
+    except Exception:
+        return None
+    return res.stdout.strip() if res.returncode == 0 else None
 
 
 def load_allowlist(repo_root):
@@ -166,26 +202,49 @@ def find_duplicates(text, allowlist=()):
 
 
 def main():
-    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    path = next((os.path.join(repo, n) for n in CHANGELOG_NAMES
+    argv = sys.argv[1:]
+    as_json = '--json' in argv
+    staged = '--staged' in argv
+    ref = None
+    if '--ref' in argv:
+        i = argv.index('--ref')
+        if i + 1 >= len(argv):
+            print('--ref needs a revision', file=sys.stderr)
+            return 2
+        ref = argv[i + 1]
+
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    repo = repo_root_of(here) or here
+    name = next((n for n in CHANGELOG_NAMES
                  if os.path.isfile(os.path.join(repo, n))), None)
-    if path is None:
-        print(f'no changelog found in {repo} — nothing to check')
+    if name is None:
+        print('no changelog found in {0} — nothing to check'.format(repo))
         return 0
 
-    as_json = '--json' in sys.argv
-    with open(path, encoding='utf-8') as fh:
-        text = fh.read()
+    if staged:
+        text = git_show(repo, ':{0}'.format(name))
+        if text is None:
+            print('{0}: no index copy (untracked?) — nothing to check'.format(name))
+            return 0
+    elif ref is not None:
+        text = git_show(repo, '{0}:{1}'.format(ref, name))
+        if text is None:
+            # Shallow clone or the changelog is new at this revision — nothing
+            # to compare is not the same as a real duplicate.
+            print('{0}: no copy at {1} — nothing to check'.format(name, ref))
+            return 0
+    else:
+        with open(os.path.join(repo, name), encoding='utf-8') as fh:
+            text = fh.read()
 
     allowlist = load_allowlist(repo)
     dupes, skipped = find_duplicates(text, allowlist)
-    name = os.path.basename(path)
 
     if as_json:
         print(json.dumps(
             {'file': name, 'skipped': skipped,
              'duplicates': [{'entry': b, 'bullet': b.split('\n')[0], 'count': len(h),
-                             'sections': sorted({s for s, _ in h}),
+                             'sections': sorted(set(s for s, _ in h)),
                              'lines': [n for _, n in h]}
                             for b, h in dupes]},
             ensure_ascii=False, indent=2))
@@ -194,31 +253,32 @@ def main():
     note = ''
     if skipped:
         note = '  (not compared: {0})'.format(
-            ', '.join(f'{v} {k}' for k, v in sorted(skipped.items())))
+            ', '.join('{1} {0}'.format(k, v) for k, v in sorted(skipped.items())))
 
     if not dupes:
-        print(f'{name}: no duplicated entries{note}')
+        print('{0}: no duplicated entries{1}'.format(name, note))
         return 0
 
-    print(f'{name}: {len(dupes)} entr(y/ies) duplicated, {sum(len(h) for _, h in dupes)} copies total{note}\n')
+    print('{0}: {1} entr(y/ies) duplicated, {2} copies total{3}\n'.format(
+        name, len(dupes), sum(len(h) for _, h in dupes), note))
     for entry, hits in dupes:
-        sections = sorted({s for s, _ in hits})
+        sections = sorted(set(s for s, _ in hits))
         head = entry.split('\n')[0]
         extra = entry.count('\n')
-        print(f'{len(hits)}x across {len(sections)} section(s):')
+        print('{0}x across {1} section(s):'.format(len(hits), len(sections)))
         print('  {0}{1}'.format(head[:120], '…' if len(head) > 120 else ''))
         if extra:
-            print(f'  (+{extra} continuation line(s), identical in every copy)')
+            print('  (+{0} continuation line(s), identical in every copy)'.format(extra))
         for section, lineno in hits:
-            print(f'    line {lineno:<6} {section}')
+            print('    line {0:<6} {1}'.format(lineno, section))
         print()
 
     print('Each entry belongs to exactly ONE section. To find which, take the')
     print('commit that introduced it and the earliest tag containing it:')
-    print(f'  git log -S"<distinctive words>" --oneline -- {name}')
+    print('  git log -S"<distinctive words>" --oneline -- {0}'.format(name))
     print('  git tag --contains <sha> --sort=creatordate | head -1')
     print('Keep the copy in that version\'s section; delete the others.')
-    print(f'If a line legitimately repeats, add a substring of it to {ALLOW_FILE}.')
+    print('If a line legitimately repeats, add a substring of it to {0}.'.format(ALLOW_FILE))
     return 1
 
 
