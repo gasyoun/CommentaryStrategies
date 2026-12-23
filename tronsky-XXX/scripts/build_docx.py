@@ -1,8 +1,10 @@
 import os
-import subprocess
 import re
+import subprocess
+
 from docx import Document
 from docx.shared import Cm
+
 
 def build_article():
     # Определяем абсолютные пути относительно расположения скрипта

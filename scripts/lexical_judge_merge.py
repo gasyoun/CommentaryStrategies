@@ -16,10 +16,10 @@ _meta with the judge-pass provenance. Deterministic, stdlib-only, idempotent.
 
 Usage: python scripts/lexical_judge_merge.py
 """
-import sys
-import os
 import glob
 import json
+import os
+import sys
 from collections import Counter, defaultdict
 
 sys.stdout.reconfigure(encoding="utf-8")

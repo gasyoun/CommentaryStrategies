@@ -9,7 +9,8 @@ Each note was hand-judged by the LLM from machine-mined rare shared SLP1 stems
 Output: data/crosstext/mbh_narrative.json  (UTF-8, no BOM).
 Never touches Leonov's text; every note review_required:true (verse-level/soft).
 """
-import sys, json
+import json
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

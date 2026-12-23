@@ -54,3 +54,12 @@ data/goldman/*.pdf
 # The full candidate bank is a rebuildable build product (--build regenerates).
 data/panini_klammer/source/
 data/panini_klammer/build/
+
+# 2026-12-16 (ZMY census, docs/REPO_WEIGHT_CENSUS_2026-12-16.md): agent-run
+# transcripts/logs are process exhaust, not corpus — 67 tracked files already
+# in HEAD stay tracked (ignore only stops NEW ones), history untouched.
+data/analysis/phase2_batch*/logs/
+**/*_transcript.jsonl
+# repowise local caches (~26 MB of history-only blobs from Sep-2026 rescue
+# snapshots, H4357); never repo material going forward.
+.repowise/

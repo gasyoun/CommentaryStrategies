@@ -16,7 +16,9 @@ Method:
      (one where the stem is salient + the verse is a clean exemplar) and the
      Sundara verse(s) carrying it. Emit a note quoting both #sa and #ru.
 """
-import sys, json, re, collections
+import json
+import re
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')

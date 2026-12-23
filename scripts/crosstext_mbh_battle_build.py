@@ -11,7 +11,8 @@ text is faithful, and assemble the note objects.
 
 Output: data/crosstext/mbh_battle.json
 """
-import sys, json, os
+import json
+import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -182,7 +183,7 @@ def build():
     for sp in SPECS:
         snd_p = sp["snd"]; work = sp["work"]; src_p = sp["src"]
         s_sa, s_ru = sa(work, src_p), ru(work, src_p)
-        u_sa, u_ru = sa("Sundara", snd_p), ru("Sundara", snd_p)
+        u_sa, _u_ru = sa("Sundara", snd_p), ru("Sundara", snd_p)  # _u_ru: loaded for parity with s_ru warnings
         if not s_sa or not u_sa:
             print(f"  WARN missing text: {work} {src_p} / Sundara {snd_p}", file=sys.stderr)
             continue

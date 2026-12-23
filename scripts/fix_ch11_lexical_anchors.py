@@ -28,10 +28,10 @@ the H276 provenance appended; review_required stays true everywhere.
 Run AFTER scripts/lexical_judge_merge.py. Idempotent-guarded: exits if the
 phantom notes are already gone. Usage: python scripts/fix_ch11_lexical_anchors.py
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -46,11 +46,11 @@ STATS = os.path.join(DATA, "sundara_book_stats.json")
 
 REANCHOR = {  # (old shloka, lemma) -> (new shloka, evidence)
     ("V.11.9", "kṣāma"): ("V.17.30",
-        "tāṃ kṣāmāṃ suvibhaktāṅgīṃ … maithilīm — лемма стоит в стихе, сцена "
-        "(истощённая Сита в ашока-ване) совпадает с содержанием заметки"),
+        ("tāṃ kṣāmāṃ suvibhaktāṅgīṃ … maithilīm — лемма стоит в стихе, сцена "
+        "(истощённая Сита в ашока-ване) совпадает с содержанием заметки")),
     ("V.11.11", "vivarṇa"): ("V.25.8",
-        "rākṣasīnāṃ bhayatrastā vivarṇavadanābhavat — лемма стоит в стихе, "
-        "сцена (побледневшая Сита) совпадает с содержанием заметки"),
+        ("rākṣasīnāṃ bhayatrastā vivarṇavadanābhavat — лемма стоит в стихе, "
+        "сцена (побледневшая Сита) совпадает с содержанием заметки")),
 }
 PARK = {  # lemma -> reason (+ possible future target for the human gate)
     "mālyahīna": "лемма не встречается в вульгате Сундараканды; фантомный якорь",

@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Экспорт размеченного корпуса в TEI P5 (шаг B3 дорожной карты).
 
 Каждый файл data/<translator>_markup_50.json конвертируется в tei/<translator>.xml:
@@ -24,9 +23,9 @@ RNG-валидация (26-08-2026, H3558) — ET-разбор такую оши
 """
 
 import json
+import pathlib
 import re
 import sys
-import pathlib
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 

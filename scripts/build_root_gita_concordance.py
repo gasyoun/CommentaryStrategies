@@ -55,10 +55,14 @@ DATE = "11-07-2026"
 SOURCE_DATASET = "CommentaryStrategies/data/gita_tm.json"
 
 sys.path.insert(0, str(REPO.parent / "sanskrit-util" / "py"))
-from sanskrit_util import from_slp1  # noqa: E402
+from sanskrit_util import from_slp1
 
 sys.path.insert(0, str(REPO.parent / "kosha" / "scripts"))
-from concordance_core import TieredMatcher, TIER_CONFIDENCE, TYPE_D_RECORD_FIELDS  # noqa: E402
+from concordance_core import (
+    TIER_CONFIDENCE,
+    TYPE_D_RECORD_FIELDS,
+    TieredMatcher,
+)
 
 VERSE_RE = re.compile(r"\(BG\s+(\d+\.\d+)\s*[a-zA-Z]*\)")
 

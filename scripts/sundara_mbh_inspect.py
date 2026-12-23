@@ -1,8 +1,10 @@
 """Inspect specific candidate stems: print the full sa+ru parallel pairs so the
 judge (LLM) can author notes. Reads the candidate dump; filters by a watchlist of
 cluster-relevant stems (epic formulae, similes, divine beings, epithets)."""
-import sys, json
+import json
+import sys
 from pathlib import Path
+
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 

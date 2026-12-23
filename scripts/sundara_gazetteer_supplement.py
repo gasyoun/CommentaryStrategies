@@ -24,9 +24,11 @@ It then:
 
 All output UTF-8 no BOM, review_required:true.
 """
-import sys, json, collections
-from pathlib import Path
+import collections
+import json
+import sys
 from datetime import date
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
@@ -114,7 +116,7 @@ def chap_of(shloka):
 
 # ── load merged notes to know what's already noted ───────────────────────────
 merged = json.load(open(DATA_DIR / "sundara_commentary_to_add.json", encoding='utf-8'))
-existing_lemmas = set(n['lemma_iast'] for n in merged if '_meta' not in n)
+existing_lemmas = {n['lemma_iast'] for n in merged if '_meta' not in n}
 # also treat 'prahastha' (misspelled key already used) as covering 'prahasta'
 existing_lemmas.add('prahasta')
 
@@ -199,7 +201,7 @@ all_notes.sort(key=lambda n: (int(n['shloka'].split('.')[1]), int(n['shloka'].sp
 by_type    = collections.Counter(n['type'] for n in all_notes)
 by_trigger = collections.Counter(n['trigger'] for n in all_notes)
 by_prio    = collections.Counter(n['priority'] for n in all_notes)
-noted_shlokas = set(n['shloka'] for n in all_notes)
+noted_shlokas = {n['shloka'] for n in all_notes}
 total_verses  = sum(chapter_verse_counts.values())
 
 book_meta = {
@@ -239,11 +241,11 @@ with open(DATA_DIR / "sundara_book_stats.json", 'w', encoding='utf-8') as f:
     json.dump(book_stats, f, ensure_ascii=False, indent=2)
 
 # ── report ───────────────────────────────────────────────────────────────────
-print(f"\n=== AFTER SUPPLEMENT ===")
+print("\n=== AFTER SUPPLEMENT ===")
 print(f"Total notes: {len(all_notes)} (+{len(added)})")
 print(f"Verses with note: {len(noted_shlokas)} / {total_verses}")
 print(f"By type: {dict(by_type)}  By trigger: {dict(by_trigger)}  By priority: {dict(by_prio)}")
-print(f"\nPer-chapter counts ch.17–68 (the previously near-empty range):")
+print("\nPer-chapter counts ch.17–68 (the previously near-empty range):")
 for ch in range(17, 69):
     n = chapter_counts.get(ch, 0)
     vc = chapter_verse_counts.get(ch, 0)

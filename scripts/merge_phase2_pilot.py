@@ -11,12 +11,12 @@ Usage: python scripts/merge_phase2_pilot.py [batch_dir_name]
         data/analysis/phase2_batch2/sarga_*_candidates.json into
         batch2_candidates.json + batch2_rejected.json in the same dir)
 """
-import sys
-import os
-import re
+import datetime
 import glob
 import json
-import datetime
+import os
+import re
+import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -129,8 +129,8 @@ def main():
                 "merged-range markers (e.g. 5.s.810 = vv.8-10) were mostly rejected; not independent verses.",
             ] + ([
                 "known source glitch: 5.36.45 bhusana chunk held commentary for v.4 (rejected, no note rests on it).",
-                "counts do not fully reconcile: agents grouped some rejects (e.g. '5.35.17-20') so "
-                "notes + reject-entries < verses_considered; this is expected, not data loss.",
+                ("counts do not fully reconcile: agents grouped some rejects (e.g. '5.35.17-20') so "
+                "notes + reject-entries < verses_considered; this is expected, not data loss."),
             ] if BATCH == "phase2_pilot" else []),
         },
         "notes": notes,

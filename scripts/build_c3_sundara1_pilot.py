@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """C3 pilot (docs/ROADMAP_2026H2.md, Workstream C, C3): born-structured JSON
 annotations for Sundara 1.1-1.20, model II (two-tier hybrid, D2), plus a
 parallel Govindaraja (Bhusana) / Tilaka gloss layer for the same 20 stanzas
@@ -23,16 +22,16 @@ Run:
 Output: data/sundara1_pilot_c3_20.json
 """
 import json
+import pathlib
 import subprocess
 import sys
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import derive_urn  # noqa: E402
+import derive_urn
 
 DATA = ROOT / "data"
 SEG_DIR = DATA / "analysis" / "sundara1_c3"
@@ -142,9 +141,9 @@ def build():
         "scope": "Sundara 1.1-1.20, born-structured (assembled directly as JSON, not retrofitted from prose)",
         "sources": [
             "data/leonov_own_notes.json (tier-2, vetted, existing)",
-            "scripts/extract_yellow_sargas.py output (tilaka/bhusana/siromani/tattvadipika, "
+            ("scripts/extract_yellow_sargas.py output (tilaka/bhusana/siromani/tattvadipika, "
             f"pratika precision {seg_meta.get('alignment_precision')}, "
-            f"verified {seg_meta.get('alignment_precision_verified')})",
+            f"verified {seg_meta.get('alignment_precision_verified')})"),
             "data/valmiki_PERMISSION.md — Gita Supersite grant, CC BY 4.0",
         ],
         "status": "PILOT — gate: human:leonov,kostina (C3 review, roadmap line 127); "

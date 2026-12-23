@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """Сборка data-derived HTML-страниц из размеченного корпуса (шаг B4).
 
 Единый источник истины: страница генерируется ИЗ data/<name>_markup_50.json по
@@ -16,12 +15,12 @@
     python scripts/build_pages.py
 """
 
-import sys
 import pathlib
+import sys
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from profile_translator import load, profile, AXIS2_LABELS  # noqa: E402
+from profile_translator import AXIS2_LABELS, load, profile
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")

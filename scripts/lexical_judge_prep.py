@@ -20,10 +20,10 @@ by note count, whole chapters only) + an accounting line per chunk.
 
 Usage: python scripts/lexical_judge_prep.py
 """
-import sys
+import json
 import os
 import re
-import json
+import sys
 import unicodedata
 from collections import defaultdict
 

@@ -1,5 +1,5 @@
-import os
 from docx import Document
+
 
 def read_text(docx_path, output_path):
     doc = Document(docx_path)

@@ -51,43 +51,16 @@ OUT  = REPO / "data" / "gita_tm.json"
 _SANSKRIT_SHAPE = re.compile(
     r'\b([a-z][a-z]*(?:ah|am|i[hm]?|um|a[hn]?|at|ayah|esu|e|o|u)'
     r'|[a-z]{3,}(?:-[a-z]+)+)\b',
-    re.I
+    re.IGNORECASE
 )
 # Sanskrit function words / particles — not useful as TM keys (too generic)
-_SANSK_STOP = frozenset("""
-    ma te ca na api eva iva tu hi yat tat idam etat sa tad kim ayam asya
-    mam iti evam tatah enam iha tatha yah tam tena tasya tesam tebhyah
-    esah imam atra tatra yatra tada yada sada asmin asmad tasmat tasmad
-    yadyapi tathapi param nanu tena kintu athava vapi capi nacet ced
-    atha ca kim nu vai ha bho re aho yadi svayam mad tvam tvad aham
-    sah sA tat te saH
-""".split())
+_SANSK_STOP = frozenset(["ma", "te", "ca", "na", "api", "eva", "iva", "tu", "hi", "yat", "tat", "idam", "etat", "sa", "tad", "kim", "ayam", "asya", "mam", "iti", "evam", "tatah", "enam", "iha", "tatha", "yah", "tam", "tena", "tasya", "tesam", "tebhyah", "esah", "imam", "atra", "tatra", "yatra", "tada", "yada", "sada", "asmin", "asmad", "tasmat", "tasmad", "yadyapi", "tathapi", "param", "nanu", "tena", "kintu", "athava", "vapi", "capi", "nacet", "ced", "atha", "ca", "kim", "nu", "vai", "ha", "bho", "re", "aho", "yadi", "svayam", "mad", "tvam", "tvad", "aham", "sah", "sA", "tat", "te", "saH"])
 
 # Common English words that might bleed through as 'terms'
-_ENGLISH_STOP = frozenset("""
-    similarly therefore however thus hence also moreover furthermore
-    because since when while although though yet still indeed already
-    again always never often just even very here there only both
-    either neither nor but and not all this that these those what which
-    who whom whose why how when where never always sometimes usually
-    generally specifically particularly certainly clearly certainly
-    according hence indeed immediately literally namely obviously
-    originally precisely previously primarily probably recently
-    relatively simply sometimes specially subsequently sufficiently
-    therefore toward unless unlike usually whether further having
-    being becoming know knowing said saying given giving taken
-    spoken written called named termed knowledge wisdom action
-    devotion liberation bondage inaction result fruit desire
-    understanding consciousness self mind intellect senses organ
-    creature person supreme absolute eternal impermanent transient
-""".split())
+_ENGLISH_STOP = frozenset(["similarly", "therefore", "however", "thus", "hence", "also", "moreover", "furthermore", "because", "since", "when", "while", "although", "though", "yet", "still", "indeed", "already", "again", "always", "never", "often", "just", "even", "very", "here", "there", "only", "both", "either", "neither", "nor", "but", "and", "not", "all", "this", "that", "these", "those", "what", "which", "who", "whom", "whose", "why", "how", "when", "where", "never", "always", "sometimes", "usually", "generally", "specifically", "particularly", "certainly", "clearly", "certainly", "according", "hence", "indeed", "immediately", "literally", "namely", "obviously", "originally", "precisely", "previously", "primarily", "probably", "recently", "relatively", "simply", "sometimes", "specially", "subsequently", "sufficiently", "therefore", "toward", "unless", "unlike", "usually", "whether", "further", "having", "being", "becoming", "know", "knowing", "said", "saying", "given", "giving", "taken", "spoken", "written", "called", "named", "termed", "knowledge", "wisdom", "action", "devotion", "liberation", "bondage", "inaction", "result", "fruit", "desire", "understanding", "consciousness", "self", "mind", "intellect", "senses", "organ", "creature", "person", "supreme", "absolute", "eternal", "impermanent", "transient"])
 
 # Sanskrit relative/demonstrative pronouns that appear as term keys but add no TM value
-_SANSK_STOP = _SANSK_STOP | frozenset("""
-    yaya yena yasya yatha yad yadyapi tatha tatah tasya tasmai
-    tesu tasmad tebhyah tesam tena sarvasya sarvatra sarvasah
-    bhuyah yah etad ayam asau imam asmin asmad atra tatra yatra
-""".split())
+_SANSK_STOP = _SANSK_STOP | frozenset(["yaya", "yena", "yasya", "yatha", "yad", "yadyapi", "tatha", "tatah", "tasya", "tasmai", "tesu", "tasmad", "tebhyah", "tesam", "tena", "sarvasya", "sarvatra", "sarvasah", "bhuyah", "yah", "etad", "ayam", "asau", "imam", "asmin", "asmad", "atra", "tatra", "yatra"])
 
 # Terms starting with these English-word prefixes are noise
 _ENGLISH_PREFIXES = ("the-", "so-", "a-the", "an-", "or-", "of-", "in-the", "to-")

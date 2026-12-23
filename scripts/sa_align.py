@@ -12,11 +12,12 @@ Retroflex-loss caveat (SHARED_CODE ळ→x) lives in the Devanagari→SLP1 path;
 canonicalize IAST, so it does not apply. Falls back to a stdlib normalizer if the
 toolkit is not importable.
 """
-import os
-import sys
-import re
 import difflib
+import os
+import re
+import sys
 import unicodedata
+
 
 def find_sibling(name):
     """Locate a sibling repo by walking up from this repo's root — a git
