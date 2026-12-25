@@ -67,7 +67,9 @@ bytes even with unchanged content — such a gate would redden unrelated apparat
 result matches the ids of the committed standardized sheet
 (`csl-pyutil/0.23.0`), in order: `draw_reproduced_from_seed: true`.
 Manifest: [data/analysis/h1685_adjudication/spotcheck_manifest.json](https://github.com/gasyoun/CommentaryStrategies/blob/main/data/analysis/h1685_adjudication/spotcheck_manifest.json),
-re-runnable with `python scripts/h1685_spotcheck_manifest.py` (never writes the sheet).
+re-runnable with `python scripts/h1685_spotcheck_manifest.py` (never writes the sheet; CI job
+"Review platform contracts" runs it as a standing guard — exit 1 on draw drift, then a
+`git diff --exit-code` on the manifest).
 Inputs: sheet `e76ea72e…`, ledger `3e2bbc8f…`, evidence `976f1850…`.
 
 **Blind protocol preserved.** The sampler reads only the ledger; the Sundara packet is not an input,

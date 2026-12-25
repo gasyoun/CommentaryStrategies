@@ -185,6 +185,12 @@ jobs:
           python scripts/validate_submission_changes.py
           python scripts/build_sundara_pilot_packet.py --check
           python scripts/build_sundara_pilot_packet.py --selftest
+          # H9008: the H1685 blind spot-check stays 133 and re-derivable from its
+          # seed. The script exits 1 if the committed sheet's ids drift from the
+          # redraw; the diff proves the committed manifest is what a fresh run
+          # writes (no reviewer verdicts on record in CI).
+          python scripts/h1685_spotcheck_manifest.py
+          git diff --exit-code -- data/analysis/h1685_adjudication/spotcheck_manifest.json
       - name: Browser install
         working-directory: review-tests
         run: npm ci
