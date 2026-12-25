@@ -326,6 +326,13 @@ def normalize_docx(path) -> None:
     carries no editorial meaning. Re-writing each entry with the fixed DOS epoch
     (1980-01-01), the same order and the same compression makes the file
     content-addressed, so the manifest can pin it (H8808).
+
+    The "version made by" host byte is pinned too (H9008). ZipInfo defaults it to
+    0 on Windows and 3 on every other OS, so a rebuild on macOS/Linux differed
+    from a Windows-built artifact in exactly one byte per entry (17 bytes here,
+    all members byte-identical) and the pinned checksum was not re-derivable
+    there. 0 is what the committed packet already carries, so pinning it keeps
+    the committed docx hash valid on every platform.
     """
     import io
     import zipfile
@@ -337,6 +344,7 @@ def normalize_docx(path) -> None:
         for info in src.infolist():
             zi = zipfile.ZipInfo(info.filename, date_time=(1980, 1, 1, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.create_system = 0
             zi.external_attr = 0o600 << 16
             dst.writestr(zi, src.read(info.filename))
     with open(path, "wb") as fh:
@@ -792,6 +800,16 @@ def cmd_selftest():
     os.remove(tmp_docx)
     os.remove(tmp_docx2)
 
+    # control 0b (H9008): the zip host byte must be pinned. Two builds on ONE
+    # box share the platform default, so control 0 cannot see this drift; off
+    # Windows the default is 3 and a rebuild stops matching a Windows-built
+    # artifact. Same-build determinism is not cross-platform reproducibility.
+    import io
+    import zipfile
+    with zipfile.ZipFile(io.BytesIO(bytes1)) as z:
+        hosts = sorted({i.create_system for i in z.infolist()})
+    host_pinned = hosts == [0]
+
     # negative control 1: mutated note text must be caught
     mutated = json.loads(json.dumps(records))
     mutated[0]["tier2"] = mutated[0]["tier2"] + " XX"
@@ -812,9 +830,11 @@ def cmd_selftest():
     neg_id = compare(records, mutated3, "word")
 
     ok = ((not problems_pos) and neg_text and neg_status and neg_drop and neg_id
-          and neg_summary and determinism)
+          and neg_summary and determinism and host_pinned)
     print(f"positive control (unmutated build): {'PASS' if not problems_pos else 'FAIL'}")
     print(f"control determinism (docx bytes): {'PASS' if determinism else 'FAIL'}")
+    print(f"control host byte (zip create_system): "
+          f"{'PASS' if host_pinned else 'FAIL'} — hosts={hosts}")
     print(f"negative control text:   {'PASS' if neg_text else 'FAIL'} — {neg_text[:1]}")
     print(f"negative control status: {'PASS' if neg_status else 'FAIL'} — {neg_status[:1]}")
     print(f"negative control drop:   {'PASS' if neg_drop else 'FAIL'} — {neg_drop[:1]}")
